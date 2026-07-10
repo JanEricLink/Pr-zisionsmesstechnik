@@ -11,7 +11,7 @@ Auflösung, Anwendung). Schwerpunkt auf inkrementalen und absoluten Drehgebern
 sowie Resolver; kurzer Vergleich zur linearen Messung.}
 {
   \item \textbf{Prinzipskizze} inkrementaler Drehgeber (Codescheibe, Abtastung,
-        A/B/N-Signale).
+        A/B/R-Signale).
   \item \textbf{Diagramm} Quadratursignale A/B mit Drehrichtungserkennung und
         Flankenauswertung (x1/x2/x4).
   \item \textbf{Skizze} absolute Codescheibe (Gray-Code) mit Auflösung
@@ -121,7 +121,7 @@ einfach fortlaufend weiter.
 \sensorprofil{r}{r}{r}{l}
 \kurzfassung{Eine rotierende Strichscheibe wird photoelektrisch abgetastet und
 liefert zwei um $90^\circ$ versetzte Signale (A, B) plus einen Referenzimpuls
-(N) je Umdrehung. Aus der Reihenfolge der Flanken folgt die Drehrichtung, aus
+(R) je Umdrehung. Aus der Reihenfolge der Flanken folgt die Drehrichtung, aus
 der Flankenzahl der Winkel. Themen: Aufbau, Quadraturauswertung, Auflösungs\-
 erhöhung (x1/x2/x4). \emph{Quellen:} \cite{heidenhain_rotary}.}
 
@@ -151,7 +151,7 @@ eingeht.
 Der Nachteil des inkrementalen Verfahrens: Der Zähler fängt beim Einschalten
 immer bei null an, die absolute Winkelstellung ist also zunächst unbekannt.
 Erst eine Referenzfahrt bis zu einem einzelnen, fest auf der Scheibe markierten
-Referenzimpuls~$N$ stellt den Bezug zur Absolutlage her. Dafür ist der Geber,
+Referenzimpuls~$R$ stellt den Bezug zur Absolutlage her. Dafür ist der Geber,
 weil die Strichscheibe rein optisch und berührungslos abgetastet wird, nahezu
 verschleißfrei und erreicht durch elektronische Interpolation der Signale sehr
 hohe Auflösungen -- weshalb er in der Antriebstechnik nach wie vor häufig zur
@@ -162,32 +162,41 @@ Winkel- und Drehzahlerfassung eingesetzt wird \cite{heidenhain_rotary}.
   \resizebox{0.55\textwidth}{!}{%
   \begin{tikzpicture}[scale=1]
     \draw[thick] (0,0) circle (2.0);
-    \foreach \a in {0,4.5,...,356} { \draw (0,0) ++(\a:1.7) -- ++(\a:2.0); }
+    \foreach \a in {0,4.5,...,356} { \draw (\a:1.7) -- (\a:2.0); }
     \draw[thick] (0,0) circle (0.35);
     \draw[thick] (-0.15,-0.15) rectangle (0.15,0.15);
-    \node[font=\small, align=center] at (-3.6,0) {Welle mit\\Codescheibe};
-    \draw[-,thin] (-2.9,0) -- (-0.4,0);
-    % LED oben
-    \draw[thick] (-0.3,3.1) rectangle (0.3,3.6);
-    \node[font=\small] at (0,3.85) {LED};
-    \draw[-{Latex[length=2mm]}] (0,3.1) -- (0,2.05);
-    % Photodetektoren A/B unten, leicht versetzt und mit Abstand zur Scheibe
-    \draw[thick] (-0.65,-3.3) rectangle (-0.25,-2.9);
-    \draw[thick] (0.25,-3.3) rectangle (0.65,-2.9);
-    \node[font=\small] at (-0.45,-3.55) {A};
-    \node[font=\small] at (0.45,-3.55) {B};
-    \draw[-{Latex[length=1.8mm]}] (-0.45,-2.05) -- (-0.45,-2.85);
-    \draw[-{Latex[length=1.8mm]}] (0.45,-2.05) -- (0.45,-2.85);
-    % Referenzmarke N (innerer, einzelner Strich) + eigener Detektor, rechts abgesetzt
+    % Codescheibe: oben, kuerzerer Strich zur Drehscheibe (Rand)
+    \node[font=\small, anchor=east] at (-3.4,0.4) {Codescheibe};
+    \draw[-,thin] (-3.2,0.37) -- (160:1.85);
+
+    % Welle: unten, laengerer Strich nach draussen (zur Nabe)
+    \node[font=\small, anchor=east] at (-3.4,-0.4) {Welle};
+    \draw[-,thin] (-3.2,-0.37) -- (-0.4,-0.05);
+
+    % LED innerhalb der Scheibe, leuchtet auf die Inkrementalstriche
+    \draw[thick] (-0.3,-1.3) rectangle (0.3,-0.8);
+    \node[font=\small, anchor=east] at (-0.4,-1.05) {LED};
+    \draw[-{Latex[length=1.8mm]}] (0,-1.3) -- (0,-1.95);
+
+    % Lichtweg ausserhalb: Scheibenrand -> Verzweigung -> Sensoren A/B
+    \draw[thin] (0,-2.0) -- (0,-2.3);
+    \draw[-{Latex[length=1.6mm]}] (0,-2.3) -- (-0.45,-2.72);
+    \draw[-{Latex[length=1.6mm]}] (0,-2.3) -- (0.45,-2.72);
+    \draw[thick] (-0.65,-3.1) rectangle (-0.25,-2.7);
+    \draw[thick] (0.25,-3.1) rectangle (0.65,-2.7);
+    \node[font=\small] at (-0.45,-3.35) {A};
+    \node[font=\small] at (0.45,-3.35) {B};
+
+    % Referenzmarke R (innerer, einzelner Strich) + eigener Detektor, rechts abgesetzt
     \draw[thick, red] (0,0) ++(-45:0.9) -- ++(-45:0.8);
     \draw[thick, red] (1.9,-2.6) rectangle (2.3,-2.2);
-    \node[font=\small, red] at (2.5,-2.4) {N};
+    \node[font=\small, red] at (2.5,-2.4) {R};
     \draw[-{Latex[length=1.8mm]}, red] (2.1,-2.15) .. controls (2.1,-1.3) and (1.4,-0.9) .. (0.75,-0.75);
     % Drehrichtung
     \draw[-{Latex[length=2.5mm]}, thick] (2.4,0.7) arc (20:70:2.4);
     \node[font=\small] at (2.85,1.6) {$\omega$};
     % Signale angedeutet
-    \node[font=\small, align=left] at (3.3,-1.6) {Ausgangs-\\signale\\$A,B,N$};
+    \node[font=\small, anchor=west, align=left] at (1.0,-3.7) {Ausgangs-\\signale\\$A,B,R$};
   \end{tikzpicture}}
   \caption{Aufbau eines inkrementalen Drehgebers.}
   \label{abb:inkrementalgeber}
@@ -198,24 +207,24 @@ Winkel- und Drehzahlerfassung eingesetzt wird \cite{heidenhain_rotary}.
   \resizebox{0.95\textwidth}{!}{%
   \begin{tikzpicture}[scale=1, x=0.9cm]
     % Signal A (Rechteck)
-    \draw[thick] (0,3) -- (1,3) -- (1,4) -- (3,4) -- (3,3) -- (5,3) -- (5,4) -- (7,4) -- (7,3) -- (9,3) -- (9,4) -- (10,4);
-    \node[font=\small] at (-0.6,3.5) {$A$};
+    \draw[thick] (0,5) -- (1,5) -- (1,6) -- (3,6) -- (3,5) -- (5,5) -- (5,6) -- (7,6) -- (7,5) -- (9,5) -- (9,6) -- (10,6);
+    \node[font=\small] at (-0.6,5.5) {$A$};
     % Signal B (um 90 Grad versetzt)
-    \draw[thick] (0,1) -- (2,1) -- (2,2) -- (4,2) -- (4,1) -- (6,1) -- (6,2) -- (8,2) -- (8,1) -- (10,1);
-    \node[font=\small] at (-0.6,1.5) {$B$};
-    % Referenzimpuls N
-    \draw[thick, red] (9.3,-0.5) -- (9.3,0.3) -- (9.7,0.3) -- (9.7,-0.5);
-    \node[font=\small, red] at (10.3,-0.1) {$N$};
+    \draw[thick] (0,3) -- (2,3) -- (2,4) -- (4,4) -- (4,3) -- (6,3) -- (6,4) -- (8,4) -- (8,3) -- (10,3);
+    \node[font=\small] at (-0.6,3.5) {$B$};
+    % Referenzimpuls R: flach, nur am Ende ein kurzer Puls
+    \draw[thick, red] (0,1) -- (9.3,1) -- (9.3,2) -- (9.7,2) -- (9.7,1) -- (10,1);
+    \node[font=\small, red] at (-0.6,1.5) {$R$};
 
     % Rechtslauf-Hinweis (A eilt B voraus)
-    \draw[-{Latex[length=1.8mm]}] (1,4.5) -- (2,4.5);
-    \node[font=\small, anchor=south] at (1.5,4.55) {Rechtslauf: $A$ vor $B$};
+    \draw[-{Latex[length=1.8mm]}] (1,6.5) -- (2,6.5);
+    \node[font=\small, anchor=south] at (1.5,6.55) {Rechtslauf: $A$ vor $B$};
 
     % Auswertbare Flanken (x1/x2/x4) unten angedeutet
-    \draw[dotted] (1,3) -- (1,-1.3);
-    \draw[dotted] (2,1) -- (2,-1.3);
-    \draw[dotted] (3,4) -- (3,-1.3);
-    \draw[dotted] (4,2) -- (4,-1.3);
+    \draw[dotted] (1,5) -- (1,-1.3);
+    \draw[dotted] (2,3) -- (2,-1.3);
+    \draw[dotted] (3,6) -- (3,-1.3);
+    \draw[dotted] (4,4) -- (4,-1.3);
     \node[font=\scriptsize] at (1,-1.5) {x1};
     \node[font=\scriptsize] at (2,-1.8) {x2};
     \node[font=\scriptsize] at (3,-1.5) {x2};
@@ -266,21 +275,21 @@ Referenzfahrt unerwünscht oder schlicht sicherheitskritisch ist.
   \centering
   \resizebox{0.75\textwidth}{!}{%
   \begin{tikzpicture}[scale=1]
-    % 4 konzentrische Ringspuren mit Gray-Code-Sektoren (grob -> fein nach aussen)
-    \foreach \i [count=\n from 0] in {black,white,black,white}
-      { \fill[fill=\i, draw=black] (0,0) -- (\n*90:0.6) arc (\n*90:\n*90+90:0.6) -- cycle; }
-    \foreach \i [count=\n from 0] in {black,black,white,white,black,black,white,white}
-      { \fill[fill=\i, draw=black] (\n*45:0.6) -- (\n*45:1.0) arc (\n*45:\n*45+45:1.0) -- (\n*45+45:0.6) arc (\n*45+45:\n*45:0.6) -- cycle; }
-    \foreach \i [count=\n from 0] in {black,black,black,black,white,white,white,white,black,black,black,black,white,white,white,white}
-      { \fill[fill=\i, draw=black] (\n*22.5:1.0) -- (\n*22.5:1.4) arc (\n*22.5:\n*22.5+22.5:1.4) -- (\n*22.5+22.5:1.0) arc (\n*22.5+22.5:\n*22.5:1.0) -- cycle; }
-    \foreach \n in {0,...,31}
-      { \pgfmathparse{isodd(\n) ? "black" : "white"}
-        \edef\col{\pgfmathresult}
-        \fill[fill=\col, draw=black] (\n*11.25:1.4) -- (\n*11.25:1.8) arc (\n*11.25:\n*11.25+11.25:1.8) -- (\n*11.25+11.25:1.4) arc (\n*11.25+11.25:\n*11.25:1.4) -- cycle; }
+    % 4 konzentrische Ringspuren: echter 4-Bit-Gray-Code (reflected binary),
+    % grob (innen, MSB) -> fein (aussen, LSB), 16 Sektoren zu je 22.5 Grad
+    \foreach \col [count=\n from 0] in {white,white,white,white,white,white,white,white,black,black,black,black,black,black,black,black}
+      { \fill[fill=\col, draw=black] (0,0) -- (\n*22.5:0.6) arc (\n*22.5:\n*22.5+22.5:0.6) -- cycle; }
+    \foreach \col [count=\n from 0] in {white,white,white,white,black,black,black,black,black,black,black,black,white,white,white,white}
+      { \fill[fill=\col, draw=black] (\n*22.5:0.6) -- (\n*22.5:1.0) arc (\n*22.5:\n*22.5+22.5:1.0) -- (\n*22.5+22.5:0.6) arc (\n*22.5+22.5:\n*22.5:0.6) -- cycle; }
+    \foreach \col [count=\n from 0] in {white,white,black,black,black,black,white,white,white,white,black,black,black,black,white,white}
+      { \fill[fill=\col, draw=black] (\n*22.5:1.0) -- (\n*22.5:1.4) arc (\n*22.5:\n*22.5+22.5:1.4) -- (\n*22.5+22.5:1.0) arc (\n*22.5+22.5:\n*22.5:1.0) -- cycle; }
+    \foreach \col [count=\n from 0] in {white,black,black,white,white,black,black,white,white,black,black,white,white,black,black,white}
+      { \fill[fill=\col, draw=black] (\n*22.5:1.4) -- (\n*22.5:1.8) arc (\n*22.5:\n*22.5+22.5:1.8) -- (\n*22.5+22.5:1.4) arc (\n*22.5+22.5:\n*22.5:1.4) -- cycle; }
+    \fill[white] (0,0) circle (0.15);
     \draw[thick] (0,0) circle (0.15);
-    % Abtastlinie
-    \draw[thick, red, dashed] (0,0) -- (0:2.1);
-    \node[font=\small, red, anchor=south west] at (2.15,0.1) {Abtastlinie};
+    % Abtastlinie (Mitte des ersten Sektors, Codewort 0000)
+    \draw[thick, red, dashed] (0,0) -- (11.25:2.1);
+    \node[font=\small, red, anchor=north west] at (2.0,0.35) {Abtastlinie};
     \node[font=\small, anchor=west] at (2.3,1.3) {$n$ Spuren $\Rightarrow 2^n$};
     \node[font=\small, anchor=west] at (2.3,0.85) {Positionen/Umdrehung};
     \node[font=\small, anchor=west] at (2.3,-0.9) {Beispiel: 4 Spuren};
