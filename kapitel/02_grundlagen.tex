@@ -1,0 +1,316 @@
+% =====================================================================
+%  Kapitel 2 – Grundlagen & Begriffe   (Budget: ca. 2 Seiten, kompakt)
+% =====================================================================
+\chapter{Grundlagen und Begriffe der Messtechnik}
+\label{kap:grundlagen}
+
+% ---------------------------------------------------------------------
+%  Kapitel inhaltlich fertig und gegen die Kurzfassungen verifiziert.
+%  Planungs-/Kurzfassungsboxen bis zum Kapitelende deaktiviert (nicht
+%  geloescht -- \let stellt die Originalbefehle am Kapitelende wieder her).
+% ---------------------------------------------------------------------
+\let\planungORIG\planung
+\let\kurzfassungORIG\kurzfassung
+\renewcommand{\planung}[3]{}
+\renewcommand{\kurzfassung}[1]{}
+
+\planung{ca.\ 2 Seiten (bewusst kompakt)}
+{Nur die definitorische Basis, die für die folgenden Kapitel wirklich gebraucht
+wird: Messkette, statische Kenngrößen (als reine Nachschlage-Tabelle),
+dynamische und zeitdiskrete Begriffe (ebenfalls als Nachschlage-Tabelle) sowie
+die Einteilung der Verfahren, aus der das wiederkehrende \emph{Sensorprofil}
+abgeleitet wird. \emph{Grundverständnis der Messtechnik wird vorausgesetzt}
+(Vorlesungsstoff) -- daher keine ausführlichen Herleitungen, sondern eine
+kompakte Auffrischung als gemeinsame Begriffsbasis.}
+{
+  \item \textbf{Blockschaltbild} der Messkette (Messgröße $\to$ Sensor $\to$
+        Signalkonditionierung $\to$ A/D $\to$ Auswertung).
+  \item \textbf{Diagramm} einer Sensor-Kennlinie mit Empfindlichkeit,
+        Linearitätsabweichung und Hysterese (mit pgfplots direkt zeichenbar).
+  \item \textbf{Tabelle} „statische Kenngrößen`` (reines Nachschlagen).
+  \item \textbf{Tabelle} „dynamische/zeitdiskrete Kenngrößen`` (Grenzfrequenz,
+        Resonanz, Abtastrate, Diskretisierung, Aliasing, Totzeit, Latenz).
+  \item \textbf{Legende + Beispiel} des \emph{Sensorprofils} (vier Merkmalspaare)
+        als wiederkehrende Einordnung der Verfahren in Kap.~3--6.
+}
+
+\kurzfassung{Dieses Kapitel fasst -- \emph{bewusst kompakt und ein solides
+messtechnisches Grundverständnis voraussetzend} -- nur jene Begriffe zusammen,
+die in den folgenden Kapiteln wiederkehren. Es ist als kurze Auffrischung
+gedacht, nicht als Lehrbucheinführung. Knapp gestreift werden der Aufbau der
+Messkette, die statischen Kenngrößen (als reine Nachschlage-Tabelle), die
+dynamischen und zeitdiskreten Begriffe (ebenfalls Nachschlage-Tabelle) sowie die
+Einteilung der Verfahren, aus der das in Kap.~3--6 wiederkehrende
+\emph{Sensorprofil} hervorgeht. \emph{Scope-Hinweis:} Kenngrößen werden nur so
+weit eingeführt, wie sie zum Vergleich der Sensoren nötig sind; eine vertiefte
+Messunsicherheits-, Fehler- und Kalibrierbetrachtung gehört \emph{nicht} in
+diese Arbeit (anderes Team). \emph{Quellen:} \cite{jcgm_vim}.}
+
+\section{Die Messkette}
+\kurzfassung{Beschreibung des Signalflusses von der physikalischen Messgröße bis
+zum digitalen Ergebnis: Sensor/Aufnehmer, Signalkonditionierung (Verstärkung,
+Filterung), Analog-Digital-Umsetzung und Auswertung. Dient als gemeinsames
+Bezugsschema für alle folgenden Sensorkapitel. \emph{Quellen:}
+\cite[S.~36, Begriff~3.8]{jcgm_vim} (Definition „Sensor``) sowie
+\cite[S.~36, Begriff~3.10]{jcgm_vim} (Definition „Messkette``) -- beide Begriffe
+stehen im VIM auf derselben Seite unmittelbar hintereinander.}
+
+Um von einer physikalischen Größe zu einem digital nutzbaren Wert zu gelangen,
+muss die sogenannte Messkette \cite[S.~36, Begriff~3.10]{jcgm_vim} durchlaufen
+werden. Am Ausgangspunkt dieser Messkette stehen physikalische Größen wie
+Weg~$s$, Winkel~$\varphi$, Geschwindigkeit ($v,\omega$) oder Beschleunigung
+($a,\alpha$). Als ersten Schritt der Kette wandelt der Sensor
+\cite[S.~36, Begriff~3.8]{jcgm_vim} die physikalische Größe in ein
+elektrisches Signal um. Dieses Signal wird anschließend gefiltert und
+verstärkt, um externe Störeinflüsse zu minimieren. Der noch analoge
+elektrische Wert wird danach durch einen Analog-Digital-Wandler in ein
+diskretes digitales Signal überführt, welches in der Auswertung
+weiterverarbeitet werden kann (\cref{abb:messkette}). Dieser Ablauf liegt allen
+in dieser Arbeit behandelten Messmethoden (\cref{kap:wegmesstechnik} bis
+\ref{kap:beschleunigung}) zugrunde.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.95\textwidth}{!}{%
+  \begin{tikzpicture}[
+      block/.style={draw, thick, minimum height=1.4cm, minimum width=2.1cm, align=center, font=\small},
+      arr/.style={-{Latex[length=2.5mm]}, thick}
+    ]
+    \node[block] (mg)  {Messgröße\\[1pt]$s,\varphi,v,a$};
+    \node[block, right=1.0cm of mg]  (sen) {Sensor /\\Aufnehmer};
+    \node[block, right=1.0cm of sen] (sig) {Signal-\\konditionierung};
+    \node[block, right=1.0cm of sig] (ad)  {A/D-\\Umsetzer};
+    \node[block, right=1.0cm of ad]  (aus) {Auswertung /\\Anzeige};
+    \draw[arr] (mg) -- (sen);
+    \draw[arr] (sen) -- (sig);
+    \draw[arr] (sig) -- (ad);
+    \draw[arr] (ad) -- (aus);
+    \node[font=\small, above=0.9cm of sen] (stoer) {Stör-/Umwelteinflüsse};
+    \draw[arr] (stoer) -- (sen.north);
+  \end{tikzpicture}}
+  \caption{Signalfluss in einer typischen Messkette.}
+  \label{abb:messkette}
+\end{figure}
+
+\section{Statische Kenngrößen}
+\kurzfassung{\emph{Reines Nachschlagen -- kein Fließtext.} Dieser Abschnitt
+besteht nur aus \cref{tab:kenngroessen}, in der die statischen Kennwerte
+(Messbereich, Empfindlichkeit, Auflösung, Linearitätsabweichung, Hysterese,
+Wiederholpräzision) jeweils in einem knappen Satz erklärt werden -- gedacht als
+Recap für Leser, denen ein Begriff entfallen ist, nicht als Einführung. Die
+Kennwerte tauchen in den Vergleichstabellen der \cref{kap:wegmesstechnik}
+und~\ref{kap:winkelmesstechnik} wieder auf. \emph{Quellen:}
+\cite[S.~40, Begriff~4.12]{jcgm_vim} (Empfindlichkeit/„sensitivity of a
+measuring system``), \cite[S.~42, Begriff~4.14]{jcgm_vim} (Auflösung/
+„resolution``) sowie \cite[S.~45, Begriff~4.31]{jcgm_vim} (Kalibrierkurve/
+„calibration curve`` -- Zusammenhang zwischen Eingangsgröße und Ausgangssignal,
+Grundlage der Linearitätsabweichung); für Messbereich, Hysterese und
+Wiederholpräzision noch keine pinpoint-genaue Stelle geprüft.}
+
+In der Messtechnik werden zur Beschreibung von Messverfahren festgelegte
+Kenngrößen genutzt. \Cref{tab:kenngroessen} listet die wichtigsten auf und gibt
+jeweils eine knappe Beschreibung. Die \emph{Empfindlichkeit}
+\cite[S.~40, Begriff~4.12]{jcgm_vim} beschreibt dabei den Quotienten aus der
+Änderung der Anzeige und der zugehörigen Änderung der Messgröße, während die
+\emph{Auflösung} \cite[S.~42, Begriff~4.14]{jcgm_vim} die kleinste noch
+wahrnehmbare Änderung der Messgröße angibt. \Cref{abb:kennlinie} veranschaulicht
+Empfindlichkeit, Linearitätsabweichung und Hysterese an einer typischen
+Sensorkennlinie -- letztere entspricht der im VIM als „calibration curve``
+bezeichneten Darstellung \cite[S.~45, Begriff~4.31]{jcgm_vim}.
+
+% ---- Beispieltabelle (direkt nutzbar) --------------------------------
+\begin{table}[htbp]
+  \centering
+  \begin{tabularx}{\textwidth}{@{}lX@{}}
+    \toprule
+    \textbf{Kenngröße} & \textbf{Bedeutung} \\
+    \midrule
+    Messbereich       & zulässiger Eingangsgrößenbereich \\
+    Empfindlichkeit   & $S=\Delta y/\Delta x$ (Steigung der Kennlinie)
+                        \cite[S.~40, Begriff~4.12]{jcgm_vim} \\
+    Auflösung         & kleinste erfassbare Änderung der Messgröße
+                        \cite[S.~42, Begriff~4.14]{jcgm_vim} \\
+    Linearitätsabw.   & max.\ Abweichung von der Idealgeraden
+                        \cite[S.~45, Begriff~4.31]{jcgm_vim} \\
+    Hysterese         & Differenz bei steigender/fallender Größe \\
+    Wiederholpräzision& Streuung bei Wiederholmessungen \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Statische Kenngrößen eines Weg-/Winkelsensors (Schema).}
+  \label{tab:kenngroessen}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+        width=13cm, height=9cm,
+        xlabel={Eingangsgröße (Weg/Winkel)},
+        ylabel={Ausgangssignal},
+        xmin=0, xmax=11, ymin=0, ymax=11.5,
+        axis lines=left,
+        xtick=\empty, ytick=\empty,
+        axis line style={-{Latex[length=2.5mm]}, thick},
+        xlabel style={font=\small},
+        ylabel style={font=\small},
+        clip=false,
+      ]
+      % Ideale Gerade (Winkelhalbierende)
+      \addplot[thick, dashed, domain=0:10, samples=2] {x};
+      % Reale Kennlinie: Hin- und Rueckweg, bewusst deutlich uebertrieben (anschaulich, nicht realistisch)
+      \addplot[thick, smooth] coordinates {
+        (0,0.2) (1,2.0) (2,3.5) (3,4.4) (4,4.9) (5,5.2)
+        (6,5.6) (7,6.3) (8,7.6) (9,9.0) (10,10.2)
+      };
+      \addplot[thick, smooth] coordinates {
+        (10,10.2) (9,8.7) (8,7.0) (7,5.6) (6,4.6)
+        (5,4.1) (4,3.7) (3,3.2) (2,2.2) (1,0.9) (0,0.2)
+      };
+      \draw[-{Latex[length=2.2mm]}] (axis cs:8.5,8.3) -- (axis cs:8.7,8.55);
+      \draw[-{Latex[length=2.2mm]}] (axis cs:1.5,1.45) -- (axis cs:1.3,1.15);
+
+      % Steigungsdreieck an der IDEALEN Geraden (unauffaellige Zone), beschriftet mit Delta x / Delta y
+      \draw[dotted] (axis cs:4,4) -- (axis cs:5,4) -- (axis cs:5,5);
+      \node[font=\scriptsize] at (axis cs:4.5,3.7) {$\Delta x$};
+      \node[font=\scriptsize] at (axis cs:5.3,4.5) {$\Delta y$};
+
+      % Linearitaetsabweichung: bei x=7, wo reale Kurve am weitesten unter der Idealgeraden liegt
+      \draw[{Latex[length=1.8mm]}-{Latex[length=1.8mm]}] (axis cs:7,6.3) -- (axis cs:7,7.0);
+      \node[font=\scriptsize, anchor=south west, align=left] at (axis cs:7.2,7.6)
+        {Linearitäts-\\abweichung};
+      \draw[-, thin] (axis cs:7.15,7.4) -- (axis cs:7.1,6.7);
+
+      % Hysterese: bei x=2, wo die Schleife am weitesten offen ist
+      \draw[{Latex[length=1.8mm]}-{Latex[length=1.8mm]}] (axis cs:2,2.2) -- (axis cs:2,3.5);
+      \node[font=\scriptsize, anchor=south east, align=right] at (axis cs:1.8,3.9)
+        {Hysterese};
+      \draw[-, thin] (axis cs:1.9,3.75) -- (axis cs:1.95,2.9);
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Kennlinie mit Empfindlichkeit, Linearitätsabweichung und Hysterese.}
+  \label{abb:kennlinie}
+\end{figure}
+
+\section{Dynamische und zeitdiskrete Kenngrößen}
+\kurzfassung{Wie die statischen Kenngrößen ist auch dieser Abschnitt ein reines
+\emph{Nachschlage-Verzeichnis} (\cref{tab:dynkenngroessen}): Er sammelt in knapper
+Form die dynamischen und zeitdiskreten Begriffe -- Grenzfrequenz, Resonanz,
+Sprungantwort/Zeitkonstante, Abtastrate, Diskretisierung/Quantisierung, Aliasing,
+Totzeit und Latenz. Diese Effekte sind \emph{allgemeine} Themen jeder Messkette
+(Übergang analog~$\to$ digital); mit konkreter Wirkung tauchen sie dort auf, wo
+sie prägnant werden: die Sensor-Eigendynamik (Resonanz/Frequenzgang) in
+\cref{kap:beschleunigung}, Abtastung und Diskretisierung bei der Differentiation
+in \cref{kap:geschwindigkeit}, Totzeit und Latenz im Lageregelkreis der
+Werkzeugmaschine (\cref{kap:anwendungen}). \emph{Quellen:}
+\cite[S.~43, Begriff~4.23]{jcgm_vim} (Sprungantwort/„step response time``); für
+Grenzfrequenz, Resonanz, Abtastrate, Diskretisierung, Aliasing, Totzeit und
+Latenz noch keine passende Quelle gefunden (offen) -- das sind überwiegend
+regelungstechnische, keine klassisch-metrologische Begriffe, sodass
+\cite{jcgm_vim} dort nicht trägt.}
+
+Da Signale in der Praxis meist als zeitlich veränderliche Größen vorkommen,
+müssen in der Messtechnik auch dynamische und zeitdiskrete Kenngrößen betrachtet
+werden. Während sich die statischen Kenngrößen größtenteils auf den Sensor
+selbst beziehen, werden dynamische und zeitdiskrete Kenngrößen von Einwirkungen
+des gesamten Systems geprägt. Dabei summieren sich die Einwirkungen von der
+Dynamik des zu messenden Systems bis hin zu Latenzen und Totzeiten des
+Analog-Digital-Wandlers. Diese Einflüsse ziehen sich teils bis zu Regelkreisen
+fort, die sich hinter der eigentlichen Messeinheit befinden. Insbesondere die
+\emph{Sprungantwort} ist im VIM als eigener Begriff definiert
+\cite[S.~43, Begriff~4.23]{jcgm_vim}. \Cref{tab:dynkenngroessen} zeigt die
+wichtigsten dynamischen und zeitdiskreten Kenngrößen und gibt ebenfalls eine
+kurze Beschreibung.
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabularx}{\textwidth}{@{}lX@{}}
+    \toprule
+    \textbf{Begriff} & \textbf{Bedeutung (Kurzform)} \\
+    \midrule
+    Grenzfrequenz            & obere Frequenz, bis zu der der Sensor dem Signal folgt \\
+    Resonanz(-frequenz)      & Eigenfrequenz mit Amplitudenüberhöhung (Feder-Masse) \\
+    Sprungantwort            & Einschwingverhalten auf eine sprungförmige Eingangsgröße
+                               \cite[S.~43, Begriff~4.23]{jcgm_vim} \\
+    Zeitkonstante            & Maß für die Trägheit der Einschwingung \\
+    Abtastrate $f_\mathrm{s}$& Häufigkeit der Analog-Digital-Umsetzung \\
+    Diskretisierung          & Stufung der Digitalwerte (Quantisierungsfehler) \\
+    Aliasing                 & Scheinfrequenzen bei $f_\mathrm{s} < 2 f_\mathrm{max}$ \\
+    Totzeit                  & Verzug zwischen Messereignis und verfügbarem Wert \\
+    Latenz                   & Gesamtverzug der Messkette (kritisch für Regelkreise) \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Dynamische und zeitdiskrete Kenngrößen (Nachschlage-Übersicht).}
+  \label{tab:dynkenngroessen}
+\end{table}
+
+\section{Einteilung der Messverfahren}
+\kurzfassung{Systematische Gliederung der Verfahren nach vier Merkmalspaaren:
+\emph{absolut/inkremental} (Referenzfahrt nötig?), \emph{berührend/berührungslos}
+(Verschleiß), \emph{analog/digital} (Signalform) und \emph{direkt/abgeleitet}
+(unmittelbar gemessen oder gerechnet, vgl.\ \cref{sec:direktabgeleitet}). Aus
+diesen Merkmalen wird das kompakte \emph{Sensorprofil} gebildet, das in den
+\cref{kap:wegmesstechnik,kap:winkelmesstechnik,kap:geschwindigkeit,kap:beschleunigung}
+am Anfang jedes Verfahrens den zutreffenden Pol hervorhebt -- ein schnelles
+visuelles Einordnen auf einen Blick. \emph{Quellen:} eigene Systematisierung,
+keine externe Quelle nötig.}
+
+Die Verfahren, die in dieser Arbeit behandelt werden, lassen sich anhand
+verschiedener Merkmalspaare einordnen: \emph{Bezug} (absolut $\leftrightarrow$
+inkremental), \emph{Kontakt} (berührend
+$\leftrightarrow$ berührungslos), \emph{Signal} (analog $\leftrightarrow$
+digital) und \emph{Messwert} (direkt $\leftrightarrow$ abgeleitet, vgl.\
+\cref{sec:direktabgeleitet}). In den Kapiteln zu den einzelnen Messverfahren
+(\cref{kap:wegmesstechnik} bis~\ref{kap:beschleunigung}) findet sich bei jedem
+der einzelnen Verfahren eine kleine \emph{Sensorprofil}-Box. Diese Boxen geben
+einen kurzen Überblick über die Einteilung des jeweiligen Sensors in Bezug auf
+die Merkmalspaare. Im Folgenden ist mit \cref{tab:einteilungsmatrix} eine
+Tabelle zu sehen, welche alle in dieser Arbeit behandelten Messverfahren
+aufführt und die Merkmalspaare gesammelt darstellt.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{@{}l|CCCC@{}}
+    \toprule
+    \textbf{Verfahren} & \textbf{Bezug} & \textbf{Kontakt} &
+    \textbf{Signal} & \textbf{Messwert} \\
+    \midrule
+    \multicolumn{5}{@{}l}{\itshape Wegmessung (\cref{kap:wegmesstechnik})} \\
+    Potentiometer        & absolut          & berührend      & analog  & direkt \\
+    LVDT                 & absolut          & berührungslos  & analog  & direkt \\
+    Kapazitiv            & absolut          & berührungslos  & analog  & direkt \\
+    Magnetostriktiv      & absolut          & berührungslos  & digital & direkt \\
+    Optischer Maßstab    & inkr.\,/\,abs.   & berührungslos  & digital & direkt \\
+    \addlinespace
+    \multicolumn{5}{@{}l}{\itshape Winkelmessung (\cref{kap:winkelmesstechnik})} \\
+    Inkr.\ Drehgeber     & inkremental      & berührungslos  & digital & direkt \\
+    Absoluter Drehgeber  & absolut          & berührungslos  & digital & direkt \\
+    Resolver             & absolut          & berührungslos  & analog  & direkt \\
+    Magn.\ Drehgeber     & absolut          & berührungslos  & digital & direkt \\
+    \addlinespace
+    \multicolumn{5}{@{}l}{\itshape Geschwindigkeitsmessung (\cref{kap:geschwindigkeit})} \\
+    Differentiation (Encoder) & inkremental & berührungslos  & digital & abgeleitet \\
+    Tachogenerator       & --               & berührend      & analog  & direkt \\
+    Laser-Doppler        & --               & berührungslos  & analog  & direkt \\
+    \addlinespace
+    \multicolumn{5}{@{}l}{\itshape Beschleunigungsmessung (\cref{kap:beschleunigung})} \\
+    Piezoelektrisch      & --               & --             & analog  & direkt \\
+    Piezoresistiv        & --               & --             & analog  & direkt \\
+    Kapazitiv (MEMS)     & --               & --             & digital & direkt \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Einteilungsmatrix der behandelten Messverfahren.}
+  \label{tab:einteilungsmatrix}
+\end{table}
+
+Die Matrix macht das Merkmal \emph{Messwert} anschaulich: Weg- und
+Winkelaufnehmer sowie Tachogenerator, Laser-Doppler und die Beschleunigungs\-
+sensoren messen ihre Größe \emph{direkt}; nur die Geschwindigkeit aus der
+\emph{Differentiation} eines Encodersignals ist ein \emph{abgeleiteter} Wert. Bei
+Geschwindigkeits- und Beschleunigungssensoren ist das Merkmal \emph{Bezug}
+(absolut/inkremental) nicht sinnvoll anwendbar und mit „--`` gekennzeichnet.
+
+% ---- Planungs-/Kurzfassungsbefehle fuer die folgenden Kapitel wiederherstellen ----
+\let\planung\planungORIG
+\let\kurzfassung\kurzfassungORIG

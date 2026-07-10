@@ -1,0 +1,291 @@
+% =====================================================================
+%  Kapitel 5 – Geschwindigkeitsmessung   (Budget: 3 Seiten)
+% =====================================================================
+\chapter{Geschwindigkeitsmessung}
+\label{kap:geschwindigkeit}
+
+\planung{3 Seiten}
+{Direkte und indirekte Verfahren zur Erfassung translatorischer und
+rotatorischer Geschwindigkeit. Roter Faden: Differentiation der Lage
+(mit Rausch-Problematik) vs.\ direkte Messung. Bezug zu Kapitel~2
+(Ableitungskette) herstellen.}
+{
+  \item \textbf{Diagramm} „Differentiation von Weg`` – Zeit-/Frequenz\-messung
+        an Encoder-Impulsen (Prinzip $v=\Delta s/\Delta t$).
+  \item \textbf{Prinzipskizze} Tachogenerator (DC-/AC-Ausführung).
+  \item \textbf{Skizze} Laser-Doppler-Prinzip (Frequenzverschiebung).
+  \item \textbf{Diagramm} Vergleich Rauschverstärkung bei numerischer
+        Differentiation vs.\ direkter Messung.
+}
+
+\kurzfassung{Das Kapitel zeigt, wie man Geschwindigkeit ermittelt -- entweder
+indirekt durch zeitliche Ableitung eines Weg-/Winkelsignals oder direkt durch
+ein geschwindigkeitsproportionales Messprinzip. Behandelt werden die digitale
+Differentiation von Encoderimpulsen (Zeit- vs.\ Frequenzmessverfahren), der
+Tachogenerator (Induktionsprinzip $U\propto\omega$) und das berührungslose
+Laser-Doppler-Verfahren. Herausgearbeitet wird der Zielkonflikt zwischen
+Rauschverstärkung (Differentiation) und Aufwand (Direktmessung). Das Kapitel ist
+zugleich der erste konkrete Anwendungsfall des in \cref{sec:direktabgeleitet}
+eingeführten Gegensatzes \emph{direkte vs.\ abgeleitete Messgröße}.
+\emph{Scope-Hinweis:} Bindeglied zwischen Lage- und Beschleunigungsmessung;
+knapp gehalten, da eng an den Kapiteln 3/4 hängend. \emph{Quellen:}
+\cite{polytec_ldv, hace_encoder_velocity, allaboutcircuits_tacho}.}
+
+Geschwindigkeit lässt sich im Grunde auf zwei Arten bestimmen: entweder
+rechnerisch aus einem ohnehin vorhandenen Weg- oder Winkelsignal, oder direkt
+über ein eigenes, geschwindigkeitsproportionales Messprinzip. Die erste
+Variante liegt oft nahe, weil an einer Achse meist schon ein Inkrementalgeber
+oder optischer Maßstab aus \cref{kap:wegmesstechnik,kap:winkelmesstechnik} zur
+Positionsmessung sitzt -- eine zeitliche Ableitung dieses Signals liefert die
+Geschwindigkeit gleich mit, ohne dass ein zusätzlicher Sensor nötig wäre. Die
+zweite Variante misst mit einem eigenen Sensor die Geschwindigkeit unmittelbar.
+Dieses Kapitel ist damit der erste konkrete Anwendungsfall der in
+\cref{sec:direktabgeleitet} eingeführten Unterscheidung zwischen direkter und
+abgeleiteter Messgröße.
+
+\section{Geschwindigkeit aus Wegsignalen (Differentiation)}
+\label{sec:differentiation}
+\sensorprofil{r}{r}{r}{r}
+\kurzfassung{Aus einem inkrementalen Weg- oder Winkelsignal wird die
+Geschwindigkeit durch $v=\Delta s/\Delta t$ gewonnen. Diskutiert werden das
+Zählverfahren (Impulse pro Zeitfenster, gut bei hoher Drehzahl) und das
+Periodendauerverfahren (Zeit zwischen zwei Flanken, gut bei niedriger Drehzahl)
+sowie die Rauschverstärkung der numerischen Ableitung. \emph{Quellen:}
+\cite{hace_encoder_velocity}.}
+
+Steht bereits ein inkrementales Weg- oder Winkelsignal zur Verfügung, lässt
+sich die Geschwindigkeit daraus einfach numerisch durch Differentiation
+gewinnen. Dafür haben sich zwei Verfahren etabliert, die je nach
+Drehzahlbereich unterschiedlich gut funktionieren \cite{hace_encoder_velocity}.
+Beim Zählverfahren (auch M-Verfahren genannt) zählt man schlicht die Impulse,
+die der Geber innerhalb eines festen Zeitfensters~$\Delta t$ liefert;
+multipliziert mit dem bekannten Weginkrement pro Impuls ergibt sich daraus der
+zurückgelegte Weg~$\Delta s$ und damit die Geschwindigkeit:
+\begin{equation}
+  v = \frac{\Delta s}{\Delta t}
+  \label{eq:differentiation}
+\end{equation}
+Bei hohen Drehzahlen fallen in so einem festen Zeitfenster viele Impulse an,
+was eine feine, rauscharme Schätzung liefert. Bei niedrigen Drehzahlen sind es
+dagegen nur wenige oder gar keine Impulse -- die Auflösung wird grob, das
+Ergebnis verrauscht \cite{hace_encoder_velocity}. Für niedrige Drehzahlen
+eignet sich deshalb eher das umgekehrte Periodendauerverfahren (T-Verfahren).
+Hier wird nicht die Impulszahl in einem festen Zeitfenster gezählt, sondern
+umgekehrt die Zeit~$T$ zwischen zwei aufeinanderfolgenden Flanken mit einem
+hochfrequenten Taktzähler gemessen; daraus ergibt sich die Geschwindigkeit als
+$v\propto 1/T$. Bei hohen Drehzahlen wird dieses Verfahren dann aber zunehmend
+ungenau, weil die gemessenen Zeiten sehr kurz werden
+\cite{hace_encoder_velocity}. In der Praxis kombinieren viele Auswertesysteme
+deshalb beide Ansätze und erreichen so über den gesamten Drehzahlbereich eine
+gleichbleibend gute Auflösung.
+
+Jede Differentiation hat allerdings denselben grundsätzlichen Nachteil: Sie
+verstärkt Rauschen. Die Ableitung bildet ja nur Differenzen aus ohnehin
+quantisierten und leicht verrauschten Positionswerten, und die Division durch
+ein kleines Zeitintervall bläst dieses relative Rauschen zusätzlich auf
+\cite{hace_encoder_velocity}. Trotzdem ist die Differentiation in der Praxis
+weit verbreitet, weil sie schlicht keinen zusätzlichen Sensor benötigt, sofern
+ohnehin ein Weg- oder Winkelgeber vorhanden ist -- etwa bei der
+Drehzahlermittlung aus dem Signal eines Servoantriebs.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.6\textwidth}{!}{%
+  \begin{tikzpicture}[scale=1, x=0.6cm]
+    \node[font=\small\bfseries] at (5,3.3) {(a) Zählverfahren};
+    \draw[thick] (0,0) -- (0,2.6) node[above,font=\small]{};
+    \foreach \x in {0,2,...,18} { \draw[thick] (\x,0.3) -- (\x,1.3) -- (\x+1,1.3) -- (\x+1,0.3) -- (\x+2,0.3); }
+    \draw[-{Latex[length=2mm]}] (-0.5,0) -- (19,0) node[right,font=\small]{$t$};
+    \draw[dashed] (4,-0.3) -- (4,2.4);
+    \draw[dashed] (12,-0.3) -- (12,2.4);
+    \draw[{Latex[length=1.8mm]}-{Latex[length=1.8mm]}] (4,2.0) -- (12,2.0);
+    \node[font=\small] at (8,2.3) {$\Delta t$};
+    \node[font=\small, align=center] at (8,-1.0) {$\Delta n = 4$ Impulse\\$v = \Delta n \cdot \Delta s_0/\Delta t$};
+
+    \begin{scope}[yshift=-6.0cm]
+      \node[font=\small\bfseries] at (5,3.3) {(b) Periodendauerverfahren};
+      \draw[thick] (0,0) -- (0,2.6);
+      \foreach \x in {0,2,...,18} { \draw[thick] (\x,0.3) -- (\x,1.3) -- (\x+1,1.3) -- (\x+1,0.3) -- (\x+2,0.3); }
+      \draw[-{Latex[length=2mm]}] (-0.5,0) -- (19,0) node[right,font=\small]{$t$};
+      \draw[dashed] (2,-0.3) -- (2,2.4);
+      \draw[dashed] (6,-0.3) -- (6,2.4);
+      \draw[{Latex[length=1.8mm]}-{Latex[length=1.8mm]}] (2,2.0) -- (6,2.0);
+      \node[font=\small] at (4,2.3) {$T$};
+      \node[font=\small, align=center] at (8,-1.0) {Zeit zwischen zwei Flanken\\$v \propto 1/T$};
+    \end{scope}
+  \end{tikzpicture}}
+  \caption{Geschwindigkeit aus Encoder-Impulsen (Zeit-/Frequenzmessverfahren).}
+  \label{abb:differentiation}
+\end{figure}
+
+\section{Tachogeneratoren}
+\sensorprofil{x}{l}{l}{l}
+\kurzfassung{Direktes analoges Verfahren: Ein kleiner Generator erzeugt eine zur
+Drehzahl proportionale Spannung ($U\propto\omega$). Behandelt werden Gleich\-
+strom- und Wechselstromausführung, die Restwelligkeit sowie Vor-/Nachteile
+gegenüber der digitalen Differentiation. \emph{Quellen:}
+\cite{allaboutcircuits_tacho}.}
+
+Der Tachogenerator ist im Grunde ein kompakter, mechanisch an die Messwelle
+gekoppelter Generator, der nach dem Induktionsprinzip direkt eine zur Drehzahl
+proportionale Spannung liefert \cite{allaboutcircuits_tacho}. Bei der
+Gleichstromausführung dreht sich ein permanentmagnetisch erregter Rotor in
+einem feststehenden Wicklungssystem; die dabei induzierte Spannung wird über
+einen Kommutator abgegriffen und ist proportional zur Winkelgeschwindigkeit
+$\omega$:
+\begin{equation}
+  U = k_\mathrm{T}\,\omega
+  \label{eq:tacho}
+\end{equation}
+wobei $k_\mathrm{T}$ die Tachokonstante des jeweiligen Geräts bezeichnet. Weil
+die Polarität der Ausgangsspannung mit der Drehrichtung wechselt, liefert der
+Tachogenerator gleich auch das Vorzeichen der Geschwindigkeit mit
+\cite{allaboutcircuits_tacho}. Bei der Wechselstromausführung entfällt der
+Kommutator: Hier wertet man stattdessen Amplitude oder Frequenz einer
+induzierten Wechselspannung aus, was den Sensor verschleißärmer, aber
+auswertetechnisch etwas aufwendiger macht.
+
+Der entscheidende Nachteil der kommutatorbehafteten Gleichstromausführung ist
+der mechanische Verschleiß von Bürsten und Kommutator sowie eine bauartbedingte
+Restwelligkeit der Ausgangsspannung, die sich nicht vollständig herausfiltern
+lässt \cite{allaboutcircuits_tacho}. Gegenüber der digitalen Differentiation aus
+\cref{sec:differentiation} liefert der Tachogenerator dafür bei jeder Drehzahl,
+auch bei sehr niedrigen, ein sofort verfügbares und praktisch rauschfreies
+Analogsignal, weshalb er trotz seines mechanischen Aufwands weiterhin in
+einfachen Drehzahlregelkreisen eingesetzt wird.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.9\textwidth}{!}{%
+  \begin{tikzpicture}[scale=1]
+    % Stator (Aussenring) mit Wicklungsandeutung
+    \draw[thick] (0,0) circle (1.6);
+    \foreach \a in {30,90,150,210,270,330} { \draw (0,0) ++(\a:1.35) -- ++(\a:1.55); }
+    \node[font=\small] at (0,2.1) {Stator};
+    % Rotor mit Permanentmagnet
+    \draw[thick, fill=white] (0,0) circle (0.8);
+    \draw[thick] (-0.8,0) -- (0.8,0);
+    \node[font=\small] at (0,0.4) {N};
+    \node[font=\small] at (0,-0.4) {S};
+    % Welle
+    \draw[thick] (-2.6,0) -- (-1.6,0);
+    \node[font=\small] at (-2.9,0) {Messwelle};
+    % Kommutator/Buersten (DC-Ausfuehrung)
+    \draw[thick] (1.6,-0.3) rectangle (2.0,0.3);
+    \node[font=\small, anchor=south] at (1.8,0.5) {Kommutator};
+    \draw[-,thick] (2.0,0.15) -- (2.5,0.45);
+    \draw[-,thick] (2.0,-0.15) -- (2.5,-0.45);
+    \node[font=\small, align=left, anchor=west] at (2.6,-0.9) {Bürsten\\(DC-Ausf.)};
+    \draw[-,thin] (2.6,-0.6) -- (2.25,-0.35);
+
+    % Diagramm U über n rechts
+    \begin{scope}[xshift=7cm, yshift=-0.5cm]
+      \draw[-{Latex[length=2mm]}] (0,0) -- (4.5,0) node[right,font=\small]{$n$};
+      \draw[-{Latex[length=2mm]}] (0,0) -- (0,3.2) node[above,font=\small]{$U$};
+      \draw[thick, domain=0:4, samples=80, smooth]
+        plot (\x,{0.7*\x + 0.12*sin(\x*250)});
+      \node[font=\small] at (3.5,2.9) {$U = k_\mathrm{T}\,\omega$};
+    \end{scope}
+  \end{tikzpicture}}
+  \caption{Tachogenerator zur direkten Drehzahlmessung.}
+  \label{abb:tacho}
+\end{figure}
+
+\section{Optische und Doppler-Verfahren}
+\sensorprofil{x}{r}{l}{l}
+\kurzfassung{Berührungslose Direktmessung über die Doppler-Frequenz\-
+verschiebung des an einem bewegten Objekt gestreuten Laserlichts
+($\Delta f = 2v/\lambda$). Themen: Prinzip der Laser-Doppler-Velocimetrie,
+hohe Dynamik und Genauigkeit, typische Einsatzgebiete (Strömung, Oberflächen\-
+geschwindigkeit). \emph{Abgrenzung:} Das Laser-Doppler-Verfahren wird hier nur
+als geschwindigkeitsdirektes Prinzip eingeordnet; die optische Messtechnik im
+engeren Sinne (Laserscan, Triangulation, Interferometrie) ist Gegenstand einer
+eigenständigen Arbeit und wird bewusst nicht vertieft. \emph{Quellen:}
+\cite{polytec_ldv}.}
+Das Laser-Doppler-Verfahren misst die Geschwindigkeit eines bewegten Objekts
+komplett berührungslos -- über die Frequenzverschiebung des an ihm gestreuten
+Laserlichts \cite{polytec_ldv}. Bewegt sich das Objekt mit der
+Geschwindigkeit~$v$ auf die Lichtquelle zu oder von ihr weg, ist das
+zurückgestreute Licht gegenüber dem eingestrahlten Licht durch den
+Doppler-Effekt in der Frequenz verschoben. Ein Detektor überlagert das
+gestreute Licht mit einem Referenzstrahl und wertet die daraus entstehende
+Schwebungsfrequenz~$\Delta f$ aus, aus der sich die Geschwindigkeit direkt
+berechnen lässt:
+\begin{equation}
+  \Delta f = \frac{2v}{\lambda}
+  \label{eq:doppler}
+\end{equation}
+wobei~$\lambda$ die Wellenlänge des verwendeten Laserlichts bezeichnet
+\cite{polytec_ldv}.
+
+Weil das Verfahren komplett berührungslos arbeitet und das Messobjekt in
+keiner Weise beeinflusst, eignet es sich auch für sehr kleine, empfindliche
+oder schwer zugängliche Objekte, an denen sich gar kein Sensor anbringen
+ließe. Aufgrund seiner hohen Dynamik und Genauigkeit wird die
+Laser-Doppler-Methode vor
+allem in der Strömungsmesstechnik sowie zur Messung von
+Oberflächengeschwindigkeiten und Schwingungen eingesetzt \cite{polytec_ldv}.
+Eine vertiefte Behandlung der zugrunde liegenden optischen Messtechnik erfolgt
+hier nicht, da diese Gegenstand einer eigenständigen Arbeit ist.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.75\textwidth}{!}{%
+  \begin{tikzpicture}[scale=1]
+    \draw[thick] (0,1) rectangle (1.6,1.8);
+    \node[font=\small] at (0.8,1.4) {Laser};
+    \draw[thick,-{Latex[length=2.5mm]}] (1.6,1.4) -- (5.0,1.4);
+    \node[font=\small] at (3.3,1.7) {einges. Licht};
+
+    % Bewegtes Objekt
+    \draw[thick, fill=gray!20] (5.0,0.9) rectangle (5.6,1.9);
+    \draw[-{Latex[length=2.5mm]}, thick] (5.6,1.4) -- (6.6,1.4) node[right,font=\small]{$v$};
+    \node[font=\small] at (5.3,2.15) {Objekt};
+
+    % Rueckgestreutes Licht
+    \draw[thick, -{Latex[length=2.5mm]}] (5.0,1.1) -- (1.6,0.3);
+    \node[font=\small] at (3.3,0.65) {rückgestr.\ Licht (verschoben)};
+
+    % Detektor unten, ueberlagert Referenz + Streustrahl
+    \draw[thick] (0.9,-0.9) rectangle (1.7,-0.2);
+    \node[font=\small] at (1.3,-1.15) {Detektor};
+    \draw[thick,-{Latex[length=2mm]}] (1.3,0.25) -- (1.3,-0.15);
+    \draw[thick,dashed,-{Latex[length=2mm]}] (0.3,1.0) .. controls (0.0,0.2) and (0.5,-0.5) .. (0.95,-0.55);
+    \node[font=\small, anchor=east] at (0.0,0.6) {Referenz};
+
+    \node[font=\small] at (4.0,-1.0) {$\Delta f = 2v/\lambda$};
+  \end{tikzpicture}}
+  \caption{Laser-Doppler-Prinzip zur Geschwindigkeitsmessung.}
+  \label{abb:doppler}
+\end{figure}
+
+\section{Vergleich und Auswahlkriterien}
+\kurzfassung{Gegenüberstellung von abgeleiteter und direkter Geschwindigkeits\-
+messung nach Dynamikbereich, Verhalten bei kleinen Geschwindigkeiten, Auflösung
+und Kosten -- mit Hinweis, welches Verfahren sich für welche Anwendung eignet.
+\emph{Quellen:} \cite{hace_encoder_velocity, allaboutcircuits_tacho, polytec_ldv}.}
+
+\Cref{tab:geschwvergleich} fasst die drei behandelten Verfahren zusammen. Die
+Differentiation punktet dort, wo ohnehin ein Weg- oder Winkelgeber vorhanden
+ist, versagt aber bei sehr niedrigen Geschwindigkeiten durch Rauschen. Der
+Tachogenerator liefert genau dort ein sauberes Signal, erkauft dies jedoch mit
+mechanischem Verschleiß. Das Laser-Doppler-Verfahren schließlich bietet die
+höchste Dynamik und Genauigkeit, ist dafür aber der mit Abstand aufwendigste
+und teuerste Ansatz.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{@{}lXXX@{}}
+    \toprule
+    \textbf{Verfahren} & \textbf{Bei kleinen~$v$} & \textbf{Aufwand} &
+    \textbf{Typ.\ Anwendung} \\
+    \midrule
+    Differentiation (Encoder) & schlecht (Rauschen) \cite{hace_encoder_velocity} & gering, falls Geber vorhanden & Servoachsen, Antriebe \\
+    Tachogenerator            & gut \cite{allaboutcircuits_tacho} & mittel (Zusatzsensor, Verschleiß) & einfache Drehzahlregelung \\
+    Laser-Doppler             & gut \cite{polytec_ldv} & hoch (Optik, Auswertung) & Strömung, Oberflächen, Labor \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Vergleich der Geschwindigkeitsmessverfahren (Richtwerte).}
+  \label{tab:geschwvergleich}
+\end{table}

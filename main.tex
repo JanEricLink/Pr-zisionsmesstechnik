@@ -1,0 +1,111 @@
+% =====================================================================
+%  Ausarbeitung: Lineare Weg- und Winkelmesstechnik
+%  Messung von Lage, Geschwindigkeit und Beschleunigung
+% ---------------------------------------------------------------------
+%  Kompilieren (VS Code / LaTeX Workshop, Rezept "latexmk"):
+%     pdflatex -> biber -> pdflatex -> pdflatex
+%  Alternativ manuell:
+%     pdflatex main  |  biber main  |  pdflatex main  |  pdflatex main
+% =====================================================================
+\documentclass[
+  fontsize=12pt,
+  a4paper,
+  DIV=12,
+  BCOR=8mm,
+  parskip=half,
+  numbers=noenddot,
+  listof=totoc,
+  bibliography=totoc,
+  chapterprefix=false
+]{scrreprt}
+
+\input{config.tex}
+
+% ---------------------------------------------------------------------
+%  Metadaten
+% ---------------------------------------------------------------------
+\newcommand{\dokumenttitel}{Lineare Weg- und Winkelmesstechnik}
+\newcommand{\dokumentuntertitel}{Messung von Lage, Geschwindigkeit und Beschleunigung}
+\newcommand{\autorname}{Jan Eric Link, Serdar Öner}
+\hypersetup{
+  pdftitle  = {\dokumenttitel},
+  pdfauthor = {\autorname}
+}
+
+\begin{document}
+
+% =====================================================================
+%  Titelseite
+% =====================================================================
+\begin{titlepage}
+  \centering
+  % Optional: Hochschul-Logo einbinden (Datei in bilder/ ablegen)
+  % \includegraphics[height=2.2cm]{hfu_logo.pdf}\\[1.2cm]
+  \vspace*{0.6cm}
+
+  {\large Hochschule Furtwangen University (HFU)\par}
+  \vspace{0.25cm}
+  {\normalsize Studiengang APE\par}
+  \vspace{0.2cm}
+  {\normalsize Modul: Präzisionsmesstechnik\par}
+
+  \vfill
+  {\scshape\large Ausarbeitung\par}
+  \vspace{0.8cm}
+  \rule{\textwidth}{0.8pt}\\[0.7cm]
+  {\LARGE\bfseries \dokumenttitel\par}
+  \vspace{0.6cm}
+  {\large \dokumentuntertitel\par}
+  \vspace{0.7cm}
+  \rule{\textwidth}{0.8pt}
+  \vfill
+
+  {\renewcommand{\arraystretch}{1.35}
+   \begin{tabular}{@{}r@{\hspace{1.5em}}l@{}}
+     \textbf{Bearbeitet von:} & Jan Eric Link \\
+                              & Serdar Öner \\
+     \textbf{Betreuer:}       & Prof. Gunther Ketterer \\
+     \textbf{Semester:}       & Sommersemester 2026 \\
+   \end{tabular}\par}
+
+  \vspace{1.2cm}
+  {\small \today\par}
+\end{titlepage}
+
+% =====================================================================
+%  Verzeichnisse
+% =====================================================================
+\pagenumbering{Roman}
+\tableofcontents
+\clearpage
+
+% Abbildungs- und Tabellenverzeichnis (bei Bedarf einkommentieren)
+% \listoffigures
+% \listoftables
+% \clearpage
+
+% =====================================================================
+%  Textteil
+% =====================================================================
+\clearpage
+\pagenumbering{arabic}
+
+\input{kapitel/01_einleitung.tex}
+\input{kapitel/02_grundlagen.tex}
+\input{kapitel/03_wegmesstechnik.tex}
+\input{kapitel/04_winkelmesstechnik.tex}
+\input{kapitel/05_geschwindigkeit.tex}
+\input{kapitel/06_beschleunigung.tex}
+\input{kapitel/07_lage_sensorfusion.tex}
+\input{kapitel/08_anwendungen.tex}
+\input{kapitel/09_grenzen_stand.tex}
+\input{kapitel/09_zusammenfassung.tex}
+
+% =====================================================================
+%  Literaturverzeichnis
+% =====================================================================
+% Alle 14 Eintraege aus literatur.bib sind mittlerweile ueber echte \cite{}
+% in den Kurzfassungsboxen referenziert -- \nocite{*} daher nicht mehr noetig.
+\printbibliography[heading=bibintoc,title={Literaturverzeichnis}]
+
+\end{document}

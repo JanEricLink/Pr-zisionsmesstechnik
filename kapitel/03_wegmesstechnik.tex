@@ -1,0 +1,568 @@
+% =====================================================================
+%  Kapitel 3 – Lineare Wegmesstechnik   (Budget: 6 Seiten)
+% =====================================================================
+\chapter{Lineare Wegmesstechnik}
+\label{kap:wegmesstechnik}
+
+% ---------------------------------------------------------------------
+%  Kapitel inhaltlich fertig und gegen die Kurzfassungen verifiziert.
+%  Planungs-/Kurzfassungsboxen bis zum Kapitelende deaktiviert (nicht
+%  geloescht -- \let stellt die Originalbefehle am Kapitelende wieder her).
+%  Offene Punkte: Interferometer-Prinzipskizze jetzt als Platzhalter drin
+%  (abb:interferometer, Entscheidung steht noch aus); LVDT/Magnetostriktiv-
+%  Zahlenwerte in tab:wegvergleich als Richtwerte ohne Quelle markiert.
+% ---------------------------------------------------------------------
+\let\planungORIG\planung
+\let\kurzfassungORIG\kurzfassung
+\renewcommand{\planung}[3]{}
+\renewcommand{\kurzfassung}[1]{}
+
+\planung{6 Seiten (Kernkapitel)}
+{Systematische Behandlung der wichtigsten linearen Wegmessprinzipien –
+je Verfahren: physikalisches Prinzip, Aufbau, Kennlinie, typische
+Auflösung/Messbereich, Vor-/Nachteile, Einsatzgebiete. Abschluss mit
+Vergleichstabelle. Pro Verfahren ca.\ 1–1,5 Seiten.}
+{
+  \item Je Prinzip eine \textbf{Prinzipskizze} (Potentiometer, LVDT,
+        kapazitiv, magnetostriktiv, optischer Maßstab, Interferometer).
+  \item \textbf{Diagramm} LVDT-Kennlinie (Ausgangsspannung über Weg,
+        Phasenumkehr im Nulldurchgang).
+  \item \textbf{Skizze} inkrementaler vs.\ absoluter Maßstab (Gray-Code-Spur).
+  \item \textbf{Große Vergleichstabelle} am Kapitelende: Messbereich,
+        Auflösung, Genauigkeit, Berührung, Kosten, typ.\ Anwendung.
+}
+
+\kurzfassung{Kernkapitel der Arbeit. Es stellt die gängigen Verfahren zur
+Messung einer geradlinigen Verschiebung vor -- vom einfachen
+Potentiometeraufnehmer über induktive (LVDT), kapazitive und magnetostriktive
+Sensoren bis zu optischen Maßstäben und der Laserinterferometrie. Jedes
+Verfahren wird nach demselben Muster behandelt: physikalisches Prinzip, Aufbau,
+Kennlinie, typische Auflösung und Messbereich, Vor- und Nachteile,
+Einsatzgebiete. Eine Vergleichstabelle fasst die Verfahren gegenüberstellend
+zusammen. \emph{Scope-Hinweis (Abgrenzung):} Schwerpunkt sind die
+uneingeschränkt zu diesem Thema gehörenden Verfahren -- vor allem die
+\emph{optischen Maßstäbe} (inkremental/absolut) als klassische Lösung an
+Werkzeugmaschinenachsen sowie magnetostriktive und potentiometrische Aufnehmer.
+Der \emph{LVDT} und der \emph{kapazitive} Aufnehmer werden nur in ihrer Funktion
+als Wegaufnehmer behandelt; ihre allgemeine Sensortheorie ist Gegenstand einer
+eigenständigen Arbeit (induktive/kapazitive Sensortechnik). Die
+\emph{Laserinterferometrie} wird nur knapp als hochauflösendes Referenzverfahren
+eingeordnet, da die Interferometrie in einer anderen Arbeit vertieft wird.
+\emph{Quellen:} \cite{novotechnik_poti, ad_lvdt_cn0301, microepsilon_capacitive,
+temposonics_magnetostrictive, heidenhain_linear}.}
+
+\section{Potentiometrische Wegaufnehmer}
+\sensorprofil{l}{l}{l}{l}
+\kurzfassung{Einfachstes Prinzip: ein Schleifer greift die Spannung an einem
+Widerstandselement ab, die Position ergibt sich aus dem Spannungsteiler\-
+verhältnis. Behandelt werden Linearität, Auflösung, der Verschleiß durch den
+mechanischen Kontakt und typische Low-Cost-Anwendungen.
+\emph{Quellen:} \cite{novotechnik_poti}.}
+
+Der potentiometrische Wegaufnehmer (auch „Poti`` genannt) ist das einfachste
+und älteste Prinzip der linearen Wegmessung \cite{novotechnik_poti}. Er besteht
+aus einer Schleiferbahn und einem Schleifer sowie drei Anschlusspunkten für die
+Versorgungsspannung und die Spannungsmessung. Diese Art der Wegmessung
+basiert auf dem Prinzip des Spannungsteilers. Das
+Teilungsverhältnis ist proportional zur Position des Schleifers:
+\begin{equation}
+  \frac{U_\mathrm{A}}{U_\mathrm{B}} = \frac{s}{s_\mathrm{max}}
+  \label{eq:potentiometer}
+\end{equation}
+(\cref{abb:potentiometer}). Aufgrund der Funktionsweise eines Spannungsteilers
+ist nach dem Einschalten des Sensors keine Referenzfahrt nötig und der Wert
+steht sofort zur Verfügung.
+
+Der entscheidende Nachteil dieses Verfahrens ist, dass durch Reibung zwischen
+Schleiferbahn und Schleifer Abnutzung entsteht, was die Lebensdauer des Sensors
+stark begrenzt. Aufgrund der geringen Kosten wird der Sensor dennoch häufig für
+Billiganwendungen eingesetzt.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.55\textwidth}{!}{%
+  \begin{tikzpicture}[scale=1]
+    \draw[thick] (0,0) rectangle (8,0.5);
+    \draw[thick] (0,0) -- (0,-0.6) node[below] {$U_\mathrm{B}$};
+    \draw[thick] (8,0) -- (8,-0.6) node[below] {Masse};
+    \draw[thick] (3.2,0.5) -- (3.2,1.6);
+    \draw[thick] (2.95,1.6) rectangle (3.45,2.0);
+    \fill (3.2,1.8) circle (2.6pt);
+    \draw[thick,-{Latex[length=2.5mm]}] (3.2,1.8) -- ++(2.3,0) node[right] {Messstange};
+    \draw[thick] (3.2,2.0) -- (3.2,2.6) node[above] {$U_\mathrm{A}$};
+    \draw[dashed] (0,-1.2) -- (0,-1.5);
+    \draw[dashed] (3.2,-1.2) -- (3.2,-1.5);
+    \draw[{Latex[length=2mm]}-{Latex[length=2mm]}] (0,-1.35) -- (3.2,-1.35) node[midway,below] {$s$};
+    \node[below] at (4,-1.9) {$U_\mathrm{A}=U_\mathrm{B}\,s/s_\mathrm{max}$};
+  \end{tikzpicture}}
+  \caption{Prinzip des potentiometrischen Wegaufnehmers.}
+  \label{abb:potentiometer}
+\end{figure}
+
+\section{Induktive Wegaufnehmer (LVDT)}
+\sensorprofil{l}{r}{l}{l}
+\kurzfassung{\textbf{Bewusst knapp gehalten (Abgrenzung zu Thema „induktive/
+kapazitive Sensortechnik``).} Der LVDT (Linear Variable Differential
+Transformer) misst berührungslos über die Kopplung zwischen einer Primär- und
+zwei gegensinnig geschalteten Sekundärspulen, deren Verhältnis von der Position
+eines Weicheisenkerns abhängt. Hier nur der \emph{Wegmess}-Aspekt: Kennlinie,
+Auflösung, robuste Bauweise, Einsatz. Trägerfrequenz-Elektronik und die
+allgemeine Induktivsensor-Theorie werden nicht vertieft.
+\emph{Quellen:} \cite{ad_lvdt_cn0301}.}
+
+Der LVDT (Linear Variable Differential Transformer) ist ein induktiver
+Wegaufnehmer und besteht aus einer Primärspule und zwei gegensinnig in Reihe
+geschalteten Sekundärspulen $S_1$ und $S_2$, in deren kollinearer Achse sich
+ein beweglicher Eisenkern befindet (\cref{abb:lvdt}). Die Primärspule wird mit
+einer sinusförmigen Trägerwechselspannung $U_\mathrm{prim}$ gespeist. Abhängig von der
+Kernposition koppelt das Magnetfeld unterschiedlich stark in die beiden
+Sekundärspulen ein. Bei mittiger Kernposition heben sich die gegensinnig
+verschalteten Sekundärspannungen auf, während bei einer Auslenkung in eine
+der beiden Richtungen ihre Differenz eine dazu proportionale Ausgangsspannung
+liefert, deren Phasenlage ($0^\circ$ bzw.\ $180^\circ$) die
+Auslenkungsrichtung anzeigt (\cref{abb:lvdtkennlinie}). Eine phasenempfindliche Demodulationselektronik
+wandelt dieses Signal mit hoher Genauigkeit und Wiederholbarkeit in eine zur
+Position proportionale Gleichspannung um \cite{ad_lvdt_cn0301}.
+
+Da zwischen Kern und Spulenkörper kein mechanischer Kontakt besteht, ist der
+LVDT nahezu verschleißfrei und robust gegenüber Vibration und Verschmutzung.
+Da im Inneren zudem keine Elektronik, sondern lediglich Spulen und ein Kern
+verbaut sind, lässt sich der Sensor hermetisch gekapselt ausführen und deckt
+dadurch einen sehr weiten Betriebstemperaturbereich ab. Der Nachteil liegt im
+höheren elektronischen Aufwand. Die Trägerfrequenzspeisung und die
+phasenempfindliche Demodulation erfordern eine spezielle Auswerteelektronik, was
+den Sensor gegenüber einfacheren Verfahren wie dem Potentiometer teurer macht.
+Aufgrund seiner Robustheit wird der LVDT dennoch häufig in der Militärtechnik sowie der
+Luft- und Raumfahrt eingesetzt \cite{ad_lvdt_cn0301}.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.72\textwidth}{!}{%
+  \begin{tikzpicture}[scale=1]
+    % ---------- Kern mittig, s = 0 ----------
+    \draw[thick] (0,0) rectangle (8,2.4);
+    \foreach \x in {0.4,0.8,...,2.4} { \draw (\x,0.1) -- (\x,2.3); }
+    \node[align=center] at (1.4,-0.5) {Sekundärspule\\$S_1$};
+    \foreach \x in {3.2,3.6,...,4.8} { \draw (\x,0.1) -- (\x,2.3); }
+    \node[align=center] at (4.0,-0.5) {Primärspule\\($U_\mathrm{prim}$)};
+    \foreach \x in {5.6,6.0,...,7.6} { \draw (\x,0.1) -- (\x,2.3); }
+    \node[align=center] at (6.6,-0.5) {Sekundärspule\\$S_2$};
+    \draw[thick, pattern=north east lines] (2.8,0.8) rectangle (5.2,1.6);
+    \node[font=\small, fill=white, inner sep=1pt] at (4.0,1.2) {Kern};
+    \node[font=\footnotesize] at (4.0,2.75) {$s=0$};
+    \draw[dashed] (4.0,1.6) -- (4.0,2.6);
+    % Messstange horizontal, kollinear mit Kern-/Spulenachse, T-Ende statt Pfeil
+    % (feste Laenge ab Kernkante -- identisch mit unterem Schaubild, damit sie
+    % sich sichtbar um s mitverschiebt)
+    \draw[thick] (5.2,1.2) -- (9.2,1.2);
+    \draw[thick] (9.2,1.0) -- (9.2,1.4);
+    \node[font=\small, anchor=south west] at (9.2,1.5) {Messstange};
+
+    % ---------- Kern ausgelenkt um s ----------
+    \begin{scope}[yshift=-4.4cm]
+      \draw[thick] (0,0) rectangle (8,2.4);
+      \foreach \x in {0.4,0.8,...,2.4} { \draw (\x,0.1) -- (\x,2.3); }
+      \node[align=center] at (1.4,-0.5) {Sekundärspule\\$S_1$};
+      \foreach \x in {3.2,3.6,...,4.8} { \draw (\x,0.1) -- (\x,2.3); }
+      \node[align=center] at (4.0,-0.5) {Primärspule\\($U_\mathrm{prim}$)};
+      \foreach \x in {5.6,6.0,...,7.6} { \draw (\x,0.1) -- (\x,2.3); }
+      \node[align=center] at (6.6,-0.5) {Sekundärspule\\$S_2$};
+      \draw[thick, pattern=north east lines] (4.0,0.8) rectangle (6.4,1.6);
+      \node[font=\small, fill=white, inner sep=1pt] at (5.2,1.2) {Kern};
+      \draw (5.2,1.5) -- (5.2,1.7);
+      \draw[dashed] (4.0,1.6) -- (4.0,2.8);
+      \draw[dashed] (5.2,1.7) -- (5.2,2.8);
+      \draw[{Latex[length=2mm]}-{Latex[length=2mm]}] (4.0,2.7) -- (5.2,2.7) node[midway,above,font=\footnotesize] {$s$};
+      % Messstange horizontal, T-Ende (gleiche Laenge wie oben, dadurch um s nach rechts verschoben)
+      \draw[thick] (6.4,1.2) -- (10.4,1.2);
+      \draw[thick] (10.4,1.0) -- (10.4,1.4);
+      \node[font=\small, anchor=south west] at (10.4,1.5) {Messstange};
+    \end{scope}
+  \end{tikzpicture}}
+  \caption{Aufbau eines LVDT (Primär-/Sekundärspulen, beweglicher Kern) --
+  mittig ($s=0$) und ausgelenkt um~$s$.}
+  \label{abb:lvdt}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+        width=9.5cm, height=6.5cm,
+        xlabel={Kernposition~$s$},
+        ylabel={Ausgangsspannung~$U_\mathrm{A}$},
+        xmin=-5.5, xmax=5.5, ymin=-5.5, ymax=5.5,
+        axis lines=middle,
+        xtick=\empty, ytick=\empty,
+        axis line style={-{Latex[length=2.5mm]}, thick},
+        xlabel style={anchor=north west, font=\small},
+        ylabel style={anchor=south east, font=\small},
+        clip=false,
+      ]
+      \addplot[thick, domain=-5:0, samples=2] {-x};
+      \addplot[thick, domain=0:5, samples=2] {x};
+      \node[font=\small] at (axis cs:-3.3,1.5) {Phasenlage $0^\circ$};
+      \node[font=\small] at (axis cs:3.3,-1.5) {Phasenlage $180^\circ$};
+      \fill (axis cs:0,0) circle (2.2pt);
+      \node[font=\scriptsize, anchor=north west] at (axis cs:0.15,-0.3) {$s=0$};
+      \fill (axis cs:2.5,2.5) circle (2.2pt);
+      \node[font=\scriptsize, anchor=north west] at (axis cs:2.65,2.4) {ausgelenkt};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{LVDT-Kennlinie: Ausgangsspannung über Weg.}
+  \label{abb:lvdtkennlinie}
+\end{figure}
+
+\section{Kapazitive Wegaufnehmer}
+\sensorprofil{l}{r}{l}{l}
+\kurzfassung{\textbf{Bewusst knapp gehalten (Abgrenzung zu Thema „induktive/
+kapazitive Sensortechnik``).} Nutzung der Abhängigkeit der Kapazität
+$C=\varepsilon A/d$ vom Plattenabstand oder von der Überdeckungsfläche. Hier nur
+der \emph{Wegmess}-Aspekt: Abstands-/Flächenvariation, sehr hohe Auflösung
+(nm-Bereich), Empfindlichkeit gegen Verschmutzung. Die Auswerteelektronik und
+die allgemeine Kapazitivsensor-Theorie sind Gegenstand der eigenständigen
+Arbeit. \emph{Quellen:} \cite{microepsilon_capacitive}.}
+
+Der kapazitive Wegaufnehmer nutzt den Zusammenhang zwischen der Kapazität eines
+Plattenkondensators und der Geometrie seiner Elektroden. Er besteht aus einer ortsfesten Elektrode $E_1$ und einer mit dem Messobjekt
+verbundenen Elektrode $E_2$ (\cref{abb:kapazitiv}). Wird der Kondensator mit einem
+Wechselstrom konstanter Frequenz gespeist, ist die Amplitude der
+resultierenden Wechselspannung proportional zur Kapazität $C$ des Kondensators. Die Kapazität ist wiederum abhängig von der
+Permittivität~$\varepsilon$ des Dielektrikums und der Geometrie der Elektroden \cite{microepsilon_capacitive}. Diese Abhängigkeit wird
+in der Formel für die Kapazität eines Plattenkondensators ausgedrückt:
+\begin{equation}
+  C = \varepsilon\,\frac{A}{d}
+  \label{eq:kapazitiv}
+\end{equation}
+Je nachdem, ob sich die bewegliche Elektrode orthogonal zur Elektrodenfläche
+oder parallel dazu bewegt, ergibt sich derselbe Effekt bei unterschiedlicher
+Bewegungsrichtung: Im ersten Fall ändert sich der Elektrodenabstand~$d$
+(Abstandsvariante), im zweiten Fall die wirksame Überdeckungsfläche~$A$
+(Flächenvariante). Da beide Varianten rein elektrisch und ohne mechanischen
+Kontakt zwischen den Elektroden wirken, sind sub-nanometergenaue Auflösungen
+erreichbar \cite{microepsilon_capacitive}.
+
+Der entscheidende Nachteil liegt in der Empfindlichkeit des elektrischen
+Feldes gegenüber Fremdstoffen im Messspalt. Staub, Öl oder Feuchtigkeit verändern die
+Permittivität~$\varepsilon$ und verfälschen dadurch das Messergebnis. Aufgrund
+der hohen erreichbaren Auflösung wird der kapazitive Wegaufnehmer dennoch
+bevorzugt in der Feinmesstechnik sowie in sauberen Laborumgebungen eingesetzt.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.85\textwidth}{!}{%
+  \begin{tikzpicture}[scale=1]
+    \node[font=\small\bfseries] at (1.8,3.6) {(a) Abstandsänderung};
+    \draw[thick] (0,0) -- (0,2.6) node[above] {$E_1$};
+    \draw[thick] (1.2,0) -- (1.2,2.6) node[above] {$E_2$};
+    \draw[{Latex[length=2mm]}-{Latex[length=2mm]}] (0,-0.5) -- (1.2,-0.5) node[midway,below,font=\small] {$d$};
+    \draw[thick,-{Latex[length=2.5mm]}] (1.2,1.3) -- (2.6,1.3) node[right,font=\small] {Messstange};
+
+    \begin{scope}[xshift=6.5cm]
+      \node[font=\small\bfseries] at (1.4,3.6) {(b) Überdeckungsänderung};
+      \draw[thick] (0,0) -- (0,2.6) node[above] {$E_1$};
+      \draw[thick] (0.9,-0.8) -- (0.9,1.8) node[above] {$E_2$};
+      \draw[{Latex[length=2mm]}-{Latex[length=2mm]}] (1.3,0) -- (1.3,1.8) node[midway,right,font=\small] {$A$};
+      \draw[thick,-{Latex[length=2.5mm]}, dashed] (0.9,-0.8) -- (0.9,-1.6) node[below,font=\small] {Verschiebung};
+    \end{scope}
+
+    \node[below, align=center] at (4.4,-2.0) {$C=\varepsilon\,\dfrac{A}{d}$};
+  \end{tikzpicture}}
+  \caption{Kapazitiver Wegsensor (Platten-/Überdeckungsprinzip).}
+  \label{abb:kapazitiv}
+\end{figure}
+
+\section{Magnetostriktive Wegaufnehmer}
+\sensorprofil{l}{r}{r}{l}
+\kurzfassung{Absolutes, berührungsloses Verfahren für große Messlängen: Ein
+Stromimpuls und das Feld eines beweglichen Positionsmagneten erzeugen im
+Wellenleiter eine Torsionswelle (Wiedemann-Effekt); aus deren Laufzeit folgt die
+Position. Themen: Laufzeitmessung, große Messbereiche, Einsatz in
+Hydraulikzylindern. \emph{Quellen:} \cite{temposonics_magnetostrictive,vinogradov_wiedemann}.}
+
+Der magnetostriktive Wegaufnehmer ist ein absolutes, berührungsloses
+Messverfahren, das auf dem Wiedemann-Effekt beruht
+\cite{temposonics_magnetostrictive,vinogradov_wiedemann}.
+Er besteht aus einem ferromagnetischen Wellenleiter und einem auf diesem
+beweglichen Positionsmagneten (\cref{abb:magnetostriktiv}). Durch den
+Wellenleiter wird ein kurzer Stromimpuls gesendet, der ein eigenes Magnetfeld
+erzeugt. Überlagert sich dieses Feld am Ort des Positionsmagneten mit dessen
+Magnetfeld, entsteht dort durch Magnetostriktion ein mechanischer
+Torsionsimpuls im Wellenleiter, der sich mit bekannter
+Schallgeschwindigkeit~$v_\mathrm{s}$ zu einem Sensorelement am Stabende
+zurückbewegt. Durch Messung der Zeit~$t$ zwischen Aussenden des
+Stromimpulses und Eintreffen des durch die Feldüberlagerung entstandenen
+mechanischen Impulses lässt sich die Position~$s$ des Magneten berechnen:
+\begin{equation}
+  s = v_\mathrm{s}\,t
+  \label{eq:magnetostriktiv}
+\end{equation}
+
+Da die ausgegebene Messgröße direkt ein digitales Zeitsignal ist, benötigt
+dieser Sensor keinen Analog-Digital-Wandler, wodurch sich die Messkette
+deutlich verkürzt. Durch seinen berührungslosen Aufbau ist er zudem nahezu
+verschleißfrei und sehr robust gegenüber Schmutz und Druck. Er arbeitet
+außerdem auch bei großen Messlängen zuverlässig und wird insbesondere in
+Hydraulikzylindern eingesetzt, da er sich dort direkt in die Kolbenstange
+integrieren lässt.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.85\textwidth}{!}{%
+  \begin{tikzpicture}[scale=1]
+    \draw[thick] (0,0.4) rectangle (1.8,1.8);
+    \node[font=\small, align=center] at (0.9,1.1) {Auswerte-\\elektronik};
+    \draw[thick] (1.8,0.9) -- (9,0.9);
+    \draw[thick] (1.8,1.3) -- (9,1.3);
+    \draw[thick] (1.8,0.9) -- (1.8,1.3);
+    \draw[thick] (9,0.9) -- (9,1.3);
+    \node[font=\small] at (7.0,0.55) {Wellenleiter};
+    % Positionsmagnet: Ring, mittig um den Stab (Stabmitte y=1.1), doppelte Kontur, flacher
+    \draw[thick] (5.0,1.1) ellipse (0.20 and 0.55);
+    \draw[thick] (5.0,1.1) ellipse (0.32 and 0.65);
+    \node[font=\small] at (5.0,2.6) {Positionsmagnet};
+    \draw[-{Latex[length=2mm]}] (5.0,2.3) -- (5.0,1.8);
+    \draw[thick,-{Latex[length=2.5mm]}] (5.0,-0.5) -- (5.0,-1.4) node[below,font=\small] {Messstange};
+    % Auslaufender Stromimpuls (oben, durchgezogen) -- naeher am Wellenleiter,
+    % gleiche Laenge wie die Torsionswelle darunter
+    \draw[-{Latex[length=2.5mm]}, thick] (2.2,1.55) -- (4.6,1.55);
+    \node[font=\small] at (3.4,1.85) {Stromimpuls};
+    % Zurücklaufende Torsionswelle (unten, gestrichelt) -- gleiche Laenge, naeher am Wellenleiter
+    \draw[-{Latex[length=2.5mm]}, thick, dashed] (4.6,0.65) -- (2.2,0.65);
+    \node[font=\small] at (3.4,0.35) {Torsionswelle};
+    \node[font=\small] at (7.7,2.0) {Laufzeit $t \propto$ Position~$s$};
+  \end{tikzpicture}}
+  \caption{Magnetostriktiver Wegaufnehmer (Laufzeitmessung).}
+  \label{abb:magnetostriktiv}
+\end{figure}
+
+\section{Optische Maßstäbe (inkremental und absolut)}
+\sensorprofil{b}{r}{r}{l}
+\kurzfassung{Photoelektrische Abtastung einer feinen Gitterteilung auf einem
+Glas- oder Stahlmaßstab. Der inkrementale Maßstab liefert Zählimpulse (plus
+Referenzmarke), der absolute Maßstab trägt eine codierte Spur und kennt die
+Position sofort nach dem Einschalten. Themen: Gitterteilung, Interpolation,
+Referenzmarke, Codespur -- die typische Lösung an Werkzeugmaschinen.
+\emph{Quellen:} \cite{heidenhain_linear}.}
+
+Der optische Maßstab besteht aus einem Glasstab oder einem Stahlband mit einer sehr
+feinen, regelmäßigen Strichgitterteilung. Ein beweglicher Abtastkopf, bestehend aus
+einer Lichtquelle, einem zweiten, identischen Gitter und Photodetektoren, bewegt sich
+auf dem Maßstab (\cref{abb:massstab}). Bewegt sich der Abtastkopf entlang des Maßstabs, wandern die beiden Gitter
+periodisch aneinander vorbei. Stehen die Striche beider Gitter genau
+übereinander, so gelangt Licht auf die Photodetektoren. Sind die Gitterstrukturen gegeneinander versetzt,
+so wird das Licht vollständig blockiert. Während sich der Abtastkopf über den Maßstab
+bewegt, wird so ein periodisches Lichtsignal durch die Gitter erzeugt. Photodetektoren wandeln dieses
+periodische Hell-Dunkel-Muster in ein elektrisches Signal um \cite{heidenhain_linear}. Durch Zählen der
+Perioden ergibt sich bereits eine grobe Positionsinformation. Durch die
+elektronische Interpolation innerhalb einer einzelnen Periode steigt die
+Auflösung weit über die Präzision des Gitters.
+
+Beim inkrementalen Maßstab liefert diese Abtastung ausschließlich
+Zählimpulse. Jede durchlaufene Gitterperiode erhöht oder verringert einen
+internen Zähler, aus dessen Stand sich die aktuelle Position ergibt. Da
+dieser Zähler beim Einschalten stets bei null beginnt, ist die tatsächliche
+Position unbekannt, bis eine Referenzfahrt zu einer fest auf dem
+Maßstab markierten Referenzmarke einen Bezug zum Absolutwert herstellt.
+
+Der absolute Maßstab benötigt diese Referenzfahrt nicht. Er trägt zusätzlich
+zur Strichteilung eine oder mehrere Codespuren, deren Muster jeder Position
+einen eindeutigen Code zuordnet (\cref{abb:absolutmassstab}). Meist wird
+dafür der Gray-Code verwendet, bei dem sich benachbarte Codes nur in
+einem einzigen Bit unterscheiden. Dadurch entstehen auch bei leicht versetzter
+Abtastung benachbarter Spuren keine mehrdeutigen Übergänge. Da der Code 
+die Position unmittelbar angibt, ist sie bereits direkt nach dem Einschalten
+bekannt.
+
+Da die Gitterteilung optisch und damit berührungslos abgetastet wird, ist der
+optische Maßstab nahezu verschleißfrei und erreicht Auflösungen im
+Nanometerbereich. Aufgrund seiner hohen Empfindlichkeit gegen Verschmutzung
+und Feuchtigkeit ist eine Verschalung und ein hoher Eindringschutz notwendig.
+Die thermische Ausdehnung des Maßstabkörpers hängt stark von seinem Material
+ab: Bei einem metallischen Maßstab ist die thermische Dehnung deutlich höher
+als bei Glas. Aufgrund seiner hohen Auflösung ist er die in Werkzeugmaschinen
+am weitesten verbreitete Lösung zur direkten Lageerfassung
+\cite{heidenhain_linear}.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.95\textwidth}{!}{%
+  \begin{tikzpicture}[scale=1]
+    \draw[thick] (0,0) rectangle (9,0.6);
+    \foreach \x in {0.2,0.5,...,8.8} { \draw (\x,0) -- (\x,0.6); }
+    \node[font=\small] at (7.0,-0.55) {Maßstab (Strichgitter)};
+
+    \draw[thick] (3.4,0.6) rectangle (5.6,1.1);
+    \foreach \x in {3.6,3.9,...,5.4} { \draw (\x,0.6) -- (\x,1.1); }
+    \node[font=\small] at (7.0,1.3) {Abtastgitter};
+    \draw[-,thin] (6.35,1.25) -- (5.6,0.9);
+
+    \draw[thick] (4.2,2.4) rectangle (4.8,2.9);
+    \node[font=\small] at (4.5,3.15) {LED};
+    \draw[-{Latex[length=2mm]}] (4.5,2.4) -- (4.5,1.15);
+
+    \draw[thick] (4.1,-1.3) rectangle (4.9,-0.7);
+    \draw[-,thin] (4.9,-1.0) -- (5.4,-1.0);
+    \node[font=\small, anchor=west] at (5.4,-1.0) {Photodetektoren};
+    \draw[-{Latex[length=2mm]}] (4.5,0) -- (4.5,-0.65);
+
+    \begin{axis}[
+        at={(9.8cm,-1.4cm)}, anchor=south west,
+        width=3.8cm, height=3.4cm,
+        hide axis, xmin=0,xmax=720,ymin=-1.3,ymax=4.0,
+        clip=false,
+      ]
+      \addplot[thick, domain=0:720, samples=150] {0.9+0.65*sin(x)};
+      \addplot[thick, domain=0:720, samples=150] {3.1+0.65*sin(x+90)};
+    \end{axis}
+    \node[font=\small, align=left] at (13.2,-0.4) {Signale $90^\circ$\\versetzt};
+
+    % Gitterperiode: naeher am Gitter, konvergierende Pfeile (von aussen nach innen)
+    \draw[dashed] (0.2,0) -- (0.2,-0.9);
+    \draw[dashed] (0.5,0) -- (0.5,-0.9);
+    \draw[-{Latex[length=1.8mm]}] (-0.5,-0.7) -- (0.15,-0.7);
+    \draw[-{Latex[length=1.8mm]}] (1.2,-0.7) -- (0.55,-0.7);
+    \node[font=\small, anchor=west] at (1.5,-0.7) {Gitterperiode};
+  \end{tikzpicture}}
+  \caption{Photoelektrische Abtastung eines optischen Maßstabs.}
+  \label{abb:massstab}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.85\textwidth}{!}{%
+  \begin{tikzpicture}[scale=1, y=0.6cm]
+    % Echter 4-Bit-Gray-Code (reflected binary Gray code, n=8..15): je Spalte
+    % unterscheiden sich benachbarte Codewoerter nur in genau einem Bit.
+    \foreach \v [count=\j from 0] in {white,black,black,white,white,black,black,white}
+      { \fill[fill=\v, draw=black] (\j*0.9,0) rectangle ++(0.9,0.85); }
+    \foreach \v [count=\j from 0] in {white,white,black,black,black,black,white,white}
+      { \fill[fill=\v, draw=black] (\j*0.9,-1) rectangle ++(0.9,0.85); }
+    \foreach \v [count=\j from 0] in {black,black,black,black,white,white,white,white}
+      { \fill[fill=\v, draw=black] (\j*0.9,-2) rectangle ++(0.9,0.85); }
+    \foreach \v [count=\j from 0] in {black,black,black,black,black,black,black,black}
+      { \fill[fill=\v, draw=black] (\j*0.9,-3) rectangle ++(0.9,0.85); }
+    \node[font=\small, anchor=east] at (-0.2,0) {Spur $2^0$};
+    \node[font=\small, anchor=east] at (-0.2,-1) {Spur $2^1$};
+    \node[font=\small, anchor=east] at (-0.2,-2) {Spur $2^2$};
+    \node[font=\small, anchor=east] at (-0.2,-3) {Spur $2^3$};
+    \node[font=\small, red, anchor=south] at (2*0.9+0.45,1.15) {Abtastposition};
+    \draw[thick, dashed, red] (2*0.9+0.45,1.0) -- (2*0.9+0.45,-3);
+    \node[font=\small, anchor=west] at (8.4,-1.5) {Codewort: 1111};
+    \foreach \x in {0,0.45,...,7.1} { \draw (\x,-4.3) -- (\x,-3.9); }
+    \draw[thick] (0,-4.3) rectangle (7.2,-3.9);
+    \node[font=\small, anchor=east] at (-0.2,-4.1) {Inkremental};
+  \end{tikzpicture}}
+  \caption{Codespur eines absoluten Maßstabs (Gray-Code).}
+  \label{abb:absolutmassstab}
+\end{figure}
+
+\section{Laserinterferometrie}
+\kurzfassung{Ganz grundlegende Einordnung -- die Interferometrie ist Gegenstand
+von Thema~1 (Laserscan/Triangulation/Konfokal/Interferometrie) und wird dort
+vertieft. Hier wird nur das Grundprinzip erklärt: Überlagerung von Referenz-
+und Messstrahl, Entstehung von Interferenzstreifen bei Spiegelbewegung und die
+daraus folgende Wegmessung in Einheiten von $\lambda/2$. Kein detaillierter
+optischer Aufbau, keine Fehlerbetrachtung (Luftbrechzahl u.\,Ä.).
+\emph{Quellen:} bewusst keine -- eine Vertiefung würde die Abgrenzung zu
+Thema~1 unterlaufen.}
+
+Die Laserinterferometrie nutzt die Interferenz von Laserlicht zur
+hochauflösenden Wegmessung. Ein Laserstrahl wird in einen Referenzstrahl und
+einen Messstrahl aufgeteilt. Der Messstrahl wird an einem mit dem Messobjekt
+verbundenen, beweglichen Spiegel reflektiert und anschließend mit dem
+Referenzstrahl überlagert. Bewegt sich der Spiegel, ändert sich die optische
+Weglänge des Messstrahls und damit die Phasenlage zwischen beiden Strahlen,
+wodurch am Detektor ein periodisches Hell-Dunkel-Muster aus
+Interferenzstreifen entsteht. Jeder gezählte Streifenwechsel entspricht einer
+Spiegelbewegung von einer halben Wellenlänge:
+\begin{equation}
+  s = N\,\frac{\lambda}{2}
+  \label{eq:interferometer}
+\end{equation}
+wobei $N$ die Anzahl der gezählten Streifenwechsel und $\lambda$ die
+Laserwellenlänge bezeichnet.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.75\textwidth}{!}{%
+  \begin{tikzpicture}[scale=1]
+    \draw[thick] (0,1) rectangle (1.6,1.8);
+    \node[font=\small] at (0.8,1.4) {Laser};
+    \draw[thick,-{Latex[length=2.5mm]}] (1.6,1.4) -- (3.8,1.4);
+
+    \draw[thick] (3.4,1.0) -- (4.2,1.8);
+    \node[font=\small, anchor=south] at (5.5,1.55) {Strahlteiler};
+
+    % Referenzstrahl (gestrichelt, bidirektional -- Reflexion am Spiegel) zum festen Spiegel
+    \draw[thick, dashed, {Latex[length=2.5mm]}-{Latex[length=2.5mm]}] (3.8,1.4) -- (3.8,3.4);
+    \node[font=\small] at (2.7,2.5) {Referenz};
+    \draw[thick] (3.4,3.4) rectangle (4.2,3.6);
+    \node[font=\small] at (3.8,3.85) {fester Spiegel};
+
+    % Messstrahl (bidirektional -- Reflexion am Spiegel) zum beweglichen Spiegel
+    \draw[thick,{Latex[length=2.5mm]}-{Latex[length=2.5mm]}] (3.8,1.4) -- (7.0,1.4);
+    \draw[thick] (7.0,1.0) rectangle (7.2,1.8);
+    \node[font=\small, align=center] at (7.6,0.6) {beweglicher\\Spiegel};
+    \draw[-{Latex[length=2.5mm]}, thick] (7.3,1.9) -- (8.4,1.9) node[right,font=\small] {$s$};
+
+    % Strahl zum Detektor (einheitlicher Ansetzpunkt am Strahlteilerzentrum)
+    \draw[thick,-{Latex[length=2.5mm]}] (3.8,1.4) -- (3.8,-0.6);
+    \draw[thick] (3.4,-1.2) rectangle (4.2,-0.6);
+    \node[font=\small] at (3.8,-1.5) {Detektor};
+
+    \foreach \x in {3.45,3.55,...,4.15} { \draw[gray] (\x,-1.15) -- (\x,-0.65); }
+    \node[font=\small, align=left] at (6.5,-0.9) {periodisches\\Streifenmuster};
+    \draw[-{Latex[length=2mm]}, gray] (5.2,-0.9) -- (4.3,-0.9);
+
+    \node[font=\small] at (0.8,2.9) {$s=N\,\lambda/2$};
+  \end{tikzpicture}}
+  \caption{Prinzip der Laserinterferometrie (Überlagerung von Referenz- und Messstrahl).}
+  \label{abb:interferometer}
+\end{figure}
+
+Da die Wellenlänge des Lasers eine über weite Bereiche stabile und
+rückführbare Längeneinheit darstellt, erreicht die Laserinterferometrie die
+höchste Auflösung aller linearen Wegmessverfahren und dient häufig als
+Referenz, an der andere Aufnehmer kalibriert werden. Eine vertiefte
+Behandlung des interferometrischen Aufbaus und der zugehörigen
+Fehlereinflüsse erfolgt hier nicht, da die
+Laserinterferometrie Gegenstand von Thema~1 (Laserscan/Triangulation/
+Konfokal/Interferometrie) ist.
+
+\section{Verfahrensvergleich}
+\kurzfassung{Gegenüberstellung aller behandelten Verfahren hinsichtlich
+Messbereich, Auflösung, Berührung und typischer Anwendung als Entscheidungs\-
+hilfe. \emph{Quellen:} \cite{novotechnik_lwh_datasheet} (Potentiometer),
+\cite{rdp_lvdt_d5d6} (LVDT), \cite{microepsilon_capacitive} (Kapazitiv),
+\cite{balluff_btl_c1} (Magnetostriktiv) und \cite{heidenhain_linear}
+(Optischer Maßstab) -- jeweils reale Herstellerdatenblätter, die die
+Richtwerte im Ballpark bestätigen; für das Interferometer bewusst keine
+Quelle, siehe Abschnitt Laserinterferometrie oben.}
+
+\Cref{tab:wegvergleich} fasst die fünf behandelten
+Wegmessverfahren sowie Laserinterferometer zusammen. Die Auflösungs- und
+Messbereichswerte sind für alle Verfahren außer dem Interferometer durch
+Herstellerdatenblätter belegt.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{@{}lXXXX@{}}
+    \toprule
+    \textbf{Verfahren} & \textbf{Messbereich} & \textbf{Auflösung} &
+    \textbf{Berührung} & \textbf{Typ.\ Anwendung} \\
+    \midrule
+    Potentiometer     & mm\,–\,m        & $\sim\!\SI{10}{\micro\meter}$ \cite{novotechnik_lwh_datasheet} & ja  & einfache Lageerf. \\
+    LVDT              & $\pm$mm\,–\,cm  & $<\!\SI{1}{\micro\meter}$ \cite{rdp_lvdt_d5d6} & nein& Prüftechnik \\
+    Kapazitiv         & \si{\micro\meter}\,–\,mm & nm-Bereich \cite{microepsilon_capacitive} & nein & Feinmesstechnik \\
+    Magnetostriktiv   & bis mehrere m   & $\sim\!\SI{1}{\micro\meter}$ \cite{balluff_btl_c1} & nein& Hydraulikzylinder \\
+    Optischer Maßstab & mm\,–\,m        & nm\,–\,\si{\micro\meter} \cite{heidenhain_linear} & nein& Werkzeugmaschinen \\
+    Interferometer    & bis m           & sub-nm                        & nein& Kalibrierung/Normal \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Vergleich linearer Wegmessverfahren (Richtwerte).}
+  \label{tab:wegvergleich}
+\end{table}
+
+% ---- Planungs-/Kurzfassungsbefehle fuer die folgenden Kapitel wiederherstellen ----
+\let\planung\planungORIG
+\let\kurzfassung\kurzfassungORIG

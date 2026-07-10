@@ -1,0 +1,124 @@
+% =====================================================================
+%  Kapitel 1 – Einleitung & Zielsetzung   (Budget: 2 Seiten)
+% =====================================================================
+\chapter{Einleitung und Zielsetzung}
+\label{kap:einleitung}
+
+\planung{2 Seiten}
+{Motivation der Weg-, Winkel-, Geschwindigkeits- und Beschleunigungs\-messung
+in der Präzisionsmesstechnik; Abgrenzung der vier Messgrößen und ihres
+Zusammenhangs (Ableitungskette); Einführung des durchgängigen Motivs
+\emph{direkte vs.\ abgeleitete Messgröße}; knappe Zielsetzung (¼--½ Seite), die
+den roten Faden eröffnet und in \cref{kap:zusammenfassung} wieder aufgegriffen
+wird; abschließend die (bewusst knappe) Themenabgrenzung. Roter Faden: von der
+Lage (Weg/Winkel) über deren Ableitungen zur Sensorfusion.}
+{
+  \item \textbf{Diagramm} „Ableitungskette``: Lage $\;\xrightarrow{d/dt}\;$
+        Geschwindigkeit $\;\xrightarrow{d/dt}\;$ Beschleunigung
+        (und umgekehrt via Integration) — als Übersichtsgrafik.
+  \item \textbf{Schema} „direkt vs.\ abgeleitet``: dieselbe Größe unmittelbar
+        gemessen oder rechnerisch (Differentiation/Integration) gewonnen.
+  \item \textbf{Tabelle} „Gliederungsübersicht`` mit Kapiteln und Seitenbudget
+        (optional, macht den Aufbau transparent).
+}
+
+\kurzfassung{Die Einleitung führt in das Themenfeld ein und begründet, warum
+die präzise Erfassung von Lage, Geschwindigkeit und Beschleunigung in
+Fertigung, Antriebstechnik und Fahrzeugtechnik von zentraler Bedeutung ist.
+Anschließend werden die vier Messgrößen sauber gegeneinander abgegrenzt und
+über die Differentiation bzw.\ Integration in Beziehung gesetzt. Den Abschluss
+bildet ein Überblick über Ziel und Aufbau der Arbeit. \emph{Scope-Hinweis:}
+Hier bewusst nur Motivation und Einordnung -- keine Sensorprinzipien, keine
+Messunsicherheitsbetrachtung (letztere behandelt eine andere Gruppe).
+\emph{Quellen:} \cite{jcgm_vim}.}
+
+\section{Motivation}
+\kurzfassung{Kurzer Aufriss, wo überall Bewegungsgrößen gemessen werden:
+Positionierung von Werkzeugmaschinen, Lageregelung in Robotern, Fahrdynamik-
+und Sicherheitssysteme im Fahrzeug. Ziel ist es, dem Leser die praktische
+Relevanz und die geforderten Genauigkeiten (µm bis nm, Winkelsekunden) vor
+Augen zu führen.}
+
+\section{Abgrenzung der Messgrößen}
+\kurzfassung{Definition von Weg~$s$ und Winkel~$\varphi$ als Lagegrößen sowie
+deren zeitlichen Ableitungen Geschwindigkeit ($v=\dot{s}$, $\omega=\dot\varphi$)
+und Beschleunigung ($a=\ddot{s}$, $\alpha=\ddot\varphi$). Es wird betont, dass
+sich alle vier Größen ineinander umrechnen lassen -- durch Differentiation
+(rauschverstärkend) oder Integration (driftbehaftet). Dieser Zusammenhang ist
+der rote Faden der gesamten Arbeit. \emph{Quellen:} \cite{jcgm_vim} (Definition
+von Messgröße und abgeleiteter Größe).}
+Lage (Weg~$s$, Winkel~$\varphi$), Geschwindigkeit
+($v=\dot{s}$, $\omega=\dot{\varphi}$) und Beschleunigung
+($a=\ddot{s}$, $\alpha=\ddot{\varphi}$) stehen über Differentiation bzw.
+Integration in Zusammenhang.
+
+\bildplatz{3.6cm}{Zusammenhang von Lage, Geschwindigkeit und Beschleunigung.}{abb:ableitungskette}
+{Waagerechte Kette mit drei beschrifteten Blöcken „Lage $s,\varphi$``,
+„Geschwindigkeit $v,\omega$`` und „Beschleunigung $a,\alpha$``. Nach rechts
+weisende Pfeile sind mit „$d/dt$`` (Differentiation) beschriftet, nach links
+weisende Pfeile darunter mit „$\int dt$`` (Integration). An den
+Integrationspfeilen kleiner Hinweis „Drift``, an den Differentiationspfeilen
+„Rauschverstärkung``. Schlicht, schwarz-weiß, ohne Farbflächen.}
+
+\section{Direkte und abgeleitete Messgrößen}
+\label{sec:direktabgeleitet}
+\kurzfassung{Aufbauend auf der Ableitungskette wird der für die gesamte Arbeit
+zentrale Gegensatz zwischen \emph{direkt gemessenen} und \emph{abgeleiteten}
+Größen eingeführt: Eine Größe kann entweder unmittelbar über ein geeignetes
+physikalisches Prinzip erfasst werden (z.\,B.\ Weg über einen Maßstab,
+Beschleunigung über ein Feder-Masse-System) oder rechnerisch aus einer anderen
+Größe gewonnen werden -- durch \emph{Differentiation} (Weg $\to$ Geschwindigkeit
+$\to$ Beschleunigung, rauschverstärkend) oder \emph{Integration} (Beschleunigung
+$\to$ Geschwindigkeit $\to$ Lage, driftbehaftet). Diese Unterscheidung entscheidet
+über Rauschen, Drift, Latenz und Aufwand. Sie wird in den folgenden Kapiteln nicht
+erneut hergeleitet, sondern nur noch kurz aufgegriffen -- unter anderem als eigene
+Zeile im \emph{Sensorprofil} jedes Verfahrens (\cref{kap:grundlagen}).
+\emph{Quellen:} \cite{jcgm_vim} (Begriffe Messgröße/abgeleitete Größe).}
+Ob eine Bewegungsgröße \emph{direkt} oder \emph{abgeleitet} bestimmt wird, ist
+keine Eigenschaft der Größe selbst, sondern der gewählten Messmethode: Aus dem
+Signal eines einzigen Wegaufnehmers lassen sich durch zeitliche Ableitung auch
+Geschwindigkeit und Beschleunigung gewinnen -- allerdings mit den bekannten
+Nachteilen (Rauschverstärkung bzw.\ Drift), die in den \cref{kap:geschwindigkeit}
+und~\ref{kap:sensorfusion} vertieft werden.
+
+\section{Zielsetzung und Aufbau der Arbeit}
+\kurzfassung{Formulierung des Ziels (systematischer Überblick über Verfahren
+der linearen Weg- und Winkelmessung sowie der Geschwindigkeits- und
+Beschleunigungsmessung) und kurze Vorstellung der Kapitelabfolge von den
+Grundlagen (\cref{kap:grundlagen}) bis zur Zusammenfassung
+(\cref{kap:zusammenfassung}). Hier wird der \emph{rote Faden} der Arbeit
+eröffnet, der in der Zusammenfassung wieder aufgegriffen wird.}
+
+\section{Themenabgrenzung}
+\label{sec:abgrenzung}
+\planung{ca.\ 0,5 Seite}
+{Explizite Abgrenzung gegenüber den parallel bearbeiteten Themen, damit keine
+Doppelungen entstehen (Vorgabe: Themen werden nur einmal pro Gruppe bearbeitet;
+Überschneidungen werden vermieden bzw.\ minimiert). Diese Box dient der
+Redaktionskontrolle -- der eigentliche Abgrenzungstext steht darunter.}
+{
+  \item \textbf{Thema 1} (Laserscan, Triangulation, Konfokal,
+        \emph{Interferometrie}) $\Rightarrow$ Laserinterferometrie hier nur kurz
+        als hochauflösendes Referenzverfahren, keine Vertiefung.
+  \item \textbf{Thema 3} (\emph{induktive und kapazitive} Sensortechnik,
+        Ultraschall, Wirbelstrom) $\Rightarrow$ LVDT und kapazitiver Aufnehmer
+        nur in ihrer Rolle als Wegaufnehmer, Sensorphysik/Elektronik dort.
+  \item \textbf{Thema 8} (3D-Koordinatenmesstechnik, Abtastköpfe, Scanner,
+        Maschinendynamik) $\Rightarrow$ KMG nur als Träger linearer Maßstäbe
+        erwähnt, nicht die Maschine/Antastung selbst.
+  \item \textbf{Themen 2/14} (KI in der Messtechnik) $\Rightarrow$ KI nur als
+        Trend im Ausblick, keine eigene KI-Betrachtung.
+}
+\kurzfassung{Kurzer Absatz, der den Fokus dieser Arbeit auf das \emph{Messen der
+Bewegungsgrößen} (Weg, Winkel, Lage, Geschwindigkeit, Beschleunigung) festlegt
+und benachbarte Verfahren, die Gegenstand eigenständiger Arbeiten sind, bewusst
+ausklammert bzw.\ nur so weit aufgreift, wie es der Zusammenhang erfordert.}
+Der Schwerpunkt dieser Arbeit liegt auf der \emph{messtechnischen Erfassung von
+Lage, Geschwindigkeit und Beschleunigung} mittels linearer Weg- und
+Winkelaufnehmer. Verfahren, die in benachbarten Arbeiten vertieft behandelt
+werden -- insbesondere die Interferometrie und optische Scan-/Triangulations\-
+verfahren, die allgemeine Theorie induktiver und kapazitiver Sensoren sowie die
+3D-Koordinatenmesstechnik -- werden hier nur insoweit gestreift, wie es für das
+Verständnis der Bewegungsmessung erforderlich ist. Die primären Anwendungs\-
+beispiele stammen aus dem \emph{Werkzeugmaschinenbau} und sekundär aus der
+\emph{Industrierobotik} (Sechsachs-Knickarmroboter).

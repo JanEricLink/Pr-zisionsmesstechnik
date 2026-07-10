@@ -1,0 +1,457 @@
+% =====================================================================
+%  Kapitel 4 – Winkelmesstechnik   (Budget: 4 Seiten)
+% =====================================================================
+\chapter{Winkelmesstechnik}
+\label{kap:winkelmesstechnik}
+
+\planung{4 Seiten}
+{Rotatorisches Pendant zu Kapitel~\ref{kap:wegmesstechnik}: Erfassung von
+Drehwinkel und -stellung. Aufbau je Prinzip analog (Prinzip, Aufbau, Signal,
+Auflösung, Anwendung). Schwerpunkt auf inkrementalen und absoluten Drehgebern
+sowie Resolver; kurzer Vergleich zur linearen Messung.}
+{
+  \item \textbf{Prinzipskizze} inkrementaler Drehgeber (Codescheibe, Abtastung,
+        A/B/N-Signale).
+  \item \textbf{Diagramm} Quadratursignale A/B mit Drehrichtungserkennung und
+        Flankenauswertung (x1/x2/x4).
+  \item \textbf{Skizze} absolute Codescheibe (Gray-Code) mit Auflösung
+        $2^n$ Schritte pro Umdrehung.
+  \item \textbf{Prinzipskizze} Resolver mit Sin/Cos-Ausgang.
+  \item \textbf{Tabelle} Vergleich inkremental / absolut / Resolver / magnetisch.
+  \item \textbf{Skizze} Zusammenhang linear/rotatorisch (Zahnstange + Zahnrad,
+        Einheitskreis, $s=r\varphi$) als Einstieg.
+}
+
+\kurzfassung{Dieses Kapitel überträgt die Systematik der linearen Wegmessung auf
+die Drehbewegung. Vorgestellt werden inkrementale Drehgeber (Zählimpulse,
+Referenzmarke), absolute Drehgeber (codierte Scheibe, sofortige Positions\-
+kenntnis), Resolver (robuster Drehtransformator für die Antriebstechnik) und
+magnetische Drehgeber (Hall/AMR/GMR). Für jedes Prinzip: Aufbau, Signalbild,
+Auflösung und typische Einsatzfelder, abgeschlossen durch einen Vergleich.
+Als Anwendungsbezug stehen \emph{rotatorische Vorschub- und Rundachsen von
+Werkzeugmaschinen} (Spindel-/Servoachsen) im Vordergrund, sekundär die
+\emph{Gelenkwinkelgeber von Sechsachs-Knickarmrobotern}. \emph{Scope-Hinweis:}
+Behandelt wird die Winkel-/Drehstellungsmessung als solche; die Umrechnung in
+Drehzahl folgt erst in \cref{kap:geschwindigkeit}. Der Resolver wird nur in
+seiner Funktion als robuster Winkelgeber dargestellt -- die allgemeine Theorie
+induktiver Wandler ist Gegenstand einer eigenständigen Arbeit (Thema induktive/
+kapazitive Sensortechnik). Einleitend wird zudem der enge Zusammenhang zwischen
+linearer und rotatorischer Messung herausgestellt (Abrollbedingung $s=r\varphi$,
+Einheitskreis), sodass beide als eng verwandte -- nicht als getrennte --
+Verfahren erscheinen (vgl.\ \cref{abb:linrot}). \emph{Quellen:}
+\cite{heidenhain_rotary, ad_resolver_mt030, jogschies_magnetoresistive}.}
+
+Die Winkelmesstechnik ist quasi das rotatorische Gegenstück zur linearen
+Wegmessung aus \cref{kap:wegmesstechnik}. Statt einer geradlinigen Verschiebung
+interessiert hier die Drehstellung einer Welle -- im Grunde dieselbe Frage,
+nur um eine Achse gedreht. Beide Größen hängen über die Abrollbedingung ganz
+direkt zusammen: Rollt ein Rad mit dem Radius~$r$ um den Winkel~$\varphi$ ab, so
+legt sein Umfang den geradlinigen Weg
+\begin{equation}
+  s = r\,\varphi
+  \label{eq:abrollbedingung}
+\end{equation}
+zurück (\cref{abb:linrot}). Diesen Zusammenhang nutzt man in der Praxis in
+beide Richtungen: Ein Drehgeber an einer Kugelgewindespindel misst über die
+bekannte Spindelsteigung indirekt eine Linearbewegung, und umgekehrt kann ein
+Linearmaßstab an einem Abrollumfang genauso gut eine Drehstellung erfassen
+\cite{heidenhain_rotary}. Lineare und rotatorische Messung sind also keine
+zwei getrennten Welten, sondern letztlich zwei Ansichten derselben
+Bewegungsgröße -- weshalb die im Folgenden vorgestellten Verfahren den
+linearen Prinzipien aus Kapitel~3 auch weitgehend entsprechen und nach
+demselben Muster behandelt werden.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.5\textwidth}{!}{%
+  \begin{tikzpicture}[scale=1]
+    % Kreisbogen (240 Grad, durchgezogen)
+    \draw[thick] (3.759,2.6) arc (30:270:1.8);
+    % fehlendes Stueck (120 Grad) gestrichelt ergaenzt
+    \draw[thin, dashed] (2.2,-0.1) arc (-90:30:1.8);
+    % Mittelpunkt
+    \fill (2.2,1.7) circle (1.5pt);
+    % Radius nach unten (zum unteren offenen Ende), mit r beschriftet
+    \draw[-{Latex[length=2mm]}] (2.2,1.7) -- (2.2,-0.1) node[midway, left, font=\small] {$r$};
+    % Radius zum rechten offenen Ende
+    \draw[-{Latex[length=2mm]}] (2.2,1.7) -- (3.759,2.6);
+    % Winkel phi zwischen den beiden Radien (in der Luecke)
+    \draw (2.2,1.7) ++(-90:0.6) arc (-90:30:0.6);
+    \node[font=\small] at ({2.2+0.85*cos(-30)},{1.7+0.85*sin(-30)}) {$\varphi$};
+    % Gerade Linie vom unteren offenen Ende nach rechts (abgerollte Laenge, ohne Pfeile)
+    \draw[thick] (2.2,-0.1) -- (6.0,-0.1);
+    % Bemassung darunter (Masshilfslinien gestrichelt + Masslinie mit Pfeilen)
+    \draw[dashed] (2.2,-0.1) -- (2.2,-0.9);
+    \draw[dashed] (6.0,-0.1) -- (6.0,-0.9);
+    \draw[{Latex[length=2mm]}-{Latex[length=2mm]}] (2.2,-0.75) -- (6.0,-0.75) node[midway, below, font=\small] {$s = r\,\varphi$};
+  \end{tikzpicture}}
+  \caption{Zusammenhang von linearer und rotatorischer Messung ($s=r\varphi$).}
+  \label{abb:linrot}
+\end{figure}
+
+\section{Grundbegriffe: Auflösung und Genauigkeit rotatorischer Geber}
+\kurzfassung{Klärung der rotatorischen Kenngrößen: Schritte bzw.\ Impulse pro
+Umdrehung, Winkelauflösung in Grad/Winkelsekunden, sowie die Unterscheidung von
+Singleturn (Position innerhalb einer Umdrehung) und Multiturn (Zählung ganzer
+Umdrehungen).}
+
+Die wichtigste Kenngröße eines Drehgebers ist seine Winkelauflösung. Sie wird
+meist über die Zahl~$N$ der unterscheidbaren Schritte pro Umdrehung angegeben,
+woraus sich der kleinste auflösbare Winkel direkt ergibt:
+\begin{equation}
+  \Delta\varphi = \frac{360^\circ}{N}
+  \label{eq:winkelaufloesung}
+\end{equation}
+Da eine volle Umdrehung $360^\circ$ umfasst, wird der Winkel je nach geforderter
+Feinheit in Grad, Winkelminuten~($'$) oder Winkelsekunden~($''$) angegeben, wobei
+$1^\circ = 60'= 3600''$ gilt. Bei hochauflösenden Gebern mit mehreren Millionen
+Schritten pro Umdrehung landet man damit schnell im Bereich weniger
+Winkelsekunden -- für die meisten Anwendungen mehr als genug.
+
+Neben der Auflösung zählt, wie weit der Geber überhaupt zählen kann. Ein
+\emph{Singleturn}-Geber kennt seine Position nur innerhalb einer einzigen
+Umdrehung und fängt danach wieder bei null an. Ein \emph{Multiturn}-Geber
+merkt sich zusätzlich, wie viele ganze Umdrehungen bereits vergangen sind, und
+kennt seine absolute Position so auch über viele Umdrehungen hinweg
+\cite{heidenhain_rotary}. Wichtig ist diese Unterscheidung vor allem bei
+absoluten Drehgebern -- ein inkrementaler Geber zählt seine Impulse ohnehin
+einfach fortlaufend weiter.
+
+\section{Inkrementale Drehgeber}
+\sensorprofil{r}{r}{r}{l}
+\kurzfassung{Eine rotierende Strichscheibe wird photoelektrisch abgetastet und
+liefert zwei um $90^\circ$ versetzte Signale (A, B) plus einen Referenzimpuls
+(N) je Umdrehung. Aus der Reihenfolge der Flanken folgt die Drehrichtung, aus
+der Flankenzahl der Winkel. Themen: Aufbau, Quadraturauswertung, Auflösungs\-
+erhöhung (x1/x2/x4). \emph{Quellen:} \cite{heidenhain_rotary}.}
+
+Im Grunde macht der inkrementale Drehgeber nichts anderes als der inkrementale
+optische Maßstab aus \cref{kap:wegmesstechnik} -- nur eben auf einer
+rotierenden Scheibe statt auf einem geraden Band. Auf einer mit der Welle
+verbundenen Strichscheibe sitzt eine feine, regelmäßige Strichteilung, die nach
+demselben photoelektrischen Prinzip abgetastet wird: Eine Lichtquelle
+durchleuchtet die rotierende Scheibe, dahinter erzeugen Photodetektoren ein
+periodisches Hell-Dunkel-Signal (\cref{abb:inkrementalgeber}). Die Abtastung
+ist so angeordnet, dass zwei um $90^\circ$ phasenversetzte Signale~$A$ und~$B$
+entstehen (\cref{abb:quadratur}). Aus der Reihenfolge, in der deren Flanken
+eintreffen, lässt sich die Drehrichtung ablesen, aus der Anzahl der gezählten
+Flanken der überstrichene Winkel \cite{heidenhain_rotary}. Da jede der beiden
+Spuren pro Gitterperiode eine steigende und eine fallende Flanke liefert, lässt
+sich die Zahl der auswertbaren Schritte gegenüber der physikalischen
+Strichzahl~$z$ noch vervielfachen, je nachdem wie viele dieser Flanken man
+mitzählt:
+\begin{equation}
+  N = z \cdot a, \qquad a \in \{1,\,2,\,4\}
+  \label{eq:inkremental}
+\end{equation}
+Dabei ist~$a$ der Auswertefaktor der Ein-, Zwei- oder Vierflankenauswertung
+(x1/x2/x4), der über \cref{eq:winkelaufloesung} direkt in die Winkelauflösung
+eingeht.
+
+Der Nachteil des inkrementalen Verfahrens: Der Zähler fängt beim Einschalten
+immer bei null an, die absolute Winkelstellung ist also zunächst unbekannt.
+Erst eine Referenzfahrt bis zu einem einzelnen, fest auf der Scheibe markierten
+Referenzimpuls~$N$ stellt den Bezug zur Absolutlage her. Dafür ist der Geber,
+weil die Strichscheibe rein optisch und berührungslos abgetastet wird, nahezu
+verschleißfrei und erreicht durch elektronische Interpolation der Signale sehr
+hohe Auflösungen -- weshalb er in der Antriebstechnik nach wie vor häufig zur
+Winkel- und Drehzahlerfassung eingesetzt wird \cite{heidenhain_rotary}.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.55\textwidth}{!}{%
+  \begin{tikzpicture}[scale=1]
+    \draw[thick] (0,0) circle (2.0);
+    \foreach \a in {0,4.5,...,356} { \draw (0,0) ++(\a:1.7) -- ++(\a:2.0); }
+    \draw[thick] (0,0) circle (0.35);
+    \draw[thick] (-0.15,-0.15) rectangle (0.15,0.15);
+    \node[font=\small, align=center] at (-3.6,0) {Welle mit\\Codescheibe};
+    \draw[-,thin] (-2.9,0) -- (-0.4,0);
+    % LED oben
+    \draw[thick] (-0.3,3.1) rectangle (0.3,3.6);
+    \node[font=\small] at (0,3.85) {LED};
+    \draw[-{Latex[length=2mm]}] (0,3.1) -- (0,2.05);
+    % Photodetektoren A/B unten, leicht versetzt und mit Abstand zur Scheibe
+    \draw[thick] (-0.65,-3.3) rectangle (-0.25,-2.9);
+    \draw[thick] (0.25,-3.3) rectangle (0.65,-2.9);
+    \node[font=\small] at (-0.45,-3.55) {A};
+    \node[font=\small] at (0.45,-3.55) {B};
+    \draw[-{Latex[length=1.8mm]}] (-0.45,-2.05) -- (-0.45,-2.85);
+    \draw[-{Latex[length=1.8mm]}] (0.45,-2.05) -- (0.45,-2.85);
+    % Referenzmarke N (innerer, einzelner Strich) + eigener Detektor, rechts abgesetzt
+    \draw[thick, red] (0,0) ++(-45:0.9) -- ++(-45:0.8);
+    \draw[thick, red] (1.9,-2.6) rectangle (2.3,-2.2);
+    \node[font=\small, red] at (2.5,-2.4) {N};
+    \draw[-{Latex[length=1.8mm]}, red] (2.1,-2.15) .. controls (2.1,-1.3) and (1.4,-0.9) .. (0.75,-0.75);
+    % Drehrichtung
+    \draw[-{Latex[length=2.5mm]}, thick] (2.4,0.7) arc (20:70:2.4);
+    \node[font=\small] at (2.85,1.6) {$\omega$};
+    % Signale angedeutet
+    \node[font=\small, align=left] at (3.3,-1.6) {Ausgangs-\\signale\\$A,B,N$};
+  \end{tikzpicture}}
+  \caption{Aufbau eines inkrementalen Drehgebers.}
+  \label{abb:inkrementalgeber}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.95\textwidth}{!}{%
+  \begin{tikzpicture}[scale=1, x=0.9cm]
+    % Signal A (Rechteck)
+    \draw[thick] (0,3) -- (1,3) -- (1,4) -- (3,4) -- (3,3) -- (5,3) -- (5,4) -- (7,4) -- (7,3) -- (9,3) -- (9,4) -- (10,4);
+    \node[font=\small] at (-0.6,3.5) {$A$};
+    % Signal B (um 90 Grad versetzt)
+    \draw[thick] (0,1) -- (2,1) -- (2,2) -- (4,2) -- (4,1) -- (6,1) -- (6,2) -- (8,2) -- (8,1) -- (10,1);
+    \node[font=\small] at (-0.6,1.5) {$B$};
+    % Referenzimpuls N
+    \draw[thick, red] (9.3,-0.5) -- (9.3,0.3) -- (9.7,0.3) -- (9.7,-0.5);
+    \node[font=\small, red] at (10.3,-0.1) {$N$};
+
+    % Rechtslauf-Hinweis (A eilt B voraus)
+    \draw[-{Latex[length=1.8mm]}] (1,4.5) -- (2,4.5);
+    \node[font=\small, anchor=south] at (1.5,4.55) {Rechtslauf: $A$ vor $B$};
+
+    % Auswertbare Flanken (x1/x2/x4) unten angedeutet
+    \draw[dotted] (1,3) -- (1,-1.3);
+    \draw[dotted] (2,1) -- (2,-1.3);
+    \draw[dotted] (3,4) -- (3,-1.3);
+    \draw[dotted] (4,2) -- (4,-1.3);
+    \node[font=\scriptsize] at (1,-1.5) {x1};
+    \node[font=\scriptsize] at (2,-1.8) {x2};
+    \node[font=\scriptsize] at (3,-1.5) {x2};
+    \node[font=\scriptsize] at (4,-1.8) {x4};
+    \node[font=\small, anchor=west] at (10.5,-1.5) {steigende/fallende Flanken};
+
+    \draw[-{Latex[length=2mm]}] (-1,0) -- (11,0) node[right,font=\small]{$t$};
+  \end{tikzpicture}}
+  \caption{Quadratursignale A/B und Drehrichtungserkennung.}
+  \label{abb:quadratur}
+\end{figure}
+
+\section{Absolute Drehgeber}
+\sensorprofil{l}{r}{r}{l}
+\kurzfassung{Die Codescheibe trägt mehrere Spuren, sodass jede Winkelstellung
+einem eindeutigen (meist Gray-)Codewort entspricht -- die Position ist sofort
+nach dem Einschalten bekannt, ohne Referenzfahrt. Themen: Single-/Multiturn,
+Gray-Code, Zusammenhang Bitbreite $\leftrightarrow$ Auflösung. \emph{Quellen:}
+\cite{heidenhain_rotary}.}
+
+Der absolute Drehgeber ist letztlich die rotatorische Version des absoluten
+optischen Maßstabs aus \cref{kap:wegmesstechnik}. Statt einer einzelnen
+Strichspur trägt die Codescheibe hier mehrere konzentrische Spuren, die
+zusammen jeder Winkelstellung ein eindeutiges Codewort zuordnen
+(\cref{abb:absolutgeber}). Tastet man~$n$ Spuren gleichzeitig ab, lassen sich so
+\begin{equation}
+  N = 2^n
+  \label{eq:absolut}
+\end{equation}
+verschiedene Positionen je Umdrehung unterscheiden -- eingesetzt in
+\cref{eq:winkelaufloesung} ergibt das direkt die Winkelauflösung. Codiert wird
+meist im Gray-Code, bei dem sich zwei benachbarte Codewörter nur in genau einem
+Bit unterscheiden. So entstehen auch dann keine mehrdeutigen Übergänge, wenn die
+einzelnen Spuren nicht ganz exakt zur gleichen Zeit abgetastet werden
+\cite{heidenhain_rotary}.
+
+Der große Pluspunkt gegenüber dem inkrementalen Geber: Der Code gibt die
+Winkelstellung direkt an, die Position ist also schon unmittelbar nach dem
+Einschalten bekannt -- ganz ohne Referenzfahrt. In der einfachsten Ausführung
+als Singleturn-Geber gilt das allerdings nur innerhalb einer Umdrehung; erst
+ein zählendes Getriebe oder eine Multiturn-Stufe hält die Absolutlage auch über
+viele Umdrehungen hinweg eindeutig fest \cite{heidenhain_rotary}. Bezahlt wird
+das Ganze mit dem höheren Aufwand der mehrspurigen Scheibe und der parallelen
+Abtastung -- weshalb sich absolute Drehgeber vor allem dort lohnen, wo eine
+Referenzfahrt unerwünscht oder schlicht sicherheitskritisch ist.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.75\textwidth}{!}{%
+  \begin{tikzpicture}[scale=1]
+    % 4 konzentrische Ringspuren mit Gray-Code-Sektoren (grob -> fein nach aussen)
+    \foreach \i [count=\n from 0] in {black,white,black,white}
+      { \fill[fill=\i, draw=black] (0,0) -- (\n*90:0.6) arc (\n*90:\n*90+90:0.6) -- cycle; }
+    \foreach \i [count=\n from 0] in {black,black,white,white,black,black,white,white}
+      { \fill[fill=\i, draw=black] (\n*45:0.6) -- (\n*45:1.0) arc (\n*45:\n*45+45:1.0) -- (\n*45+45:0.6) arc (\n*45+45:\n*45:0.6) -- cycle; }
+    \foreach \i [count=\n from 0] in {black,black,black,black,white,white,white,white,black,black,black,black,white,white,white,white}
+      { \fill[fill=\i, draw=black] (\n*22.5:1.0) -- (\n*22.5:1.4) arc (\n*22.5:\n*22.5+22.5:1.4) -- (\n*22.5+22.5:1.0) arc (\n*22.5+22.5:\n*22.5:1.0) -- cycle; }
+    \foreach \n in {0,...,31}
+      { \pgfmathparse{isodd(\n) ? "black" : "white"}
+        \edef\col{\pgfmathresult}
+        \fill[fill=\col, draw=black] (\n*11.25:1.4) -- (\n*11.25:1.8) arc (\n*11.25:\n*11.25+11.25:1.8) -- (\n*11.25+11.25:1.4) arc (\n*11.25+11.25:\n*11.25:1.4) -- cycle; }
+    \draw[thick] (0,0) circle (0.15);
+    % Abtastlinie
+    \draw[thick, red, dashed] (0,0) -- (0:2.1);
+    \node[font=\small, red, anchor=south west] at (2.15,0.1) {Abtastlinie};
+    \node[font=\small, anchor=west] at (2.3,1.3) {$n$ Spuren $\Rightarrow 2^n$};
+    \node[font=\small, anchor=west] at (2.3,0.85) {Positionen/Umdrehung};
+    \node[font=\small, anchor=west] at (2.3,-0.9) {Beispiel: 4 Spuren};
+    \node[font=\small, anchor=west] at (2.3,-1.35) {$\Rightarrow 16$ Positionen};
+  \end{tikzpicture}}
+  \caption{Absolute Codescheibe mit Gray-Code-Spuren.}
+  \label{abb:absolutgeber}
+\end{figure}
+
+\section{Resolver und Synchros}
+\sensorprofil{l}{r}{l}{l}
+\kurzfassung{Elektromagnetischer Drehwinkelgeber nach dem Drehtransformator\-
+prinzip: Eine Rotorwicklung koppelt lageabhängig in zwei um $90^\circ$ versetzte
+Statorwicklungen, die ein Sinus- und ein Kosinussignal liefern. Sehr robust,
+daher Standard in der Antriebstechnik; Auswertung über RDC-Bausteine.
+\emph{Quellen:} \cite{ad_resolver_mt030}.}
+
+Der Resolver ist im Grunde ein kleiner Drehtransformator, der als Winkelgeber
+zweckentfremdet wird. Eine auf dem Rotor sitzende Erregerwicklung
+wird mit einer sinusförmigen Trägerwechselspannung gespeist und koppelt
+lageabhängig in zwei um $90^\circ$ mechanisch versetzte Statorwicklungen~$S_1$
+und~$S_2$ ein (\cref{abb:resolver}). Je nach Rotorwinkel~$\varphi$ überträgt sich
+die Trägerspannung unterschiedlich stark auf die beiden Wicklungen, sodass deren
+Amplituden mit dem Sinus bzw.\ dem Kosinus des Winkels moduliert werden
+\cite{ad_resolver_mt030}:
+\begin{equation}
+  U_{S_1} = k\,\hat{U}\,\sin\varphi, \qquad U_{S_2} = k\,\hat{U}\,\cos\varphi
+  \label{eq:resolver}
+\end{equation}
+Der Rotorwinkel folgt daraus als $\varphi = \arctan\!\left(U_{S_1}/U_{S_2}\right)$.
+Da nur das Verhältnis beider Signale eingeht, ist das Ergebnis unabhängig von
+Schwankungen der Trägeramplitude~$\hat{U}$.
+
+Weil im Geber selbst nur Wicklungen stecken und keine Elektronik oder
+empfindliche Optik, ist er extrem robust gegenüber Hitze, Vibration und
+Schmutz -- da kann man schon einiges an Erschütterung draufgeben, ohne dass
+etwas ausfällt. Der Nachteil liegt im
+Auswerteaufwand: Die Trägerspeisung und die Rückgewinnung des Winkels aus den
+Sinus-/Kosinussignalen erfordern einen eigenen Resolver-Digital-Wandler (RDC).
+Aufgrund seiner Robustheit ist der Resolver trotzdem der Standardgeber für
+Servoantriebe in rauen Umgebungen \cite{ad_resolver_mt030}.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.95\textwidth}{!}{%
+  \begin{tikzpicture}[scale=1]
+    % Stator (Aussenring)
+    \draw[thick] (0,0) circle (2.2);
+    % Statorwicklungen S1 (Sinus, oben/unten) und S2 (Kosinus, links/rechts)
+    \foreach \a in {80,90,100} { \draw[blue] (0,0) ++(\a:1.9) -- ++(\a:2.1); }
+    \foreach \a in {260,270,280} { \draw[blue] (0,0) ++(\a:1.9) -- ++(\a:2.1); }
+    \node[font=\small, blue] at (0,3.3) {$S_1$ (Sinus)};
+    \foreach \a in {-10,0,10} { \draw[red] (0,0) ++(\a:1.9) -- ++(\a:2.1); }
+    \foreach \a in {170,180,190} { \draw[red] (0,0) ++(\a:1.9) -- ++(\a:2.1); }
+    \node[font=\small, red, anchor=west] at (3.4,0) {$S_2$ (Kosinus)};
+    % Rotor mit Erregerwicklung
+    \draw[thick] (0,0) circle (1.1);
+    \draw[thick, {Latex[length=2mm]}-{Latex[length=2mm]}] (-0.95,0) -- (0.95,0);
+    \node[font=\small] at (0,-0.3) {Erregerwicklung};
+    \draw[-{Latex[length=2.5mm]}, thick] (0,0) -- (35:1.0);
+    \draw (0.5,0) arc (0:35:0.5);
+    \node[font=\small] at (0.65,0.25) {$\varphi$};
+    \node[font=\small] at (0,-1.6) {Rotor};
+
+    % Ausgangssignale rechts
+    \begin{scope}[xshift=6.2cm, yshift=0]
+      \draw[-{Latex[length=1.8mm]}] (-0.3,0) -- (4.2,0);
+      \draw[thick, blue, domain=0:4, samples=60] plot (\x,{1.2*sin(\x*90)});
+      \draw[thick, red, domain=0:4, samples=60] plot (\x,{1.2*cos(\x*90)});
+      \node[font=\small, blue] at (4.5,1.2) {$U\sin\varphi$};
+      \node[font=\small, red] at (4.5,-1.2) {$U\cos\varphi$};
+    \end{scope}
+  \end{tikzpicture}}
+  \caption{Resolver-Aufbau mit Sinus-/Kosinus-Sekundärsignalen.}
+  \label{abb:resolver}
+\end{figure}
+
+\section{Magnetische Drehgeber}
+\sensorprofil{l}{r}{r}{l}
+\kurzfassung{Berührungslose Abtastung eines magnetischen Polrads oder
+Diametralmagneten durch Hall-, AMR- oder GMR-Sensoren. Robust gegen Schmutz, Öl
+und Vibration, dafür meist geringere Auflösung als optische Geber -- verbreitet
+in Automotive und mobilen Systemen. \emph{Quellen:}
+\cite{jogschies_magnetoresistive}.}
+
+Der magnetische Drehgeber tastet die Winkelstellung ganz ohne Kontakt ab -- er
+misst schlicht die Richtung eines Magnetfelds. Auf dem Wellenende sitzt ein
+Permanentmagnet, dessen Feld ein darunterliegender Sensorchip erfasst
+(\cref{abb:magnetdrehgeber}). Der Chip enthält zwei orthogonal platzierte
+Hall-Sensoren oder magnetoresistive Elemente (AMR/GMR), die die beiden in der
+Ebene liegenden Feldkomponenten $B_x = B\cos\varphi$ und $B_y = B\sin\varphi$
+messen. Dreht sich der Magnet mit, verändern sich beide Komponenten sinus-
+bzw.\ kosinusförmig, woraus sich der Drehwinkel über folgendes Verhältnis
+berechnen lässt:
+\begin{equation}
+  \varphi = \arctan\frac{B_y}{B_x}
+  \label{eq:magnetgeber}
+\end{equation}
+Die Abtastung liefert damit, ähnlich dem Resolver, ein Sinus-/Kosinus-Paar, aus
+dem der Winkel je nach Sensortyp über eine halbe (AMR) oder eine volle Umdrehung
+(Hall, GMR) eindeutig bestimmt wird \cite{jogschies_magnetoresistive}.
+
+Weil ein Magnetfeld einfach durch nichtmagnetische Verschmutzungen
+hindurchgeht, ist der magnetische Drehgeber besonders unempfindlich gegenüber
+Schmutz, Öl und Feuchtigkeit und arbeitet auch unter rauen Bedingungen
+zuverlässig. Im Vergleich zu optischen Gebern fällt seine Auflösung dafür
+meist geringer aus. Wegen seiner Robustheit und seines einfachen Aufbaus ist er
+trotzdem vor allem in der Automobiltechnik und in mobilen Systemen weit
+verbreitet \cite{jogschies_magnetoresistive}.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.55\textwidth}{!}{%
+  \begin{tikzpicture}[scale=1]
+    % Welle (oberhalb des Magneten)
+    \draw[thick] (-0.35,2.4) rectangle (0.35,3.6);
+    \node[font=\small] at (0,3.85) {Welle};
+    % Diametral magnetisierter Rundmagnet, auf der Welle sitzend
+    \draw[thick, fill=white] (0,1.2) circle (1.2);
+    \draw[thick] (-1.2,1.2) -- (1.2,1.2);
+    \node[font=\large] at (0,1.8) {N};
+    \node[font=\large] at (0,0.6) {S};
+    % Feldlinien angedeutet (Magnet -> Sensorchip)
+    \draw[gray, -{Latex[length=1.5mm]}] (0,1.85) to[out=60,in=120] (1.0,1.85);
+    \draw[gray, -{Latex[length=1.5mm]}] (0,1.85) to[out=120,in=60] (-1.0,1.85);
+    \draw[gray] (1.0,1.85) to[out=-60,in=90] (0.55,0.1);
+    \draw[gray] (-1.0,1.85) to[out=-120,in=90] (-0.55,0.1);
+    % Luftspalt
+    \draw[dashed, gray] (-1.3,0.0) -- (1.3,0.0);
+    % Sensorchip darunter, mit deutlichem Abstand zum Magneten
+    \draw[thick] (-0.7,-0.7) rectangle (0.7,-0.3);
+    \node[font=\small, align=center] at (0,-1.15) {Sensorchip\\(Hall/AMR/GMR)};
+    % Drehwinkel (am Magnetmittelpunkt)
+    \draw[-{Latex[length=2.5mm]}, thick] (0,1.2) -- ({1.0*cos(35)},{1.2+1.0*sin(35)});
+    \draw ({0.5*cos(0)},{1.2+0.5*sin(0)}) arc (0:35:0.5);
+    \node[font=\small] at (0.75,1.45) {$\varphi$};
+
+    \node[font=\small, align=left, anchor=west] at (1.8,1.2)
+      {$B_x = B\cos\varphi$\\$B_y = B\sin\varphi$\\[4pt]$\varphi = \arctan\dfrac{B_y}{B_x}$};
+  \end{tikzpicture}}
+  \caption{Magnetischer Drehgeber (Hall-/AMR-/GMR-Abtastung).}
+  \label{abb:magnetdrehgeber}
+\end{figure}
+
+\section{Vergleich der Winkelmessverfahren}
+\kurzfassung{Zusammenfassende Gegenüberstellung nach Auflösung, Notwendigkeit
+einer Referenzfahrt und typischer Anwendung -- als Auswahlhilfe und Brücke zum
+Vergleich mit den linearen Verfahren aus \cref{kap:wegmesstechnik}.
+\emph{Quellen:} \cite{heidenhain_rotary} (Inkremental-/Absolut-Zeile, optisch),
+\cite{ad_resolver_mt030} (Resolver) und \cite{jogschies_magnetoresistive}
+(magnetisch) -- jeweils reale Datenblätter bzw.\ Übersichtsquellen, die die
+Richtwerte im Ballpark bestätigen.}
+
+\Cref{tab:winkelvergleich} stellt die vier behandelten rotatorischen
+Messverfahren gegenüber und dient zugleich als Brücke zum Vergleich der linearen
+Verfahren aus \cref{kap:wegmesstechnik}.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{@{}lXXX@{}}
+    \toprule
+    \textbf{Verfahren} & \textbf{Auflösung} & \textbf{Referenzfahrt} &
+    \textbf{Typ.\ Anwendung} \\
+    \midrule
+    Inkremental (opt.) & bis $\sim\!1''$ \cite{heidenhain_rotary} & ja  & Werkzeugmaschinen \\
+    Absolut (opt.)     & bis $\sim\!25$\,bit \cite{heidenhain_rotary} & nein& Robotik, Servoachsen \\
+    Resolver           & $\sim\!12$–14\,bit \cite{ad_resolver_mt030} & nein& raue Umgebung, Antriebe \\
+    Magnetisch         & $\sim\!12$–16\,bit \cite{jogschies_magnetoresistive} & nein& Automotive, mobile Systeme \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Vergleich rotatorischer Messverfahren (Richtwerte).}
+  \label{tab:winkelvergleich}
+\end{table}

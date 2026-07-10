@@ -1,0 +1,215 @@
+% =====================================================================
+%  config.tex  –  Zentrale Konfiguration / Präambel
+%  Kompiler:  pdfLaTeX (MiKTeX)   |   Bibliografie: biblatex + biber
+%  IDE:       VS Code + LaTeX Workshop  (Standardrezept "latexmk")
+% =====================================================================
+
+% ---------------------------------------------------------------------
+%  Sprache, Schrift, Kodierung
+% ---------------------------------------------------------------------
+\usepackage[utf8]{inputenc}          % Quelltext in UTF-8
+\usepackage[T1]{fontenc}             % korrekte Silbentrennung/Umlaute
+\usepackage[ngerman]{babel}          % Deutsch (neue Rechtschreibung)
+\usepackage{csquotes}                % „deutsche“ Anführungszeichen (biblatex)
+
+% Schrift (Vorgabe: Arial Narrow, 12 pt): Die echte "Arial Narrow" ist auf
+% dem Zielsystem nicht installiert. Als frei verfügbare, metrisch sehr
+% ähnliche Schmalschrift wird PT Sans Narrow verwendet -- pdfLaTeX-kompatibel,
+% kein Engine-Wechsel nötig. amsmath vor der Mathematikschrift laden.
+\usepackage{amsmath}
+\usepackage{PTSansNarrow}             % schmale, Arial-Narrow-ähnliche Serifenlose
+\renewcommand{\familydefault}{\sfdefault} % als Grundschrift des Dokuments
+% Mathematik bleibt in der TeX-Standardschrift (Computer Modern), da
+% PT Sans Narrow keine eigene Mathematikschrift mitbringt.
+% Protrusion an, Expansion aus (schmale Fonts unterstützen keine
+% pdfTeX-Auto-Expansion -> sonst Fatal Error).
+\usepackage[protrusion=true,expansion=false]{microtype}
+
+% ---------------------------------------------------------------------
+%  Seitenlayout
+% ---------------------------------------------------------------------
+\usepackage[
+  a4paper,
+  left=28mm, right=22mm,
+  top=25mm, bottom=25mm,
+  headsep=10mm, footskip=12mm
+]{geometry}
+\usepackage{setspace}
+\onehalfspacing                      % 1,5-zeilig
+\usepackage{scrlayer-scrpage}        % KOMA-Kopf-/Fußzeilen
+\pagestyle{scrheadings}
+\clearpairofpagestyles
+\automark[section]{chapter}
+\ihead{\headmark}                    % innen: aktuelles Kapitel/Abschnitt
+\ohead{\pagemark}                    % außen: Seitenzahl
+\setkomafont{pagehead}{\normalfont\small}
+\setkomafont{pagefoot}{\normalfont\small}
+
+% Überschriften in der (schmalen serifenlosen) Grundschrift, fett gesetzt --
+% einheitlicher Schrifteindruck mit dem Fließtext.
+\setkomafont{disposition}{\normalfont\bfseries}
+\addtokomafont{chapter}{\Large}
+
+% ---------------------------------------------------------------------
+%  Mathematik & Einheiten
+% ---------------------------------------------------------------------
+\usepackage{siunitx}                 % \SI{9,81}{\metre\per\second\squared}
+\sisetup{locale = DE, per-mode = symbol, separate-uncertainty = true}
+
+% ---------------------------------------------------------------------
+%  Grafik, Tabellen, Farben
+% ---------------------------------------------------------------------
+\usepackage{graphicx}
+\graphicspath{{bilder/}}             % Bilder liegen im Ordner bilder/
+\usepackage{booktabs}                % \toprule \midrule \bottomrule
+\usepackage{tabularx}
+\newcolumntype{C}{>{\centering\arraybackslash}X} % zentrierte tabularx-Spalte
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{float}
+\usepackage{xcolor}
+% Der eigentliche Fließtext bleibt schwarz-weiß (wissenschaftlicher Druck).
+% Die Arbeits-/Planungselemente (Planungsbox, Kurzfassung, TODO) sind bewusst
+% farbig, damit sie beim Redigieren auffallen -- sie werden am Ende entfernt.
+\definecolor{akzent}{gray}{0}          % Akzent im Dokument = Schwarz
+\definecolor{planbg}{RGB}{235,243,250} % Planungsbox-Hintergrund (hellblau)
+\definecolor{planln}{RGB}{0,90,150}    % Planungsbox-Rahmen/Schrift (blau)
+\definecolor{kfbg}{RGB}{234,246,236}   % Kurzfassungsbox-Hintergrund (hellgrün)
+\definecolor{kfln}{RGB}{34,110,60}     % Kurzfassungsbox-Rahmen/Schrift (grün)
+\definecolor{boxgrau}{gray}{0.5}       % Bildplatzhalter-Rahmen (mittelgrau)
+\definecolor{todocol}{RGB}{200,0,0}    % TODO-Marker (rot)
+
+% ---------------------------------------------------------------------
+%  Diagramme direkt in LaTeX (optional, für Prinzipskizzen/Kurven)
+% ---------------------------------------------------------------------
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathmorphing,decorations.markings,shapes.geometric}
+
+% ---------------------------------------------------------------------
+%  Boxen (tcolorbox) für Planungshinweise
+% ---------------------------------------------------------------------
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}                % \ifstrequal (fuer das Sensorprofil)
+
+% ---------------------------------------------------------------------
+%  Bibliografie
+% ---------------------------------------------------------------------
+\usepackage[
+  backend=biber,
+  style=numeric-comp,
+  sorting=nyt,
+  giveninits=true,
+  maxbibnames=6
+]{biblatex}
+\addbibresource{literatur.bib}
+
+% ---------------------------------------------------------------------
+%  Querverweise & Links (immer als letztes laden!)
+% ---------------------------------------------------------------------
+\usepackage[hidelinks]{hyperref}
+\usepackage[ngerman]{cleveref}       % \cref{...} -> "Abbildung 3.2"
+
+% =====================================================================
+%  Eigene Befehle
+% =====================================================================
+
+% ---- Planungsbox: Seitenbudget + Vorschläge für Abb./Tab./Diagramm ---
+%  Verwendung:
+%  \planung{Seitenbudget}{Inhaltlicher Fokus}{Abbildungs-/Tabellen-Ideen}
+\newtcolorbox{planungbox}[1][]{
+  enhanced, breakable,
+  colback=planbg, colframe=planln,
+  boxrule=0.4pt, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  fonttitle=\bfseries\sffamily\small,
+  title={Planung / Redaktionshinweis}, #1
+}
+\newcommand{\planung}[3]{%
+  \begin{planungbox}
+  \small\sffamily
+  \textbf{Seitenbudget:} #1\par\smallskip
+  \textbf{Inhaltlicher Fokus:} #2\par\smallskip
+  \textbf{Bild / Tabelle / Diagramm:}\par
+  \begin{itemize}\setlength{\itemsep}{1pt}\small #3 \end{itemize}
+  \end{planungbox}%
+}
+
+% ---- Kurzfassungsbox: inhaltliche Vorschau je Kapitel/Abschnitt -------
+%  Beschreibt in Prosa, was im jeweiligen (Unter-)Kapitel behandelt wird,
+%  damit sich der Scope vorab beurteilen lässt. Wird beim Ausformulieren
+%  durch den eigentlichen Text ersetzt.
+\newtcolorbox{kurzfassungbox}[1][]{
+  enhanced, breakable,
+  colback=kfbg, colframe=kfln,
+  boxrule=0.4pt, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  fonttitle=\bfseries\sffamily\small,
+  title={Kurzfassung (Entwurf -- wird später durch den Fließtext ersetzt)}, #1
+}
+\newcommand{\kurzfassung}[1]{%
+  \begin{kurzfassungbox}\small\sffamily #1\end{kurzfassungbox}%
+}
+
+% ---- Bildplatzhalter: kompiliert ohne vorhandene Bilddatei -----------
+%  Verwendung:
+%  \bildplatz[Breite]{Höhe}{Bildunterschrift}{label}{Beschreibung Bildinhalt}
+%  - #3 = knappe, endgültige Bildunterschrift (erscheint im Verzeichnis)
+%  - #5 = ausführliche Beschreibung, WAS im Bild zu sehen sein soll
+%         (nur im Platzhalter sichtbar, als Zeichen-/Suchvorlage)
+\newcommand{\bildplatz}[5][0.72\textwidth]{%
+  \begin{figure}[htbp]
+    \centering
+    \setlength{\fboxsep}{10pt}%
+    \fcolorbox{boxgrau}{white}{%
+      \begin{minipage}[c][#2][c]{#1}\centering
+        {\color{boxgrau}\sffamily\itshape [ Abbildungsplatzhalter ]}\\[4pt]
+        \footnotesize\normalfont\itshape #5
+      \end{minipage}}
+    \caption{#3}
+    \label{#4}
+  \end{figure}%
+}
+
+% ---- Sensorprofil: kompakte Merkmals-Kennzeichnung je Messverfahren ---
+%  Kleine Vergleichstabelle (bewusst KEIN 16-Feld-Raster): vier Dimensionen
+%  mit je zwei Polen; der zutreffende Pol wird hervorgehoben, der andere grau.
+%  Codes je Argument: l = linker Pol, r = rechter Pol, b = beide, x = n.z.
+%  Aufruf: \sensorprofil{Bezug}{Kontakt}{Signal}{Messwert}
+%    Bezug    : l = absolut       r = inkremental
+%    Kontakt  : l = berührend     r = berührungslos
+%    Signal   : l = analog        r = digital
+%    Messwert : l = direkt        r = abgeleitet
+\definecolor{spakt}{gray}{0.85}      % hervorgehobener (zutreffender) Pol
+\definecolor{spinakt}{gray}{0.55}    % nicht zutreffender Pol (grau)
+\newcommand{\sphl}[1]{\colorbox{spakt}{\bfseries #1}}
+\newcommand{\spdm}[1]{\textcolor{spinakt}{#1}}
+\newcommand{\spdim}[3]{%
+  \ifstrequal{#1}{l}{\sphl{#2}\;\spdm{#3}}{%
+  \ifstrequal{#1}{r}{\spdm{#2}\;\sphl{#3}}{%
+  \ifstrequal{#1}{b}{\sphl{#2}\;\sphl{#3}}{%
+  \spdm{#2}\;\spdm{#3}}}}%
+}
+\newtcolorbox{sensorprofilbox}{
+  enhanced, width=6.0cm, boxrule=0.4pt, arc=2pt,
+  colback=white, colframe=black, coltitle=black, colbacktitle=white,
+  left=4pt, right=4pt, top=2pt, bottom=2pt,
+  fonttitle=\bfseries\footnotesize, title={Sensorprofil}
+}
+\newcommand{\sensorprofil}[4]{%
+  \begin{flushright}
+  \begin{sensorprofilbox}
+    \footnotesize
+    \begin{tabular}{@{}l@{\hspace{4pt}}l@{}}
+      Bezug:    & \spdim{#1}{absolut}{inkremental}\\
+      Kontakt:  & \spdim{#2}{berührend}{berührungslos}\\
+      Signal:   & \spdim{#3}{analog}{digital}\\
+      Messwert: & \spdim{#4}{direkt}{abgeleitet}\\
+    \end{tabular}
+  \end{sensorprofilbox}
+  \end{flushright}%
+}
+
+% ---- TODO-Marker im Fließtext ----------------------------------------
+\newcommand{\todo}[1]{\textcolor{todocol}{\textbf{[TODO: #1]}}}

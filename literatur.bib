@@ -1,0 +1,228 @@
+% =====================================================================
+%  literatur.bib  –  Literaturdatenbank (biblatex/biber)
+% ---------------------------------------------------------------------
+%  Bewusst NUR oeffentlich zugaengliche, thematisch passende Quellen:
+%  - zwei begutachtete Open-Access-Reviews (MDPI Sensors, mit DOI)
+%  - Hersteller-/Technikgrundlagen als frei abrufbare Dokumente (URL)
+%  - das kostenlose Internationale Woerterbuch der Metrologie (VIM)
+%  Jede Quelle ist ueber DOI bzw. URL pruefbar. urldate = Abrufdatum.
+%  Fruehere (paywalled) Lehrbuecher/Normen wurden entfernt, da nicht
+%  verifizierbar.
+% =====================================================================
+
+% ---------- Grundlagen / Begriffe der Messtechnik --------------------
+@online{jcgm_vim,
+  author  = {{Joint Committee for Guides in Metrology (JCGM)}},
+  title   = {International Vocabulary of Metrology -- Basic and General
+             Concepts and Associated Terms (VIM)},
+  edition = {3},
+  year    = {2012},
+  note    = {JCGM 200:2012},
+  url     = {https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf},
+  urldate = {2026-07-04}
+}
+
+% ---------- Lineare Wegmesstechnik (Kap. 3) --------------------------
+@online{novotechnik_poti,
+  author  = {{Novotechnik Messwertaufnehmer OHG}},
+  title   = {Technology -- Potentiometric Position Sensors},
+  url     = {https://www.novotechnik.com/potentiometric/},
+  urldate = {2026-07-04}
+}
+
+@online{novotechnik_lwh_datasheet,
+  author  = {{Novotechnik Messwertaufnehmer OHG}},
+  title   = {Transducer Potentiometric LWH -- Datasheet},
+  note    = {Konkrete Kennwerte: Auflösung besser als 0,01\,mm, elektrischer
+             Messbereich 50--900\,mm, Wiederholpräzision $\pm$0,01\,mm},
+  url     = {https://www.novotechnik.de/uploads/tx_extprodfind/24_DS_572_LWH--en.pdf},
+  urldate = {2026-07-05}
+}
+
+@online{ad_lvdt_cn0301,
+  author  = {{Analog Devices, Inc.}},
+  title   = {CN-0301: Universal LVDT Signal Conditioning Circuit},
+  url     = {https://www.analog.com/media/en/reference-design-documentation/reference-designs/cn0301.pdf},
+  urldate = {2026-07-04}
+}
+
+@online{rdp_lvdt_d5d6,
+  author  = {{RDP Electronics Ltd}},
+  title   = {D5 \& D6 LVDT Displacement Transducer},
+  note    = {Konkrete Kennwerte: Messbereiche $\pm$0,25\,mm bis $\pm$75\,mm;
+             „infinite resolution`` durch berührungslose induktive Abtastung
+             (reale Auflösung durch die Auswerteelektronik begrenzt, in der
+             Praxis sub-\textmu m)},
+  url     = {https://www.rdpe.com/ex/d5-d6.htm},
+  urldate = {2026-07-05}
+}
+
+@online{balluff_btl_c1,
+  author  = {{Balluff GmbH}},
+  title   = {Magnetostrictive Sensors BTL C1 -- Profile PA -- Analog (Datasheet)},
+  note    = {Konkrete Kennwerte: Messbereich 25\,mm bis 4000\,mm; Auflösung
+             modellabhängig, bei SSI-/digitalen Varianten der Baureihe im
+             niedrigen \textmu m-Bereich},
+  url     = {https://files.kempstoncontrols.com/files/ebd3b771382a8b2675a82a5357ea7f1d/BTL%20PA0400-0450-C15AA1C0-000S15.pdf},
+  urldate = {2026-07-05}
+}
+
+@online{microepsilon_capacitive,
+  author  = {{Micro-Epsilon Messtechnik GmbH \& Co. KG}},
+  title   = {capaNCDT -- Capacitive Displacement Sensors and Systems},
+  url     = {https://www.micro-epsilon.com/fileadmin/download/products/cat--capaNCDT--en-us.pdf},
+  urldate = {2026-07-04}
+}
+
+@article{vinogradov_wiedemann,
+  author  = {Vinogradov, Sergey and Cobb, Adam and Fisher, Jay},
+  title   = {New Magnetostrictive Transducer Designs for Emerging
+             Application Areas of {NDE}},
+  journal = {Materials},
+  year    = {2018},
+  volume  = {11},
+  number  = {5},
+  pages   = {755},
+  doi     = {10.3390/ma11050755}
+}
+
+@online{temposonics_magnetostrictive,
+  author  = {{Temposonics GmbH \& Co. KG}},
+  title   = {Temposonics Magnetostrictive Position Sensor Technology},
+  url     = {https://temposonics.com/Products/Technology/TemposonicsTechnology},
+  urldate = {2026-07-04}
+}
+
+@online{heidenhain_linear,
+  author  = {{DR. JOHANNES HEIDENHAIN GmbH}},
+  title   = {Linear Encoders for Numerically Controlled Machine Tools},
+  year    = {2022},
+  note    = {Produktinformation ID 571470},
+  url     = {https://www.heidenhain.com/fileadmin/pdf/en/01_Products/Prospekte/PR_Linear_Encoders_for_Numerically_Controlled_Machine_Tools_ID571470_en.pdf},
+  urldate = {2026-07-04}
+}
+
+% ---------- Winkelmesstechnik (Kap. 4) ------------------------------
+% (Ersetzt: "Paredes/Herrojo/Martin -- Electromagnetic Encoders" (s21082738)
+%  wurde inhaltlich geprueft und verworfen -- behandelt Mikrowellen-/
+%  Wirbelstrom-Encoder, keine optischen/magnetischen Prinzipien wie hier
+%  benoetigt. Ersatz unten passt tatsaechlich zu Kap. 4.5.)
+@article{jogschies_magnetoresistive,
+  author  = {Jogschies, Lars and Klaas, Daniel and Kruppe, Rahel and
+             Rittinger, Jan and Taptimthong, Piyamada and Wienecke, Anja
+             and Rissing, Lutz and Wurz, Marc Christopher},
+  title   = {Recent Developments of Magnetoresistive Sensors for
+             Industrial Applications},
+  journal = {Sensors},
+  year    = {2015},
+  volume  = {15},
+  number  = {11},
+  pages   = {28665--28689},
+  doi     = {10.3390/s151128665}
+}
+
+@online{heidenhain_rotary,
+  author  = {{DR. JOHANNES HEIDENHAIN GmbH}},
+  title   = {Rotary Encoders},
+  year    = {2024},
+  note    = {Prospekt ID 349529},
+  url     = {https://www.heidenhain.com/fileadmin/pdf/en/01_Products/Prospekte/PR_Rotary_Encoders_ID349529_en.pdf},
+  urldate = {2026-07-06}
+}
+
+@online{ad_resolver_mt030,
+  author  = {Kester, Walt},
+  title   = {MT-030: Resolver-to-Digital Converters},
+  organization = {Analog Devices, Inc.},
+  note    = {Tutorial},
+  url     = {https://www.analog.com/media/en/training-seminars/tutorials/mt-030.pdf},
+  urldate = {2026-07-04}
+}
+
+% ---------- Geschwindigkeitsmessung (Kap. 5) ------------------------
+@article{hace_encoder_velocity,
+  author  = {Hace, Ale{\v s} and {\v C}urkovi{\v c}, Marko},
+  title   = {Accurate {FPGA}-Based Velocity Measurement with an
+             Incremental Encoder by a Fast Generalized Divisionless
+             {MT}-Type Algorithm},
+  journal = {Sensors},
+  year    = {2018},
+  volume  = {18},
+  number  = {10},
+  pages   = {3250},
+  doi     = {10.3390/s18103250}
+}
+
+@online{allaboutcircuits_tacho,
+  author  = {Kuphaldt, Tony R.},
+  title   = {Tachogenerators},
+  note    = {Lessons in Electric Circuits, Vol.~I -- Direct Current,
+             Kap.~9 (Electrical Instrumentation Signals)},
+  url     = {https://www.allaboutcircuits.com/textbook/direct-current/chpt-9/tachogenerators/},
+  urldate = {2026-07-10}
+}
+
+@online{polytec_ldv,
+  author  = {{Polytec GmbH}},
+  title   = {Laser Doppler Vibrometry -- Measurement Principle},
+  url     = {https://www.polytec.com/en/vibrometry/know-how/laser-doppler-vibrometry},
+  urldate = {2026-07-04}
+}
+
+% ---------- Beschleunigungsmessung (Kap. 6) -------------------------
+@online{pcb_piezo,
+  author  = {{PCB Piezotronics, Inc.}},
+  title   = {Introduction to Piezoelectric Accelerometers},
+  url     = {https://www.pcb.com/resources/technical-information/introduction-to-accelerometers},
+  urldate = {2026-07-04}
+}
+
+@article{barlian_piezoresistance,
+  author  = {Barlian, Ali A. and Park, Woo-Tae and Mallon, Joseph R.
+             and Rastegar, Ali J. and Pruitt, Beth L.},
+  title   = {Review: Semiconductor Piezoresistance for Microsystems},
+  journal = {Proceedings of the IEEE},
+  year    = {2009},
+  volume  = {97},
+  number  = {3},
+  pages   = {513--552},
+  doi     = {10.1109/JPROC.2009.2013612}
+}
+
+@online{st_mems_principle,
+  author  = {{STMicroelectronics}},
+  title   = {How MEMS Sensors Work: A Guide for Engineers},
+  url     = {https://www.st.com/content/st_com/en/support/learning/essentials-and-insights/mems/how-does-a-mems-sensor-work.html},
+  urldate = {2026-07-04}
+}
+
+@online{st_mems_conditionmonitoring,
+  author  = {{STMicroelectronics}},
+  title   = {Capacitive MEMS Accelerometers for Condition Monitoring},
+  note    = {White Paper},
+  url     = {https://www.st.com/resource/en/white_paper/mems_condition_monitoring.pdf},
+  urldate = {2026-07-04}
+}
+
+% ---------- Lagebestimmung & Sensorfusion (Kap. 7) ------------------
+@article{xuan_imu_array,
+  author  = {Xuan, Jiawei and Zhu, Ting and Peng, Gao and Sun, Fayou and
+             Dong, Dawei},
+  title   = {A Review on the Inertial Measurement Unit Array of
+             Microelectromechanical Systems},
+  journal = {Sensors},
+  year    = {2024},
+  volume  = {24},
+  number  = {22},
+  pages   = {7140},
+  doi     = {10.3390/s24227140}
+}
+
+% ---------- Anwendungen / Werkzeugmaschinen (Kap. 8, 9) -------------
+@online{heidenhain_feedaxes,
+  author  = {{DR. JOHANNES HEIDENHAIN GmbH}},
+  title   = {Accuracy of Feed Axes},
+  note    = {Technische Information ID 394843},
+  url     = {https://www.heidenhain.com/fileadmin/pdf/en/01_Products/Technische_Dokumentation/TI_Accuracy_of_Feed_Axes_ID394843_en.pdf},
+  urldate = {2026-07-04}
+}

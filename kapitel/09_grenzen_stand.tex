@@ -1,0 +1,124 @@
+% =====================================================================
+%  Kapitel 9 – Grenzen der Verfahren & Stand der Forschung  (Budget: 3 Seiten)
+% =====================================================================
+\chapter{Grenzen der Verfahren und Stand der Forschung}
+\label{kap:standtechnik}
+
+\planung{ca.\ 3 Seiten}
+{Kritische Einordnung auf Master-Niveau: Wo stoßen die zuvor beschriebenen
+Weg-, Winkel-, Geschwindigkeits- und Beschleunigungssensoren an physikalische
+und technische Grenzen, und wo steht die aktuelle \emph{Forschung} (höchste
+erreichbare Präzision und Wiederholbarkeit, laufende Forschungsziele)? Bezug
+konsequent auf die lineare Weg-/Lagemessung an Werkzeugmaschinen (primär) und
+Sechsachs-Robotern (sekundär).}
+{
+  \item \textbf{Prinzipskizze} Abbe-Fehler (Versatz zwischen Mess- und
+        Wirklinie an einer Maschinenachse).
+  \item \textbf{Tabelle} heute erreichbare Spitzenauflösung je Verfahren als
+        Ausgangspunkt der Forschung.
+  \item \textbf{Diagramm (optional)} Fehlerbudget einer Linearachse
+        (Teilungs-, Interpolations-, thermischer und Führungsfehler).
+}
+
+\kurzfassung{Dieses Kapitel bewertet die behandelten Verfahren kritisch und
+wendet sich dann der \emph{Forschung} zu -- der von der Aufgabenstellung
+geforderte Master-Anspruch. Zunächst werden die \emph{physikalischen und
+technischen Grenzen} der linearen Weg- und Winkelmessung systematisiert
+(Abbe-Fehler, thermische Ausdehnung, Geradheits-/Führungsfehler, Teilungs- und
+Interpolationsfehler, Quantisierung), anschließend die Grenzen der abgeleiteten
+Größen Geschwindigkeit und Beschleunigung (Rauschverstärkung, Bias-Drift,
+Bandbreite-Auflösungs-Konflikt). Der Abschnitt \emph{Stand der Forschung} zeigt,
+wo heute die Spitze des technisch Möglichen liegt und woran aktuell geforscht
+wird (Präzision und Wiederholbarkeit steigern, thermische Kompensation, absolute
+Geber, Sensorfusion, Selbstkalibrierung); den Abschluss bilden noch offene,
+langfristige Herausforderungen. \emph{Scope-Hinweis:} Bewertung und
+Forschungsausblick, keine neuen Sensorprinzipien; KI-Methoden nur als Randnotiz
+(eigenständiges Thema). \emph{Quellen:} \cite{heidenhain_feedaxes,
+xuan_imu_array}; für die konkreten Forschungsansätze in 9.3
+(Selbstkalibrierung, Frequenzkämme) noch offen.}
+
+\section{Grenzen der linearen Weg- und Winkelmessung}
+\kurzfassung{Systematische Darstellung, warum die erreichbare Genauigkeit einer
+Maschinenachse nicht allein von der Maßstabsauflösung bestimmt wird. Zentral ist
+das \emph{Abbe-Prinzip}: Ein seitlicher Versatz zwischen Mess- und Wirklinie
+führt zusammen mit Kippfehlern zu einem ersten\-ordnungs-Positionsfehler.
+Hinzu kommen thermische Ausdehnung von Maßstab und Struktur, Geradheits- und
+Führungsfehler, der Teilungs- und Interpolationsfehler optischer Maßstäbe sowie
+die Quantisierung digitaler Geber. Der Abschnitt ordnet diese Beiträge zu einem
+qualitativen Fehlerbudget und begründet, warum hochauflösende Geber ihre
+Auflösung nur bei entsprechend beherrschter Mechanik und Temperatur in
+Genauigkeit umsetzen. \emph{Quellen:} \cite{heidenhain_feedaxes} (Abbe-Fehler
+und thermische Ausdehnung als dominante Fehlerursachen der Vorschubachse).}
+\bildplatz[0.6\textwidth]{3.4cm}{Abbe-Fehler an einer Maschinenachse (Versatz Mess-/Wirklinie).}{abb:abbe}
+{Skizze einer Linearachse mit Schlitten: die Wirklinie (Werkzeug-/Antast\-
+punkt) verläuft in einem seitlichen Abstand~$h$ (Abbe-Abstand) parallel zur
+Messlinie des Maßstabs. Ein kleiner Kippwinkel~$\varepsilon$ des Schlittens ist
+eingezeichnet; der resultierende Positionsfehler $\Delta s \approx h\cdot
+\varepsilon$ ist als Formel und Fehlerpfeil dargestellt. Schwarz-weiße
+Linienzeichnung.}
+
+\section{Grenzen der Geschwindigkeits- und Beschleunigungsmessung}
+\kurzfassung{Die abgeleiteten Größen erben die Schwächen der jeweiligen
+Rechenoperation: Die \emph{Differentiation} eines Weg-/Winkelsignals verstärkt
+hochfrequentes Rauschen und begrenzt so die Auflösung kleiner Geschwindigkeiten;
+die \emph{Integration} inertialer Signale zur Lagebestimmung lässt Bias- und
+Rauschanteile als Drift anwachsen (vgl.\ \cref{abb:drift}). Bei Beschleunigungs\-
+sensoren besteht ein grundsätzlicher Zielkonflikt zwischen Bandbreite und
+Auflösung (Lage der Resonanz, Dämpfung), hinzu kommen Bias-Stabilität,
+Skalenfaktor- und Achsfehler sowie Temperaturgang der MEMS-Sensorik. Der
+Abschnitt zeigt, dass robuste Lageschätzung an der Werkzeugmaschine bzw.\ am
+Roboter praktisch immer eine Stützung der Inertialmessung durch direkte Weg-/
+Winkelgeber erfordert. \emph{Quellen:} \cite{xuan_imu_array} (Bias-Stabilität,
+Skalenfaktor- und Achsfehler, Bandbreite-Auflösungs-Zielkonflikt der
+MEMS-Inertialsensorik).}
+
+\section{Stand der Forschung}
+\kurzfassung{Dieser Abschnitt hebt vom industriellen Standard (in den
+Hauptkapiteln bereits beschrieben) auf die \emph{Forschungsfront} ab: Wo liegt
+heute das Präziseste, und woran arbeitet die Wissenschaft? Optische Längenmaßstäbe
+erreichen bereits den ein- bis zweistelligen Nanometerbereich, die Laser\-
+interferometrie als Referenznormal den Pikometerbereich; rotatorisch sind über
+20~bit Singleturn verfügbar (Richtwerte in \cref{tab:standtechnik}). Aktuelle
+Forschung zielt auf höhere \emph{Präzision und Wiederholbarkeit} (u.\,a.\
+Selbstkalibrierung von Gebern, optische Frequenzkämme in der Längenmesstechnik),
+auf durchgängig \emph{absolute}, rein digitale Geber (EnDat/BiSS) sowie auf die
+\emph{Fusion} von Weg-/Winkelgebern mit Inertialsensorik. \emph{Quellen:}
+\cite{heidenhain_linear} (heutige Maßstabsauflösung), \cite{xuan_imu_array}
+(MEMS-Miniaturisierung, Fusion mehrerer Inertialsensoren); für Selbst\-
+kalibrierung und optische Frequenzkämme noch keine passende Quelle gefunden
+(offen).}
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{@{}lXX@{}}
+    \toprule
+    \textbf{Verfahren} & \textbf{Erreichbare Auflösung} &
+    \textbf{Begrenzender Effekt} \\
+    \midrule
+    Optischer Maßstab (inkr./abs.) & nm-Bereich & Teilungs-/Interpolationsfehler,
+      Thermik \\
+    Laserinterferometer            & bis pm-Bereich & Luftbrechzahl, Aufbau,
+      Kosten \\
+    Kapazitiv (Feinmesstechnik)    & sub-nm (kleiner Bereich) & Bereich,
+      Verschmutzung \\
+    Absoluter Drehgeber            & $>20$\,bit Singleturn & Exzentrizität,
+      Lagerspiel \\
+    MEMS-Beschleunigung            & \si{\micro\gram}-Bereich & Bias-Stabilität,
+      Temperaturgang \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Heute erreichbare Spitzenauflösung je Verfahren (Ausgangspunkt der
+           Forschung; Richtwerte).}
+  \label{tab:standtechnik}
+\end{table}
+
+\section{Offene Herausforderungen}
+\kurzfassung{Abschließend die \emph{noch offenen}, teils langfristigen
+Herausforderungen -- Punkte, für die es heute keine befriedigende Lösung gibt,
+die aber in den nächsten Jahren bis Jahrzehnten adressiert werden sollten: die
+vollständige Beherrschung thermischer Einflüsse über den gesamten Arbeitsraum,
+wirtschaftliche absolute Höchstauflösung ohne aufwendiges Referenznormal,
+langzeitstabile \emph{Selbstkalibrierung} von Maschinen- und Roboterachsen sowie
+die robuste \emph{Fusion} heterogener Sensoren unter realen Störeinflüssen.
+Datengetriebene und KI-gestützte Auswerteverfahren werden nur als Randnotiz
+genannt, da sie Gegenstand eigenständiger Arbeiten (Themen 2/14) sind.}

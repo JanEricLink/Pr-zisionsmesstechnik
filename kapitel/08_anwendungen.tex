@@ -1,0 +1,118 @@
+% =====================================================================
+%  Kapitel 8 – Anwendungsbeispiele   (Budget: 3 Seiten)
+% =====================================================================
+\chapter{Anwendungsbeispiele}
+\label{kap:anwendungen}
+
+\planung{3 Seiten}
+{Konkretisierung der Theorie an repräsentativen Anwendungsfeldern, die jeweils
+mehrere Messgrößen kombinieren. Zeigt, wie Weg-, Winkel-, Geschwindigkeits- und
+Beschleunigungsmessung im System zusammenwirken. Zusätzlich ein Praxisbezug auf
+die im Rahmen der Vorlesung besuchten Unternehmen -- konsequent auf das
+Titelthema (lineare Weg-/Lagemessung) bezogen, ohne in die Dimensionsmesstechnik
+abzuschweifen.}
+{
+  \item \textbf{Foto/Skizze} Werkzeugmaschinenachse mit optischem Maßstab
+        (Lageregelung).
+  \item \textbf{Foto/Skizze} Industrieroboter mit Gelenkwinkelgebern.
+  \item \textbf{Skizze} Fahrzeugsensorik (ESP/Airbag: Beschl.\ + Drehrate).
+  \item \textbf{Tabelle} „Messgröße $\to$ eingesetztes Verfahren`` je Anwendung.
+  \item \textbf{Fotos (optional)} von den Exkursionen (Messtronic, Werth) --
+        sofern Aufnahmen vorhanden und freigegeben.
+}
+
+\kurzfassung{Das Kapitel überträgt die zuvor einzeln behandelten Verfahren auf
+reale Systeme, in denen mehrere Bewegungsgrößen zusammenwirken: die
+Positionsregelung einer Werkzeugmaschinenachse (linearer Maßstab im
+Regelkreis), die Gelenkwinkelmessung eines Industrieroboters (absolute
+Drehgeber je Achse) und die Fahrzeugsensorik von ESP und Airbag (MEMS-Beschl.\
+und Drehrate). Ein abschließender Praxisteil ordnet die im Rahmen der Vorlesung
+besuchten Unternehmen ein. \emph{Scope-Hinweis:} Der Praxisteil bleibt bewusst
+auf die lineare Weg- und Lagemessung fokussiert; Koordinaten- und CT-Messtechnik
+werden nur so weit gestreift, wie sie diese Prinzipien enthalten. \emph{Quellen:}
+\cite{heidenhain_linear, heidenhain_feedaxes, ad_resolver_mt030,
+st_mems_principle} (technische Abschnitte 8.1--8.3); der Exkursions-Praxisteil
+ist bewusst quellenfrei, da er auf den Vorlesungsbesuchen selbst beruht.}
+
+\section{Werkzeugmaschine: Positionsregelung}
+\kurzfassung{Beispiel für einen geschlossenen Lageregelkreis: Ein optischer
+Längenmaßstab misst die Ist-Position des Schlittens, die Steuerung vergleicht
+sie mit dem Sollwert und regelt den Antrieb nach. Zeigt, wie die
+Maßstabsauflösung direkt die Bearbeitungsgenauigkeit bestimmt. \emph{Quellen:}
+\cite{heidenhain_linear, heidenhain_feedaxes}.}
+\bildplatz{3.2cm}{Lageregelung einer Maschinenachse mit optischem Längenmaßstab.}{abb:werkzeugmaschine}
+{Skizze einer Linearachse: Führungsschiene mit Schlitten, angetrieben über
+Kugelgewindespindel und Motor. Am Bett montiert ein optischer Längenmaßstab, am
+Schlitten der Abtastkopf. Darüber ein Regelkreis-Blockbild: Sollwert $\to$
+Regler $\to$ Motor $\to$ Achse $\to$ Maßstab (Istwert) mit Rückführung.}
+
+\section{Robotik: Gelenkwinkelmessung}
+\kurzfassung{Jedes Gelenk eines Industrieroboters trägt einen (meist absoluten,
+oft Multiturn-)Drehgeber, aus dessen Winkeln über die Kinematik die Pose des
+Endeffektors berechnet wird. Themen: Absolutwertgeber je Achse, Multiturn,
+Referenzierung, Zusammenspiel mehrerer Winkelmessungen. \emph{Quellen:}
+\cite{ad_resolver_mt030} (nennt explizit Werkzeugmaschinen- und
+Robotikhersteller als Zielgruppe).}
+\bildplatz{3.2cm}{Gelenkwinkelerfassung an einem Industrieroboter.}{abb:roboter}
+{Vereinfachter Knickarmroboter mit mehreren Achsen; an jedem Gelenk ein Symbol
+für einen absoluten Drehgeber mit Winkel~$\varphi_i$. Am Endeffektor ein
+Koordinatensystem (Pose). Pfeil/Hinweis „Achswinkel $\to$ Kinematik $\to$
+Position im Raum``.}
+
+\section{Fahrzeugtechnik: ESP und Airbag}
+\kurzfassung{Sicherheitsrelevantes Beispiel für die Beschleunigungs- und
+Drehratenmessung: MEMS-Beschleunigungssensoren lösen den Airbag aus, Dreh\-
+raten- und Beschleunigungssensoren liefern die Eingangsgrößen für das ESP.
+Betont die Anforderungen an Zuverlässigkeit und Reaktionszeit. \emph{Quellen:}
+\cite{st_mems_principle} (nennt explizit die Airbag-Auslösung als
+MEMS-Beschleunigungsanwendung).}
+\bildplatz{3.2cm}{Inertialsensorik im Fahrzeug (ESP/Airbag).}{abb:fahrzeug}
+{Draufsicht-Schema eines Fahrzeugs mit eingezeichneten Sensorpositionen: zentral
+ein Gierratensensor und Querbeschleunigungssensor (ESP), im Frontbereich
+Crash-Beschleunigungssensoren (Airbag). Pfeile für Gierrate~$\dot\psi$ und
+Beschleunigungen $a_x,a_y$; Blockhinweis auf das Steuergerät.}
+
+\section{Praxisbezug: Einblicke aus den Exkursionen}
+\label{sec:exkursionen}
+\kurzfassung{Dieser Abschnitt verankert die Theorie in den während der Vorlesung
+besuchten Unternehmen und macht die Arbeit persönlicher. Die Einordnung
+beschränkt sich bewusst auf den Aspekt der linearen Weg- und Lagemessung, um im
+Rahmen des Titels zu bleiben.}
+Im Rahmen der Vorlesung \emph{Präzisionsmesstechnik} wurden mehrere Unternehmen
+besucht, in denen die zuvor beschriebenen Weg- und Winkelmessprinzipien in
+realen Messmaschinen wiederzufinden waren.
+
+\subsection{Messtronic: Linear- und optische Messmaschinen}
+\kurzfassung{Einordnung des Besuchs bei Messtronic (überwiegend stationäre
+Maschinen: lineare und optische Messmaschinen, CT). Für das Titelthema relevant
+sind vor allem die linearen Maßstabssysteme der Maschinenachsen, deren Auflösung
+in die Positioniergenauigkeit eingeht.}
+Bei der Firma Messtronic (Schwarzwald, Baden-Württemberg) wurden überwiegend
+stationäre Messmaschinen betrachtet -- lineare Messmaschinen, optische
+Messmaschinen sowie Computertomografie-Anlagen (CT). Für das Titelthema sind
+hier vor allem die \emph{linearen Führungs- und Maßstabssysteme} relevant: Jede
+Maschinenachse bildet eine lineare Wegmessung nach
+\cref{kap:wegmesstechnik} ab, deren Auflösung unmittelbar in die
+erreichbare Positioniergenauigkeit eingeht.
+
+\subsection{Handmessmittel und Koordinatenmessmaschinen (Mitutoyo, Leonberg)}
+\kurzfassung{Einordnung des Besuchs bei Mitutoyo in Leonberg:
+Handmessgeräte als direkte lineare Längenmessung, Koordinatenmessmaschine als
+Überlagerung dreier linearer Wegmessungen zur räumlichen Lagebestimmung.}
+Bei der Firma Mitutoyo in Leonberg wurden sowohl Handmessgeräte
+(Messschieber, Bügelmessschrauben) als auch größere Koordinatenmessmaschinen
+gezeigt. Die Handmessgeräte veranschaulichen die \emph{direkte lineare
+Längenmessung}; die Koordinatenmessmaschine überführt drei orthogonale lineare
+Wegmessungen in eine räumliche Lagebestimmung (vgl.\ \cref{kap:sensorfusion}).
+Die KMG wird hier ausschließlich als \emph{Träger dreier linearer Maßstäbe}
+betrachtet; die 3D-Koordinatenmesstechnik selbst -- Antastköpfe, Scanverfahren
+und Maschinendynamik -- ist Gegenstand einer eigenständigen Arbeit und wird
+nicht vertieft.
+
+\subsection{Werth Messtechnik: Multisensorik}
+\kurzfassung{Einordnung der Präsentation der Firma Werth Messtechnik. Auch hier
+beruht die Achspositionserfassung auf den behandelten linearen Wegaufnehmern;
+nur der Weg-/Lagebezug wird aufgegriffen.}
+Zwei Mitarbeiter der Firma Werth Messtechnik stellten verschiedene
+Messverfahren vor. Auch hier beruht die Positionserfassung der Messachsen auf
+den in dieser Arbeit behandelten linearen Wegaufnehmern.
