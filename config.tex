@@ -44,6 +44,15 @@
 \ohead{\pagemark}                    % außen: Seitenzahl
 \setkomafont{pagehead}{\normalfont\small}
 \setkomafont{pagefoot}{\normalfont\small}
+\KOMAoptions{headsepline=true}       % Trennlinie unter der Kopfzeile
+% KOMA setzt Kapitelanfangsseiten sonst auf \chapterpagestyle (Default:
+% "plain") -- dadurch fehlten dort Kapitelname/Seitenzahl in der Kopfzeile.
+% Erzwingt die normale Kopf-/Fusszeile auch auf der ersten Seite jedes Kapitels.
+\renewcommand*{\chapterpagestyle}{scrheadings}
+% Reduziert den Abstand von der Oberkante der Seite bis zur Kapitelüberschrift
+% auf 0 -- KOMA fügt hier sonst zusätzlichen, recht grossen Leerraum ein, der
+% über den normalen oberen Seitenrand hinausgeht.
+\renewcommand*{\chapterheadstartvskip}{\vspace*{0pt}}
 
 % Überschriften in der (schmalen serifenlosen) Grundschrift, fett gesetzt --
 % einheitlicher Schrifteindruck mit dem Fließtext.

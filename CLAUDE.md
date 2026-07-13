@@ -122,7 +122,8 @@ These carry the scaffold. Use them; don't hand-roll equivalents.
     field-labels `\emph{Quellen:}`, `\emph{Scope-Hinweis:}`,
     `\emph{Abgrenzung:}` that trail every Kurzfassung box (these are metadata
     tags, not prose sentences, same exemption class as `Bezug:`/`Kontakt:` in
-    the `\sensorprofil` box).
+    the `\sensorprofil` box). Same exemption for the `\emph{Quelle: Eigene
+    Darstellung}` line now appended to every figure caption (see below).
   - Before finishing any writing/editing task on this document, do a final
     pass specifically hunting for these three characters in whatever prose
     was touched.
@@ -140,6 +141,38 @@ These carry the scaffold. Use them; don't hand-roll equivalents.
   (`m\ddot{x}+d\dot{x}+c\,x=\dots`, `\omega_0=\sqrt{c/m}`). Matters most in
   Kapitel 6 (Feder-Masse-Dämpfer-Modell, Piezo, MEMS, Frequenzgang), but check
   anywhere a spring constant appears.
+- **Every figure caption ends with `\\ \emph{Quelle: Eigene Darstellung}`**
+  (own-work attribution), modeled after a predecessor's Ausarbeitung the user
+  reviewed. Currently done for all real `\begin{figure}` captions in Kap. 1–6
+  (Kap. 7–9 have none yet, only `\bildplatz` placeholders — add the same line
+  once those get real figures). Table captions do **not** get this line (their
+  data cells already carry their own `\cite{}` sources). Since all figures in
+  this document are hand-drawn TikZ, "Eigene Darstellung" is always accurate;
+  don't add it to anything that isn't actually self-made.
+- **List of Figures / List of Tables are enabled** (`\listoffigures`,
+  `\listoftables` in `main.tex`, no longer commented out).
+  **Abkürzungsverzeichnis (list of abbreviations) is still undecided** — the
+  user isn't sure it's worth adding given how few abbreviations the document
+  actually uses (AMR/GMR come up unexplained; LVDT and MEMS are spelled out
+  inline already). Don't add one without asking first.
+- **HFU logo is in place**: user supplied `bilder/hfu_logo.svg`. pdfLaTeX can't
+  include SVG directly, so it was converted once to `bilder/hfu_logo.pdf` via
+  `svglib`/`reportlab` (no Inkscape or cairo available on this machine — plain
+  `pip install svglib reportlab` was enough). `main.tex`'s titlepage now does
+  `\includegraphics[height=2.2cm]{hfu_logo.pdf}`. If the SVG is ever edited,
+  redo the same conversion and overwrite the PDF.
+- **Header/footer**: every page (including chapter-opening ones) now shows the
+  same header — chapter/section name (`\ihead{\headmark}`, inner) and page
+  number (`\ohead{\pagemark}`, outer) — with a rule underneath
+  (`\KOMAoptions{headsepline=true}`). This required
+  `\renewcommand*{\chapterpagestyle}{scrheadings}` in `config.tex`, because
+  KOMA's `\chapter` otherwise forces the page-local `plain` style (no header)
+  on its first page — that was the cause of the "inconsistent header" the user
+  spotted. Also `\chapterheadstartvskip` is redefined to `\vspace*{0pt}` so a
+  new chapter's heading starts at the same vertical position as normal body
+  text, instead of KOMA's much larger default gap. No footer content was
+  added (page number lives in the header per the user's explicit request);
+  don't invent footer content without asking.
 
 ## Scope discipline (topic-overlap rules)
 
@@ -154,6 +187,36 @@ overlap other groups' papers. When adding material, respect the existing
   (not the machine/probing itself). AI/KI is a margin note only (Themen 2/14).
 - **Application examples prefer machine tools (Werkzeugmaschinen) first, then
   six-axis articulated robots** — the corrector is deep in those fields.
+
+## Assignment logistics (confirmed against the official Hausarbeit-PDF)
+
+The official topic-assignment PDF (`Themen fur Prazisionsmesstechnik - SS2026.pdf`,
+downloaded by the user, dated 20.3.2026) lists a submission deadline of 10.7.2026
+and a required CD/USB + PowerPoint-Vortrag. **These have been superseded /
+clarified by the user directly and do not apply as literally printed:**
+
+- **Deadline is Freitag 17.7.2026**, not 10.7. — confirmed by the user. The
+  PDF gives no time-of-day for the 17th, so technically the whole day counts,
+  but the user personally wants to be done by **12:00 noon**.
+- **No PowerPoint presentation is required** — the user explicitly said this
+  requirement falls away. Do not plan or build slides for this deliverable.
+- **No physical CD/USB or Spiralheftung submission** — only the **e-mail**
+  submission (to `gunter.ketterer@hs-furtwangen.de`, per the PDF) is relevant.
+  Don't treat "burn a CD" or "prepare a USB stick" as an outstanding task.
+- **Patents / manufacturer-solution comparison is not needed for this topic**
+  — the PDF's "abhängig vom Thema... Patente und Unterschiede von Anbietern"
+  clause was confirmed by the user as **not applicable to Thema 5**; other
+  parallel topics need it more. Don't add a patents section.
+- **Still open**: whether the official Deckblatt template (page 1 of the PDF —
+  fields `Prf.Nr.: 3177`, `Prüfungsfach: 10008 – Präzisionsmesstechnik`,
+  `Maximale Punktezahl: 100 Punkte`/`Mindestpunkteanzahl 60`) needs to be used
+  literally, or whether the current custom title page is fine. The user is
+  checking other students' finished Ausarbeitungen to see how they handled
+  this page before deciding — revisit once they report back.
+- Everything else from that PDF (25–40 pages excl. Vorwort/TOC/Literatur,
+  Arial Narrow 12pt, Master-Niveau content depth, Herstellervergleich/Stand
+  der Technik, Vor-/Nachteile, Grenzen & Einsatzmöglichkeiten) already matches
+  what this document is doing.
 
 ## Timeline to submission (set Montag 2026-07-13, deadline Freitag 12:00)
 
