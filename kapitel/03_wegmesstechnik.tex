@@ -255,7 +255,7 @@ bevorzugt in der Feinmesstechnik sowie in sauberen Laborumgebungen eingesetzt.
     \draw[thick] (0,0) -- (0,2.6) node[above] {$E_1$};
     \draw[thick] (1.2,0) -- (1.2,2.6) node[above] {$E_2$};
     \draw[{Latex[length=2mm]}-{Latex[length=2mm]}] (0,-0.5) -- (1.2,-0.5) node[midway,below,font=\small] {$d$};
-    \draw[thick,-{Latex[length=2.5mm]}] (1.2,1.3) -- (2.6,1.3) node[right,font=\small] {Messstange};
+    \draw[thick,-{Latex[length=2.5mm]}, dashed] (1.2,1.3) -- (2.6,1.3) node[right,font=\small] {Verschiebung};
 
     \begin{scope}[xshift=6.5cm]
       \node[font=\small\bfseries] at (1.4,3.6) {(b) Überdeckungsänderung};
@@ -264,8 +264,6 @@ bevorzugt in der Feinmesstechnik sowie in sauberen Laborumgebungen eingesetzt.
       \draw[{Latex[length=2mm]}-{Latex[length=2mm]}] (1.3,0) -- (1.3,1.8) node[midway,right,font=\small] {$A$};
       \draw[thick,-{Latex[length=2.5mm]}, dashed] (0.9,-0.8) -- (0.9,-1.6) node[below,font=\small] {Verschiebung};
     \end{scope}
-
-    \node[below, align=center] at (4.4,-2.0) {$C=\varepsilon\,\dfrac{A}{d}$};
   \end{tikzpicture}}
   \caption{Kapazitiver Wegsensor (Platten-/Überdeckungsprinzip).}
   \label{abb:kapazitiv}
@@ -321,7 +319,8 @@ integrieren lässt.
     \draw[thick] (5.0,1.1) ellipse (0.32 and 0.65);
     \node[font=\small] at (5.0,2.6) {Positionsmagnet};
     \draw[-{Latex[length=2mm]}] (5.0,2.3) -- (5.0,1.8);
-    \draw[thick,-{Latex[length=2.5mm]}] (5.0,-0.5) -- (5.0,-1.4) node[below,font=\small] {Messstange};
+    \draw[thick] (5.0,-0.5) -- (5.0,-1.0);
+    \draw[thick,-{Latex[length=2.5mm]}] (5.0,-1.0) -- (6.0,-1.0) node[right,font=\small] {Verschiebung};
     % Auslaufender Stromimpuls (oben, durchgezogen) -- naeher am Wellenleiter,
     % gleiche Laenge wie die Torsionswelle darunter
     \draw[-{Latex[length=2.5mm]}, thick] (2.2,1.55) -- (4.6,1.55);
@@ -329,7 +328,6 @@ integrieren lässt.
     % Zurücklaufende Torsionswelle (unten, gestrichelt) -- gleiche Laenge, naeher am Wellenleiter
     \draw[-{Latex[length=2.5mm]}, thick, dashed] (4.6,0.65) -- (2.2,0.65);
     \node[font=\small] at (3.4,0.35) {Torsionswelle};
-    \node[font=\small] at (7.7,2.0) {Laufzeit $t \propto$ Position~$s$};
   \end{tikzpicture}}
   \caption{Magnetostriktiver Wegaufnehmer (Laufzeitmessung).}
   \label{abb:magnetostriktiv}

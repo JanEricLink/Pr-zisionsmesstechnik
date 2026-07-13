@@ -338,29 +338,43 @@ Servoantriebe in rauen Umgebungen \cite{ad_resolver_mt030}.
   \begin{tikzpicture}[scale=1]
     % Stator (Aussenring)
     \draw[thick] (0,0) circle (2.2);
-    % Statorwicklungen S1 (Sinus, oben/unten) und S2 (Kosinus, links/rechts)
-    \foreach \a in {80,90,100} { \draw[blue] (0,0) ++(\a:1.9) -- ++(\a:2.1); }
-    \foreach \a in {260,270,280} { \draw[blue] (0,0) ++(\a:1.9) -- ++(\a:2.1); }
-    \node[font=\small, blue] at (0,3.3) {$S_1$ (Sinus)};
-    \foreach \a in {-10,0,10} { \draw[red] (0,0) ++(\a:1.9) -- ++(\a:2.1); }
-    \foreach \a in {170,180,190} { \draw[red] (0,0) ++(\a:1.9) -- ++(\a:2.1); }
-    \node[font=\small, red, anchor=west] at (3.4,0) {$S_2$ (Kosinus)};
-    % Rotor mit Erregerwicklung
+    % Referenzachse (phi=0), hellgrau gestrichelt -- Bezug fuer den Winkel phi,
+    % nur bis zum Rotor (innerer Kreis), da nur dort als Referenz relevant
+    \draw[dashed, gray] (0,0) -- (1.1,0);
+    % Statorwicklung S1 (oben, Sinus) - Spulenbuendel, durchgezogen
+    \foreach \x in {-0.3,-0.15,0,0.15,0.3} { \draw (\x,1.85) -- (\x,2.4); }
+    \draw[thick] (-0.4,1.85) -- (0.4,1.85);
+    \node[font=\small, anchor=south] at (0,2.5) {$S_1$ (Sinus)};
+    % Statorwicklung S2 (rechts, Kosinus) - auf der Referenzachse, Vollinien
+    \foreach \y in {-0.3,-0.15,0,0.15,0.3} { \draw (1.85,\y) -- (2.4,\y); }
+    \draw[thick] (1.85,-0.4) -- (1.85,0.4);
+    \node[font=\small, anchor=west] at (2.6,0.55) {$S_2$ (Kosinus)};
+    % Rotor
     \draw[thick] (0,0) circle (1.1);
-    \draw[thick, {Latex[length=2mm]}-{Latex[length=2mm]}] (-0.95,0) -- (0.95,0);
-    \node[font=\small] at (0,-0.3) {Erregerwicklung};
-    \draw[-{Latex[length=2.5mm]}, thick] (0,0) -- (35:1.0);
-    \draw (0.5,0) arc (0:35:0.5);
-    \node[font=\small] at (0.65,0.25) {$\varphi$};
-    \node[font=\small] at (0,-1.6) {Rotor};
+    \node[font=\small] at (0,-1.4) {Rotor};
+    % Erregerwicklung: EIN rotierender Doppelpfeil bei Winkel phi (zur S2/Kosinus-Achse)
+    \draw[thick, {Latex[length=2mm]}-{Latex[length=2mm]}] ({0.95*cos(35)},{0.95*sin(35)}) -- ({-0.95*cos(35)},{-0.95*sin(35)});
+    % Erregerwicklung-Label: weiter oben links, Verbindungslinie flacher (nicht 45 Grad);
+    % Ansetzpunkt bei einem Viertel der Doppelpfeil-Laenge, nicht am Ende und nicht in der Mitte
+    \node[font=\small, anchor=east] at (-2.0,2.3) {Erregerwicklung};
+    \draw[thin] (-1.9,2.25) -- ({0.475*cos(35)},{0.475*sin(35)});
+    \draw (0.55,0) arc (0:35:0.55);
+    \node[font=\small] at (0.78,0.2) {$\varphi$};
 
-    % Ausgangssignale rechts
-    \begin{scope}[xshift=6.2cm, yshift=0]
-      \draw[-{Latex[length=1.8mm]}] (-0.3,0) -- (4.2,0);
-      \draw[thick, blue, domain=0:4, samples=60] plot (\x,{1.2*sin(\x*90)});
-      \draw[thick, red, domain=0:4, samples=60] plot (\x,{1.2*cos(\x*90)});
-      \node[font=\small, blue] at (4.5,1.2) {$U\sin\varphi$};
-      \node[font=\small, red] at (4.5,-1.2) {$U\cos\varphi$};
+    % Ausgangssignale rechts, monochrom (durchgezogen=Sinus, gestrichelt=Kosinus)
+    \begin{scope}[xshift=6.4cm, yshift=0]
+      \draw[-{Latex[length=1.8mm]}] (-0.3,0) -- (4.2,0) node[right,font=\small]{$\varphi$};
+      \draw[thick, domain=0:4, samples=60] plot (\x,{1.2*sin(\x*90)});
+      \draw[thick, dashed, domain=0:4, samples=60] plot (\x,{1.2*cos(\x*90)});
+      \draw[-{Latex[length=1.5mm]}] (0.9,1.6) -- (1.0,1.15);
+      \node[font=\small, anchor=south east] at (0.9,1.65) {$U_{S_1}=U\sin\varphi$};
+      \draw[-{Latex[length=1.5mm]}] (3.7,1.6) -- (3.5,0.85);
+      \node[font=\small, anchor=south west] at (3.7,1.65) {$U_{S_2}=U\cos\varphi$};
+      % Gradmarken bei 0/180/360 Grad
+      \foreach \xpos/\lbl in {0/{0^\circ}, 2/{180^\circ}, 4/{360^\circ}} {
+        \draw[gray, dashed] (\xpos,-1.4) -- (\xpos,1.4);
+        \node[font=\scriptsize, anchor=north] at (\xpos,-1.45) {$\lbl$};
+      }
     \end{scope}
   \end{tikzpicture}}
   \caption{Resolver-Aufbau mit Sinus-/Kosinus-Sekundärsignalen.}
@@ -402,35 +416,43 @@ verbreitet \cite{jogschies_magnetoresistive}.
 
 \begin{figure}[htbp]
   \centering
-  \resizebox{0.55\textwidth}{!}{%
+  \resizebox{0.95\textwidth}{!}{%
   \begin{tikzpicture}[scale=1]
-    % Welle (oberhalb des Magneten)
-    \draw[thick] (-0.35,2.4) rectangle (0.35,3.6);
-    \node[font=\small] at (0,3.85) {Welle};
-    % Diametral magnetisierter Rundmagnet, auf der Welle sitzend
-    \draw[thick, fill=white] (0,1.2) circle (1.2);
-    \draw[thick] (-1.2,1.2) -- (1.2,1.2);
-    \node[font=\large] at (0,1.8) {N};
-    \node[font=\large] at (0,0.6) {S};
-    % Feldlinien angedeutet (Magnet -> Sensorchip)
-    \draw[gray, -{Latex[length=1.5mm]}] (0,1.85) to[out=60,in=120] (1.0,1.85);
-    \draw[gray, -{Latex[length=1.5mm]}] (0,1.85) to[out=120,in=60] (-1.0,1.85);
-    \draw[gray] (1.0,1.85) to[out=-60,in=90] (0.55,0.1);
-    \draw[gray] (-1.0,1.85) to[out=-120,in=90] (-0.55,0.1);
-    % Luftspalt
-    \draw[dashed, gray] (-1.3,0.0) -- (1.3,0.0);
-    % Sensorchip darunter, mit deutlichem Abstand zum Magneten
-    \draw[thick] (-0.7,-0.7) rectangle (0.7,-0.3);
-    \node[font=\small, align=center] at (0,-1.15) {Sensorchip\\(Hall/AMR/GMR)};
-    % Drehwinkel (am Magnetmittelpunkt)
-    \draw[-{Latex[length=2.5mm]}, thick] (0,1.2) -- ({1.0*cos(35)},{1.2+1.0*sin(35)});
-    \draw ({0.5*cos(0)},{1.2+0.5*sin(0)}) arc (0:35:0.5);
-    \node[font=\small] at (0.75,1.45) {$\varphi$};
+    % --- Linkes Teilbild: physikalischer Aufbau ---
+    % Magnet: N/S in Graustufen gefuellt, volle gestrichelte Magnetisierungsachse
+    \fill[gray!12] (0,1.9) -- ({1.4*cos(125)+0},{1.9+1.4*sin(125)}) arc (125:305:1.4) -- cycle;
+    \fill[gray!45] (0,1.9) -- ({1.4*cos(305)},{1.9+1.4*sin(305)}) arc (305:125:1.4) -- cycle;
+    \draw[thick] (0,1.9) circle (1.4);
+    \draw[thick] ({1.4*cos(125)},{1.9+1.4*sin(125)}) -- ({1.4*cos(305)},{1.9+1.4*sin(305)});
+    \draw[dashed, thick] ({1.4*cos(35+180)},{1.9+1.4*sin(35+180)}) -- ({1.4*cos(35)},{1.9+1.4*sin(35)});
+    \node[font=\large] at ({0.7*cos(85)},{1.9+0.7*sin(85)}) {N};
+    \node[font=\large] at ({0.7*cos(255)},{1.9+0.7*sin(255)}) {S};
+    % Referenzrichtung (0 Grad, hellgrau gestrichelt), nur bis zum Kreisrand
+    \draw[dashed, gray] (0,1.9) -- (1.4,1.9);
+    \draw (0.8,1.9) arc (0:35:0.8);
+    \node[font=\small] at (1.15,2.15) {$\varphi$};
 
-    \node[font=\small, align=left, anchor=west] at (1.8,1.2)
-      {$B_x = B\cos\varphi$\\$B_y = B\sin\varphi$\\[4pt]$\varphi = \arctan\dfrac{B_y}{B_x}$};
+    % Box als groesseres Quadrat, Magnet-Kreis exakt zentriert, = Sensorchip mit x/y-Doppelpfeilen
+    \draw[thick] (-2.1,-0.2) rectangle (2.1,4.0);
+    \draw[thick, {Latex[length=1.8mm]}-{Latex[length=1.8mm]}] (-2.1,-0.5) -- (2.1,-0.5);
+    \node[font=\small, anchor=north] at (0,-0.55) {$x$};
+    \draw[thick, {Latex[length=1.8mm]}-{Latex[length=1.8mm]}] (-2.4,-0.2) -- (-2.4,4.0);
+    \node[font=\small, anchor=east] at (-2.45,1.9) {$y$};
+    \node[font=\small, anchor=north, align=center] at (0,-0.9) {Sensorchip\\(Hall/AMR/GMR)};
+
+    % --- Rechtes Teilbild: Vektorzerlegung des Feldes ---
+    \begin{scope}[xshift=4.3cm, yshift=1.0cm]
+      \draw[-{Latex[length=2mm]}] (0,0) -- (3.0,0) node[right,font=\small]{$B_x$};
+      \draw[-{Latex[length=2mm]}] (0,0) -- (0,2.2) node[above,font=\small]{$B_y$};
+      \draw[thick, -{Latex[length=2.5mm]}] (0,0) -- ({2.2*cos(35)},{2.2*sin(35)});
+      \draw[dashed] ({2.2*cos(35)},{2.2*sin(35)}) -- ({2.2*cos(35)},0) node[midway, right, font=\small]{$B_y$};
+      \draw[dashed] ({2.2*cos(35)},{2.2*sin(35)}) -- (0,{2.2*sin(35)}) node[midway, above, font=\small]{$B_x$};
+      \draw (0.5,0) arc (0:35:0.5);
+      \node[font=\small] at (0.75,0.25) {$\varphi$};
+      \node[font=\small] at ({2.2*cos(35)+0.3},{2.2*sin(35)+0.3}) {$B$};
+    \end{scope}
   \end{tikzpicture}}
-  \caption{Magnetischer Drehgeber (Hall-/AMR-/GMR-Abtastung).}
+  \caption{Magnetischer Drehgeber.}
   \label{abb:magnetdrehgeber}
 \end{figure}
 

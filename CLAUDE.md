@@ -10,13 +10,18 @@ Winkelmesstechnik – Messung von Lage, Geschwindigkeit und Beschleunigung*
 **target 30–35**. Per-chapter page budgets live in each chapter's `\planung`
 box and sum to ~31 body pages (+ title/TOC/bibliography).
 
-The document is currently a **scaffold**, not finished prose: each (sub)section
-holds a green *Kurzfassung* box describing what the final running text will say,
-and figures are grey placeholder boxes. It compiles fully without any real image
-files. Every *Kurzfassung* box now ends with a `\emph{Quellen:} \cite{...}` line
-naming the sources that apply to that (sub)section specifically (chapter-level
-box = union of its subsections); `\nocite{*}` has been removed since every
-`literatur.bib` entry is reached through a real citation.
+The document is **mid-transition from scaffold to finished prose**: Kapitel 2–6
+(and part of Kap. 1) now have real running text and real inline-TikZ figures;
+Kap. 1 (partially), 7, 8, and 9 (both files) still hold a green *Kurzfassung*
+box per (sub)section describing what the final running text will say, with
+figures still grey `\bildplatz` placeholder boxes there. It compiles fully
+without any real image files — all figures are drawn directly in TikZ, none
+are external image includes. Every *Kurzfassung* box (finished or not) still
+ends with a `\emph{Quellen:} \cite{...}` line naming the sources that apply to
+that (sub)section specifically (chapter-level box = union of its subsections);
+`\nocite{*}` has been removed since every `literatur.bib` entry is reached
+through a real citation. See "Open issues" below for the exact per-chapter
+status.
 
 ## Build
 
@@ -96,6 +101,10 @@ These carry the scaffold. Use them; don't hand-roll equivalents.
   expected and cosmetic).
 - **Boxes are draft aids and colored on purpose**; the body text and title page
   stay black-and-white. The plan is to delete the boxes at the end.
+- **Spring constant symbol is `c`, not `k`** — in equations, figures, and prose
+  (`m\ddot{x}+d\dot{x}+c\,x=\dots`, `\omega_0=\sqrt{c/m}`). Matters most in
+  Kapitel 6 (Feder-Masse-Dämpfer-Modell, Piezo, MEMS, Frequenzgang), but check
+  anywhere a spring constant appears.
 
 ## Scope discipline (topic-overlap rules)
 
@@ -111,27 +120,74 @@ overlap other groups' papers. When adding material, respect the existing
 - **Application examples prefer machine tools (Werkzeugmaschinen) first, then
   six-axis articulated robots** — the corrector is deep in those fields.
 
+## Timeline to submission (set Montag 2026-07-13, deadline Freitag 12:00)
+
+User-defined day-by-day plan for the final push. Update this as days are
+completed or the plan shifts.
+
+- **Montag (heute):** Read/revise the wording of the already-finished Kap. 2–6
+  prose together with the user (content is done; this is a phrasing pass, not
+  a rewrite). Once a chapter's wording is confirmed final, hide its
+  Planung/Kurzfassung boxes via the `\let`/`\renewcommand` toggle (Kap. 2/3
+  already hidden; Kap. 4/5/6 still pending this toggle). Separately, write
+  Kap. 7 (Lage & Sensorfusion) from scratch today: prose + source research,
+  then iterate wording with the user, then build its 3 figures
+  (Drift-Diagramm, IMU-Aufbau, Sensorfusion-Blockschaltbild). **Goal: Kap. 2–7
+  fully closed out (final wording + boxes hidden + figures done) by tonight.**
+- **Dienstag (full day free):** Finish Kap. 1 completely — write §1.1
+  (Motivation) and §1.4 (Zielsetzung und Aufbau), and resolve the §1.5
+  duplicate `\planung`-box issue. Finish Kap. 9 (`09_grenzen_stand.tex`,
+  Grenzen & Stand der Technik) completely, including source research for its
+  2 open gaps (Kap. 9.3: encoder self-calibration, optical frequency combs).
+- **Mittwoch + Donnerstag-Vormittag:** User has an unrelated exam
+  (Qualitätssicherung) — **no work on this document.**
+- **Donnerstag-Nachmittag:** Finish Kap. 8 (Anwendungen) — the three general
+  sections plus the Exkursionen section (needs the user's
+  Messtronic/Mitutoyo/Werth input first). Then write Kap. 10
+  (`09_zusammenfassung.tex`, Zusammenfassung/Ausblick) last, as planned, by
+  condensing what actually ended up in the other chapters. Then a full
+  proofread pass of the whole document. User also shares the draft with
+  friends/family for outside review. **Goal: everything done by Thursday
+  evening**, so Friday morning starts stress-free.
+- **Freitag (deadline 12:00):** No substantive work planned — buffer for
+  last-minute polish only; submit relaxed.
+
 ## Open issues / editorial punch list
 
 Things postponed or awaiting a decision. Check this before assuming a topic is
 settled; update it as items get resolved.
 
 ### Chapters not yet written as running prose
-- **Kap. 1** (Einleitung) — only partially drafted; needs the same
-  Kurzfassung→Fließtext pass Kap. 2 already got.
-- **Kap. 3 and 4** — now written as running prose (Fließtext below each
-  Kurzfassung, citations verified by fetching). Kap. 3's scaffold boxes are
-  commented out via the `\let`/`\renewcommand` toggle; **Kap. 4's boxes are
-  still live** (prose added below them; comment-out deferred to a later pass
-  like Kap. 2/3 got). **Kap. 2 is the de-facto style reference.**
-- **Kap. 5–7, 9** — still scaffold only (Kurzfassung boxes + figure
-  placeholders), no running text yet.
-- **Kap. 8** (Anwendungen/Exkursionen) — explicitly deferred by the user;
-  needs additional input from them (details on the Messtronic/Mitutoyo/Werth
-  visits) before it can be written.
-- **Kap. 10** (Zusammenfassung/Ausblick) — explicitly deferred; write last,
-  after all other chapters have real prose, by condensing what actually ended
-  up in them.
+- **Kap. 1** (Einleitung) — partially drafted: §1.2 (Abgrenzung der
+  Messgrößen, incl. a real Abb. 1.1 s/v/a-Diagramm replacing the old
+  `\bildplatz`) and §1.3 (Direkte/abgeleitete Messgrößen) have real
+  Fließtext. §1.1 (Motivation) and §1.4 (Zielsetzung und Aufbau) are still
+  scaffold-only (Kurzfassung box, no prose yet). §1.5 (Themenabgrenzung) has
+  real prose but still carries a leftover subsection-level `\planung` box
+  (see pending decisions below).
+- **Kap. 2 and 3** — fully written as running prose, citations inline in the
+  actual sentences, scaffold boxes hidden via the `\let`/`\renewcommand`
+  toggle. **Kap. 2 is the de-facto style reference.**
+- **Kap. 4, 5, and 6** — fully written as running prose (Fließtext below
+  each Kurzfassung, citations inline and verified by fetching sources). All
+  figures in these three chapters are done as real inline TikZ and have been
+  through many rounds of user-driven visual refinement. **Boxes are still
+  live in all three** (comment-out via the `\let`/`\renewcommand` toggle
+  deferred to a later pass, same as Kap. 2/3 already got).
+- **Kap. 7** (Lage & Sensorfusion) — still scaffold only (Kurzfassung boxes +
+  3 `\bildplatz` figure placeholders: Drift-Diagramm, IMU-Aufbau,
+  Sensorfusion-Blockschaltbild), no running text yet.
+- **Kap. 8** (Anwendungen/Exkursionen) — still scaffold only (3
+  `\bildplatz` placeholders). The three general application sections
+  (Werkzeugmaschine, Robotik, Fahrzeugtechnik) could be written without
+  further input; the Exkursionen section is explicitly deferred by the
+  user and needs additional input from them (details on the
+  Messtronic/Mitutoyo/Werth visits) before it can be written.
+- **Kap. 9** (`09_grenzen_stand.tex`, "Grenzen & Stand der Technik") — still
+  scaffold only (1 `\bildplatz`: Abbe-Fehler).
+- **Kap. 10** (`09_zusammenfassung.tex`, Zusammenfassung/Ausblick) —
+  explicitly deferred; write last, after all other chapters have real
+  prose, by condensing what actually ended up in them.
 
 ### Pending content decisions (need the user's call)
 - **Kap. 2.4, closing paragraph** ("Die Matrix macht das Merkmal `Messwert`
@@ -151,12 +207,14 @@ settled; update it as items get resolved.
   fall back to plain Arial/Helvetica instead. Not yet confirmed.
 
 ### Ongoing (not one-time) tasks
-- **Citations are now in the Kurzfassung boxes, not yet in running prose.**
-  Every (sub)section's Kurzfassung ends with `\emph{Quellen:} \cite{...}`
-  mapping it to the sources that actually apply (verified by fetching the
-  source, not just going by title — see below). When a section gets real
-  Fließtext, carry the citation into the actual sentence it supports rather
-  than leaving it as a trailing tag.
+- **Citations are inline in running prose for Kap. 1 (§1.2/1.3), 2, 3, 4, 5,
+  and 6.** Every (sub)section's Kurzfassung still ends with
+  `\emph{Quellen:} \cite{...}` as a trailer, but the real Fließtext in these
+  chapters already carries the citation into the actual sentence it
+  supports. Kap. 1 (§1.1/1.4), 7, 8, and 9 (both files) are still
+  scaffold-only, so their citations still live only in the Kurzfassung
+  trailer for now — carry them into the sentences when those sections get
+  real Fließtext.
 - **Known source gaps** — searched for but no fitting open-access/manufacturer
   source found yet; these subsections' Kurzfassungen say so explicitly inline
   (search for "noch keine passende ... Quelle" / "(offen)" in the `kapitel/`
@@ -167,15 +225,18 @@ settled; update it as items get resolved.
     verified by fetching the PDF; it covers incremental A/B + interpolation,
     absolute singleturn/multiturn, optical scanning, and even the rotary↔linear
     lead-screw link. Now cited in 4.2/4.3/4.6 and the chapter intro.
-  - Kap. 5.2 — Tachogenerator.
+  - Kap. 5.2 — Tachogenerator: **resolved.** `allaboutcircuits_tacho` is
+    cited throughout the section's running prose (both the DC/brushed and
+    AC/brushless variants).
   - Kap. 6.3 — Piezoresistive accelerometers get only a weak, tangential
     citation from `pcb_piezo` (which is primarily about the piezoelectric
     type); no dedicated piezoresistive source yet.
   - Kap. 7.2 — basic single-IMU architecture (axis layout, strapdown,
-    Coriolis MEMS gyro). `xuan_imu_array` is deliberately **not** cited here —
-    verified by fetching it: it's specifically about *arrays* of multiple
-    IMUs, not single-IMU basics (it *is* correctly used in 7.1/7.3/7.4 for
-    drift, Kalman fusion, and error analysis, which generalize fine).
+    Coriolis MEMS gyro). `xuan_imu_array` is deliberately **not** to be cited
+    here once written — verified by fetching it: it's specifically about
+    *arrays* of multiple IMUs, not single-IMU basics (it *is* correctly
+    scoped for 7.1/7.3/7.4 use — drift, Kalman fusion, error analysis, which
+    generalize fine — once those sections get real prose).
   - Kap. 9.3 — the specific research claims "encoder self-calibration" and
     "optical frequency combs in length metrology" still need a source.
 - **Verify-by-fetching discipline**: two sources were caught mid-project as
