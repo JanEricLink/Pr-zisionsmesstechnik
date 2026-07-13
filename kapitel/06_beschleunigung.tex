@@ -41,6 +41,14 @@ piezoelektrisch, piezoresistiv und kapazitiv (MEMS), liegt dabei dasselbe
 mechanische Grundmodell zugrunde, ein Feder-Masse-Dämpfer-System, dessen
 dynamisches Verhalten den nutzbaren Frequenzbereich des Sensors bestimmt.
 
+Umgekehrt lässt sich aus einem Beschleunigungssignal durch zweifache
+Integration wieder die Geschwindigkeit und die Position bestimmen. In der
+Praxis ist dieser Weg jedoch deutlich anfälliger als die direkte Messung,
+weil sich Drift, Offsetfehler und Messrauschen bei der Integration mit der
+Zeit aufsummieren und die berechnete Position zunehmend verfälschen. Diese
+Problematik und ihre Lösung über Sensorfusion werden in
+\cref{kap:sensorfusion} behandelt.
+
 \section{Grundmodell: Feder-Masse-Dämpfer-System}
 \label{sec:federmasse}
 \kurzfassung{Herleitung des gemeinsamen Grundmodells. Eine seismische Masse ist
@@ -51,26 +59,10 @@ $\omega_0=\sqrt{c/m}$ und Dämpfungsgrad, die den nutzbaren Bereich bestimmen.
 Grundprinzip aller Beschleunigungssensoren).}
 
 Im Kern steckt in jedem Beschleunigungssensor dieselbe Idee. Eine seismische
-Masse~$m$, die über eine Feder mit der Federkonstante~$c$ und einen dazu
-parallelen Dämpfer mit dem Dämpfungskoeffizienten~$d$ am Sensorgehäuse hängt.
-Wird das Gehäuse mit der Beschleunigung~$a(t)$ bewegt, wirkt auf die träge
-Masse eine Trägheitskraft, die sie gegenüber dem Gehäuse um~$x$ auslenkt.
-Diese Auslenkung folgt der Bewegungsgleichung eines gedämpften
-Feder-Masse-Schwingers:
-\begin{equation}
-  m\,\ddot{x} + d\,\dot{x} + c\,x = m\,a(t)
-  \label{eq:federmasse}
-\end{equation}
-Solange der Sensor deutlich unterhalb seiner Eigenfrequenz betrieben wird, ist
-die Auslenkung~$x$ damit ein direktes Maß für die gesuchte
-Beschleunigung~$a$ \cite{pcb_piezo}.
-
-Aus der Bewegungsgleichung folgt die Eigenfrequenz des Systems zu
-$\omega_0=\sqrt{c/m}$. Sie bestimmt zusammen mit dem Dämpfungsgrad, wie weit
-sich der Sensor linear und ohne störende Resonanzüberhöhung einsetzen lässt
-(vgl.\ \cref{sec:frequenzgang}). Wie genau sich die Auslenkung~$x$ am Ende in
-ein elektrisches Signal umsetzt, unterscheidet sich zwischen den drei folgenden
-Wandlerprinzipien.
+Masse~$m$ hängt über eine Feder mit der Federkonstante~$c$ und einen dazu
+parallelen Dämpfer mit dem Dämpfungskoeffizienten~$d$ am Sensorgehäuse. Wird
+das Gehäuse mit der Beschleunigung~$a(t)$ bewegt, wirkt auf die träge Masse
+eine Trägheitskraft, die sie gegenüber dem Gehäuse um~$x$ auslenkt.
 
 \begin{figure}[htbp]
   \centering
@@ -100,6 +92,23 @@ Wandlerprinzipien.
   \label{abb:federmasse}
 \end{figure}
 
+Diese Auslenkung folgt der Bewegungsgleichung eines gedämpften
+Feder-Masse-Schwingers:
+\begin{equation}
+  m\,\ddot{x} + d\,\dot{x} + c\,x = m\,a(t)
+  \label{eq:federmasse}
+\end{equation}
+Solange der Sensor deutlich unterhalb seiner Eigenfrequenz betrieben wird, ist
+die Auslenkung~$x$ damit ein direktes Maß für die gesuchte
+Beschleunigung~$a$ \cite{pcb_piezo}.
+
+Aus der Bewegungsgleichung folgt die Eigenfrequenz des Systems zu
+$\omega_0=\sqrt{c/m}$. Sie bestimmt zusammen mit dem Dämpfungsgrad, wie weit
+sich der Sensor linear und ohne störende Resonanzüberhöhung einsetzen lässt
+(vgl.\ \cref{sec:frequenzgang}). Wie genau sich die Auslenkung~$x$ am Ende in
+ein elektrisches Signal umsetzt, unterscheidet sich zwischen den drei folgenden
+Wandlerprinzipien.
+
 \section{Piezoelektrische Beschleunigungssensoren}
 \kurzfassung{Die Trägheitskraft der seismischen Masse belastet ein Piezoelement,
 das eine proportionale Ladung abgibt. Themen sind Ladungsproportionalität, hohe
@@ -121,13 +130,21 @@ wobei $k_\mathrm{Q}$ die ladungsbezogene Empfindlichkeit des Piezomaterials
 bezeichnet. Ein Ladungsverstärker wandelt dieses hochohmige Ladungssignal in
 eine auswertbare Spannung um \cite{pcb_piezo}.
 
+Damit die Trägheitskraft zuverlässig als Druck- oder Zugkraft auf das
+Piezoelement wirkt, ist die seismische Masse nicht starr mit dem Kristall
+verbunden, sondern über eine vorgespannte Feder gegen das Piezoelement
+gepresst (\cref{abb:piezo}). Diese mechanische Vorspannung sorgt dafür, dass
+Masse und Piezoelement auch bei wechselnder Beschleunigungsrichtung in
+Kontakt bleiben, und legt damit einen definierten Kraftübertragungsweg auf
+das Element fest.
+
 Der entscheidende Nachteil ist die fehlende Gleichspannungsfähigkeit. Ohne
 mechanische Krafteinwirkung fließt die erzeugte Ladung über den endlichen
 Isolationswiderstand langsam ab, sodass sich statische oder nur sehr langsam
-veränderliche Beschleunigungen gar nicht erst messen lassen (Hochpassverhalten).
-Dafür erreicht der Sensor eine sehr hohe obere
-Grenzfrequenz und einen großen Dynamikbereich, weshalb er bevorzugt in der
-Schwingungs- und Stoßmessung eingesetzt wird \cite{pcb_piezo}.
+veränderliche Beschleunigungen nur schlecht beziehungsweise nicht zuverlässig
+messen lassen (Hochpassverhalten). Dafür erreicht der Sensor eine sehr hohe
+obere Grenzfrequenz und einen großen Dynamikbereich, weshalb er bevorzugt in
+der Schwingungs- und Stoßmessung eingesetzt wird \cite{pcb_piezo}.
 
 \begin{figure}[htbp]
   \centering
@@ -185,18 +202,66 @@ dünnen Biegebalken aufgehängt, auf den Dehnungsmessstreifen aufgebracht sind.
 Lenkt die Trägheitskraft der Masse den Balken aus, ändert sich die Dehnung an
 der Balkenoberfläche und damit der elektrische Widerstand der Messstreifen
 \cite{barlian_piezoresistance}. In der Regel sind vier solcher Widerstände zu
-einer Wheatstone-Brücke verschaltet, deren Ausgangsspannung proportional zur
-Beschleunigung ist.
+einer Wheatstone-Brücke verschaltet (\cref{abb:piezoresistiv}). Die Brücke
+wird mit einer konstanten Speisespannung~$U_\mathrm{S}$ versorgt. Solange alle
+vier Widerstände gleich groß sind, bleibt die Ausgangsspannung~$U_\mathrm{A}$
+null. Ändert die Balkendehnung die Widerstände, wird die Brücke verstimmt und
+$U_\mathrm{A}$ steigt proportional zur Beschleunigung an.
 
 Im Gegensatz zum piezoelektrischen Prinzip besitzt der piezoresistive Sensor
 keine Hochpasscharakteristik. Da die Brücke auch bei einer konstanten,
 gleichbleibenden Auslenkung eine stabile Spannung liefert, lassen sich mit ihm
-auch statische Beschleunigungen, etwa die Erdbeschleunigung selbst, messen
+auch statische Beschleunigungen, etwa die Erdbeschleunigung, messen
 \cite{barlian_piezoresistance}. Nachteilig ist die vergleichsweise hohe
 Temperaturabhängigkeit des Widerstands, die durch eine geeignete
 Brückenschaltung kompensiert werden muss. Aufgrund seiner DC-Fähigkeit und der
 robusten, integrierbaren Bauweise wird das Prinzip unter anderem in der
 Crash-Messtechnik eingesetzt.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.85\textwidth}{!}{%
+  \begin{tikzpicture}[scale=1]
+    \node[font=\normalsize\bfseries] at (2.3,4.4) {(a) Biegebalken mit DMS};
+    % Gehaeuse (feste Einspannung) mit Schraffur
+    \draw[thick] (0,0.5) rectangle (0.6,3.5);
+    \foreach \y in {0.7,1.1,...,3.3} { \draw[thick] (0,\y) -- (-0.35,\y-0.25); }
+    \node[font=\normalsize, anchor=north] at (0.3,0.35) {Gehäuse};
+    % Biegebalken, fest eingespannt bei x=0.6
+    \draw[thick] (0.6,1.9) -- (4.2,1.9) -- (4.2,2.3) -- (0.6,2.3) -- cycle;
+    % DMS oben und unten, mit 1mm Abstand zu beiden Balkenenden, duenn
+    \draw[thick, fill=gray!30] (0.7,2.3) rectangle (4.1,2.38);
+    \draw[thick, fill=gray!30] (0.7,1.82) rectangle (4.1,1.9);
+    \node[font=\normalsize, anchor=south] at (2.4,2.4) {DMS};
+    \node[font=\normalsize, anchor=north] at (2.4,1.8) {DMS};
+    % seismische Masse am freien Ende
+    \draw[thick, fill=gray!15] (4.2,1.3) rectangle (5.4,2.9);
+    \node[font=\normalsize] at (4.8,2.1) {$m$};
+    % Beschleunigung a
+    \draw[-{Latex[length=2.5mm]}, thick] (4.8,3.7) -- (4.8,3.0);
+    \node[font=\normalsize] at (5.15,3.4) {$a$};
+
+    \begin{scope}[xshift=8.2cm, yshift=0.3cm]
+      \node[font=\normalsize\bfseries] at (1.3,4.4) {(b) Wheatstone-Brücke};
+      % Rhombus fuer die Bruecke
+      \draw[thick] (1.3,3.3) -- (2.6,2.0) -- (1.3,0.7) -- (0.0,2.0) -- cycle;
+      \node[font=\normalsize] at (0.39,2.91) {$R_1$};
+      \node[font=\normalsize] at (2.21,2.91) {$R_2$};
+      \node[font=\normalsize] at (2.21,1.09) {$R_3$};
+      \node[font=\normalsize] at (0.39,1.09) {$R_4$};
+      % Speisespannung
+      \draw[thick] (0.0,2.0) -- (-0.7,2.0) node[left,font=\normalsize]{$U_\mathrm{S}$};
+      \draw[thick] (2.6,2.0) -- (3.3,2.0);
+      % Ausgang
+      \draw[thick] (1.3,3.3) -- (1.3,3.55) node[above,font=\normalsize]{$U_\mathrm{A}$};
+      \draw[thick] (1.3,0.7) -- (1.3,0.1);
+    \end{scope}
+  \end{tikzpicture}}
+  \caption{Piezoresistiver Beschleunigungssensor, Biegebalken mit
+  Dehnungsmessstreifen (DMS) und Auswertung über eine
+  Wheatstone-Brücke.\\ \emph{Quelle: Eigene Darstellung}}
+  \label{abb:piezoresistiv}
+\end{figure}
 
 \section{Kapazitive MEMS-Sensoren}
 \kurzfassung{Mikromechanisch aus Silizium gefertigte Feder-Masse-Struktur, deren
@@ -207,19 +272,21 @@ Differentialprinzip und Integration mit Elektronik. \emph{Quellen:}
 \cite{st_mems_principle, st_mems_conditionmonitoring}.}
 \sensorprofil{x}{x}{r}{l}
 
-Der kapazitive MEMS-Beschleunigungssensor wird mikromechanisch aus Silizium
-gefertigt. Eine an dünnen Biegefedern aufgehängte seismische Masse trägt
-kammartig angeordnete Elektrodenfinger, die zwischen feststehende
-Gegenelektroden greifen \cite{st_mems_principle}. Jedes Elektrodenpaar bildet
-dabei einen kleinen Plattenkondensator, dessen Kapazität von der
-Überlappungsfläche~$A$ der Finger und ihrem Abstand~$d$ abhängt:
+Der kapazitive MEMS-Beschleunigungssensor (Micro-Electro-Mechanical System)
+wird mikromechanisch aus Silizium gefertigt. Eine an dünnen Biegefedern
+aufgehängte seismische Masse trägt eine kammartige Elektrodenstruktur, die
+zwischen feststehende Gegenelektroden eingreift \cite{st_mems_principle}.
+Jedes Elektrodenpaar bildet dabei einen kleinen Plattenkondensator, dessen
+Kapazität von der Überlappungsfläche~$A$ und dem Abstand~$d$ der Elektroden
+abhängt:
 \begin{equation}
   C = \varepsilon\,\frac{A}{d}
   \label{eq:mems_kapazitaet}
 \end{equation}
 Eine Auslenkung der Masse
-verschiebt die beweglichen Finger relativ zu den festen Elektroden und ändert
-dadurch zwei gegenläufig wirkende Teilkapazitäten $C_1$ und $C_2$. Aus deren
+verschiebt die beweglichen Elektroden relativ zu den festen Gegenelektroden
+und ändert dadurch zwei gegenläufig wirkende Teilkapazitäten $C_1$ und $C_2$.
+Aus deren
 Differenz lässt sich die Auslenkung und damit die Beschleunigung bestimmen:
 \begin{equation}
   \Delta C = C_1 - C_2 \;\propto\; d \;\propto\; a
@@ -300,13 +367,13 @@ der Beschleunigung nahezu unverzerrt. Nähert sich~$\omega$ dagegen der
 Eigenfrequenz an, überhöht sich die Amplitude durch Resonanz, bevor sie
 oberhalb von~$\omega_0$ wieder abfällt \cite{pcb_piezo}.
 
-Wie stark diese Resonanzüberhöhung ausfällt und wie breit der nutzbare, ebene
-Frequenzbereich ist, hängt vom Dämpfungsgrad des Systems ab. Ein schwach
-gedämpftes System liefert eine schmale, aber sehr ausgeprägte Resonanzspitze,
-ein stärker gedämpftes System einen breiteren, dafür insgesamt flacheren
-Verlauf \cite{st_mems_conditionmonitoring}. In der Praxis wird der Sensor
-deshalb so ausgelegt, dass seine Eigenfrequenz weit oberhalb des
-interessierenden Messbereichs liegt, ein Kompromiss, der zwangsläufig
+Wie stark diese Resonanzüberhöhung ausfällt und wie breit der nutzbare,
+nahezu lineare Frequenzbereich ist, hängt vom Dämpfungsgrad des Systems ab.
+Ein schwach gedämpftes System liefert eine schmale, aber sehr ausgeprägte
+Resonanzspitze, ein stärker gedämpftes System einen breiteren, dafür
+insgesamt flacheren Verlauf \cite{st_mems_conditionmonitoring}. In der Praxis
+wird der Sensor deshalb so ausgelegt, dass seine Eigenfrequenz weit oberhalb
+des vorgesehenen Messbereichs liegt, ein Kompromiss, der zwangsläufig
 zulasten der Empfindlichkeit geht, da eine steifere Feder bei gleicher Masse
 zu einer kleineren, schwerer messbaren Auslenkung führt.
 
@@ -353,13 +420,13 @@ zu einer kleineren, schwerer messbaren Auslenkung führt.
 
 \section{Vergleich der Sensorprinzipien}
 \kurzfassung{Tabellarische Gegenüberstellung der drei Prinzipien nach
-DC-Fähigkeit, Frequenzbereich und typischer Anwendung als Auswahlhilfe.
+DC-Fähigkeit, Frequenzbereich und typischer Anwendung.
 \emph{Quellen:} \cite{pcb_piezo, st_mems_principle, st_mems_conditionmonitoring}.}
 
-\Cref{tab:beschlvergleich} stellt die drei Wandlerprinzipien hinsichtlich
-Gleichspannungsfähigkeit, nutzbarem Frequenzbereich und typischer Anwendung
-gegenüber, als knappe Entscheidungshilfe, welches Prinzip sich für welchen
-Einsatzzweck eignet.
+\Cref{tab:beschlvergleich} stellt die drei behandelten
+Beschleunigungssensorprinzipien gegenüber und vergleicht sie hinsichtlich
+ihrer Gleichspannungsfähigkeit, ihres nutzbaren Frequenzbereichs und der
+typischen Anwendung.
 \begin{table}[htbp]
   \centering
   \small
