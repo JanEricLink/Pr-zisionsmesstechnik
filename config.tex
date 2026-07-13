@@ -65,10 +65,26 @@
 \usepackage{tabularx}
 \newcolumntype{C}{>{\centering\arraybackslash}X} % zentrierte tabularx-Spalte
 \usepackage{multirow}
+\usepackage{wrapfig}                 % Sensorprofil-Box: Text fliesst drumherum
 \usepackage{caption}
 \usepackage{subcaption}
 \captionsetup{font=small,labelfont=bf}
 \usepackage{float}
+% Standard-Gegenmittel gegen grosse Weissraum-/Leerseiten durch Gleitobjekte:
+% LaTeX erlaubt grosszuegiger, Abbildungen/Tabellen direkt bei Text zu platzieren,
+% statt sie auf eine eigene (dann meist nur teilweise gefuellte) Seite zu schieben.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.7}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+% Falls doch mal eine reine Gleitobjekt-Seite entsteht: oben buendig statt
+% vertikal zentriert mit riesigem Leerraum drueber/drunter.
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
 \usepackage{xcolor}
 % Der eigentliche Fließtext bleibt schwarz-weiß (wissenschaftlicher Druck).
 % Die Arbeits-/Planungselemente (Planungsbox, Kurzfassung, TODO) sind bewusst
@@ -197,8 +213,11 @@
   left=4pt, right=4pt, top=2pt, bottom=2pt,
   fonttitle=\bfseries\footnotesize, title={Sensorprofil}
 }
+\setlength{\columnsep}{25pt}  % Sensorprofil-Box <-> Fliesstext links
+\setlength{\intextsep}{7pt}   % Sensorprofil-Box <-> Fliesstext unten (gleich gross wie links)
 \newcommand{\sensorprofil}[4]{%
-  \begin{flushright}
+  \begin{wrapfigure}{r}{6.1cm}
+  \vspace{-0.6\baselineskip}
   \begin{sensorprofilbox}
     \footnotesize
     \begin{tabular}{@{}l@{\hspace{4pt}}l@{}}
@@ -208,7 +227,7 @@
       Messwert: & \spdim{#4}{direkt}{abgeleitet}\\
     \end{tabular}
   \end{sensorprofilbox}
-  \end{flushright}%
+  \end{wrapfigure}%
 }
 
 % ---- TODO-Marker im Fließtext ----------------------------------------

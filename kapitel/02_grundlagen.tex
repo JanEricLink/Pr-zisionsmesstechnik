@@ -66,8 +66,8 @@ verstärkt, um externe Störeinflüsse zu minimieren. Der noch analoge
 elektrische Wert wird danach durch einen Analog-Digital-Wandler in ein
 diskretes digitales Signal überführt, welches in der Auswertung
 weiterverarbeitet werden kann (\cref{abb:messkette}). Dieser Ablauf liegt allen
-in dieser Arbeit behandelten Messmethoden (\cref{kap:wegmesstechnik} bis
-\ref{kap:beschleunigung}) zugrunde.
+in dieser Ausarbeitung behandelten Messmethoden (\cref{kap:wegmesstechnik} bis
+\ref{kap:beschleunigung}) in exakter oder ähnlicher Art zugrunde.
 
 \begin{figure}[htbp]
   \centering
@@ -109,14 +109,16 @@ Wiederholpräzision noch keine pinpoint-genaue Stelle geprüft.}
 
 In der Messtechnik werden zur Beschreibung von Messverfahren festgelegte
 Kenngrößen genutzt. \Cref{tab:kenngroessen} listet die wichtigsten auf und gibt
-jeweils eine knappe Beschreibung. Die \emph{Empfindlichkeit}
-\cite[S.~40, Begriff~4.12]{jcgm_vim} beschreibt dabei den Quotienten aus der
-Änderung der Anzeige und der zugehörigen Änderung der Messgröße, während die
-\emph{Auflösung} \cite[S.~42, Begriff~4.14]{jcgm_vim} die kleinste noch
-wahrnehmbare Änderung der Messgröße angibt. \Cref{abb:kennlinie} veranschaulicht
-Empfindlichkeit, Linearitätsabweichung und Hysterese an einer typischen
-Sensorkennlinie -- letztere entspricht der im VIM als „calibration curve``
-bezeichneten Darstellung \cite[S.~45, Begriff~4.31]{jcgm_vim}.
+jeweils eine knappe Beschreibung.
+
+\Cref{abb:kennlinie} zeigt, wie sich diese Kenngrößen an einer typischen
+Sensorkennlinie ablesen lassen. Die Kurve macht die Empfindlichkeit~$S$
+sichtbar, die sich als Steigung der Kennlinie ergibt; das eingezeichnete
+Steigungsdreieck veranschaulicht dabei den Zusammenhang zwischen $\Delta x$,
+$\Delta y$ und der daraus resultierenden Steigung. Zusätzlich sind in der
+Abbildung Hysterese und Linearitätsabweichung eingetragen -- erstere als
+Differenz zwischen steigender und fallender Kurve, letztere als Abstand der
+realen Kurve von der Idealgeraden.
 
 % ---- Beispieltabelle (direkt nutzbar) --------------------------------
 \begin{table}[htbp]
@@ -217,11 +219,9 @@ selbst beziehen, werden dynamische und zeitdiskrete Kenngrößen von Einwirkunge
 des gesamten Systems geprägt. Dabei summieren sich die Einwirkungen von der
 Dynamik des zu messenden Systems bis hin zu Latenzen und Totzeiten des
 Analog-Digital-Wandlers. Diese Einflüsse ziehen sich teils bis zu Regelkreisen
-fort, die sich hinter der eigentlichen Messeinheit befinden. Insbesondere die
-\emph{Sprungantwort} ist im VIM als eigener Begriff definiert
-\cite[S.~43, Begriff~4.23]{jcgm_vim}. \Cref{tab:dynkenngroessen} zeigt die
-wichtigsten dynamischen und zeitdiskreten Kenngrößen und gibt ebenfalls eine
-kurze Beschreibung.
+fort, die sich hinter der eigentlichen Messeinheit befinden. \Cref{tab:dynkenngroessen}
+zeigt die wichtigsten dynamischen und zeitdiskreten Kenngrößen und gibt
+ebenfalls eine kurze Beschreibung.
 
 \begin{table}[htbp]
   \centering
@@ -265,9 +265,9 @@ digital) und \emph{Messwert} (direkt $\leftrightarrow$ abgeleitet, vgl.\
 (\cref{kap:wegmesstechnik} bis~\ref{kap:beschleunigung}) findet sich bei jedem
 der einzelnen Verfahren eine kleine \emph{Sensorprofil}-Box. Diese Boxen geben
 einen kurzen Überblick über die Einteilung des jeweiligen Sensors in Bezug auf
-die Merkmalspaare. Im Folgenden ist mit \cref{tab:einteilungsmatrix} eine
-Tabelle zu sehen, welche alle in dieser Arbeit behandelten Messverfahren
-aufführt und die Merkmalspaare gesammelt darstellt.
+die Merkmalspaare. Im Folgenden zeigt \cref{tab:einteilungsmatrix} alle in
+dieser Arbeit behandelten Messverfahren und stellt die zugehörigen
+Merkmalspaare gesammelt dar.
 
 \begin{table}[htbp]
   \centering
@@ -306,11 +306,25 @@ aufführt und die Merkmalspaare gesammelt darstellt.
   \label{tab:einteilungsmatrix}
 \end{table}
 
-Die Matrix macht das Merkmal \emph{Messwert} anschaulich: Weg- und
-Winkelaufnehmer sowie Tachogenerator, Laser-Doppler und die Beschleunigungs\-
-sensoren messen ihre Größe \emph{direkt}; nur die Geschwindigkeit aus der
-\emph{Differentiation} eines Encodersignals ist ein \emph{abgeleiteter} Wert. Bei
-Geschwindigkeits- und Beschleunigungssensoren ist das Merkmal \emph{Bezug}
+Die Tabelle macht das Merkmal \emph{Messwert} anschaulich: Sie zeigt, welche
+Größe der jeweilige Sensor unmittelbar erfasst. Grundsätzlich lassen sich
+Messgrößen mathematisch ineinander überführen -- durch Differentiation wird
+aus einem Weg eine Geschwindigkeit und aus einer Geschwindigkeit eine
+Beschleunigung, durch Integration lässt sich umgekehrt wieder auf die
+jeweils vorgelagerte Größe schließen. Theoretisch ließen sich auf diese Weise
+viele Messgrößen wechselseitig ineinander umrechnen; in der praktischen
+Anwendung ist das jedoch nicht immer sinnvoll, da eine direkte Messung häufig
+einfacher, genauer oder robuster ist. Ein Encoder etwa erfasst direkt eine
+Position beziehungsweise einen Weg; durch Differentiation dieses Signals lässt
+sich daraus bereits eine Geschwindigkeit bestimmen, sodass auf einen
+zusätzlichen Geschwindigkeits- oder Beschleunigungssensor verzichtet werden
+kann. Gerade bei ohnehin präzise erfassten Positionswerten ist dieser Weg
+sinnvoll, weil die vorhandene Positionsinformation einfach weiterverwendet
+wird. Entsprechend ist in der Tabelle nur die Geschwindigkeit aus der
+\emph{Differentiation} eines Encodersignals als \emph{abgeleiteter} Wert
+eingeordnet, während Weg- und Winkelaufnehmer sowie Tachogenerator,
+Laser-Doppler und die Beschleunigungssensoren ihre Größe \emph{direkt} messen.
+Bei Geschwindigkeits- und Beschleunigungssensoren ist das Merkmal \emph{Bezug}
 (absolut/inkremental) nicht sinnvoll anwendbar und mit „--`` gekennzeichnet.
 
 % ---- Planungs-/Kurzfassungsbefehle fuer die folgenden Kapitel wiederherstellen ----

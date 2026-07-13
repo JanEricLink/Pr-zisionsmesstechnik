@@ -52,12 +52,12 @@ eingeordnet, da die Interferometrie in einer anderen Arbeit vertieft wird.
 temposonics_magnetostrictive, heidenhain_linear}.}
 
 \section{Potentiometrische Wegaufnehmer}
-\sensorprofil{l}{l}{l}{l}
 \kurzfassung{Einfachstes Prinzip: ein Schleifer greift die Spannung an einem
 Widerstandselement ab, die Position ergibt sich aus dem Spannungsteiler\-
 verhältnis. Behandelt werden Linearität, Auflösung, der Verschleiß durch den
 mechanischen Kontakt und typische Low-Cost-Anwendungen.
 \emph{Quellen:} \cite{novotechnik_poti}.}
+\sensorprofil{l}{l}{l}{l}
 
 Der potentiometrische Wegaufnehmer (auch „Poti`` genannt) ist das einfachste
 und älteste Prinzip der linearen Wegmessung \cite{novotechnik_poti}. Er besteht
@@ -93,14 +93,12 @@ Billiganwendungen eingesetzt.
     \draw[dashed] (0,-1.2) -- (0,-1.5);
     \draw[dashed] (3.2,-1.2) -- (3.2,-1.5);
     \draw[{Latex[length=2mm]}-{Latex[length=2mm]}] (0,-1.35) -- (3.2,-1.35) node[midway,below] {$s$};
-    \node[below] at (4,-1.9) {$U_\mathrm{A}=U_\mathrm{B}\,s/s_\mathrm{max}$};
   \end{tikzpicture}}
   \caption{Prinzip des potentiometrischen Wegaufnehmers.}
   \label{abb:potentiometer}
 \end{figure}
 
 \section{Induktive Wegaufnehmer (LVDT)}
-\sensorprofil{l}{r}{l}{l}
 \kurzfassung{\textbf{Bewusst knapp gehalten (Abgrenzung zu Thema „induktive/
 kapazitive Sensortechnik``).} Der LVDT (Linear Variable Differential
 Transformer) misst berührungslos über die Kopplung zwischen einer Primär- und
@@ -109,6 +107,7 @@ eines Weicheisenkerns abhängt. Hier nur der \emph{Wegmess}-Aspekt: Kennlinie,
 Auflösung, robuste Bauweise, Einsatz. Trägerfrequenz-Elektronik und die
 allgemeine Induktivsensor-Theorie werden nicht vertieft.
 \emph{Quellen:} \cite{ad_lvdt_cn0301}.}
+\sensorprofil{l}{r}{l}{l}
 
 Der LVDT (Linear Variable Differential Transformer) ist ein induktiver
 Wegaufnehmer und besteht aus einer Primärspule und zwei gegensinnig in Reihe
@@ -213,7 +212,6 @@ Luft- und Raumfahrt eingesetzt \cite{ad_lvdt_cn0301}.
 \end{figure}
 
 \section{Kapazitive Wegaufnehmer}
-\sensorprofil{l}{r}{l}{l}
 \kurzfassung{\textbf{Bewusst knapp gehalten (Abgrenzung zu Thema „induktive/
 kapazitive Sensortechnik``).} Nutzung der Abhängigkeit der Kapazität
 $C=\varepsilon A/d$ vom Plattenabstand oder von der Überdeckungsfläche. Hier nur
@@ -221,6 +219,7 @@ der \emph{Wegmess}-Aspekt: Abstands-/Flächenvariation, sehr hohe Auflösung
 (nm-Bereich), Empfindlichkeit gegen Verschmutzung. Die Auswerteelektronik und
 die allgemeine Kapazitivsensor-Theorie sind Gegenstand der eigenständigen
 Arbeit. \emph{Quellen:} \cite{microepsilon_capacitive}.}
+\sensorprofil{l}{r}{l}{l}
 
 Der kapazitive Wegaufnehmer nutzt den Zusammenhang zwischen der Kapazität eines
 Plattenkondensators und der Geometrie seiner Elektroden. Er besteht aus einer ortsfesten Elektrode $E_1$ und einer mit dem Messobjekt
@@ -237,9 +236,10 @@ Je nachdem, ob sich die bewegliche Elektrode orthogonal zur Elektrodenfläche
 oder parallel dazu bewegt, ergibt sich derselbe Effekt bei unterschiedlicher
 Bewegungsrichtung: Im ersten Fall ändert sich der Elektrodenabstand~$d$
 (Abstandsvariante), im zweiten Fall die wirksame Überdeckungsfläche~$A$
-(Flächenvariante). Da beide Varianten rein elektrisch und ohne mechanischen
-Kontakt zwischen den Elektroden wirken, sind sub-nanometergenaue Auflösungen
-erreichbar \cite{microepsilon_capacitive}.
+(Flächenvariante). Aufgrund dieses Messprinzips sind sub-nanometergenaue
+Auflösungen erreichbar \cite{microepsilon_capacitive}. Da die Erfassung dabei
+rein elektrisch und ohne mechanischen Kontakt zwischen den Elektroden
+erfolgt, bleibt der Aufbau zudem weitgehend verschleißfrei.
 
 Der entscheidende Nachteil liegt in der Empfindlichkeit des elektrischen
 Feldes gegenüber Fremdstoffen im Messspalt. Staub, Öl oder Feuchtigkeit verändern die
@@ -270,12 +270,12 @@ bevorzugt in der Feinmesstechnik sowie in sauberen Laborumgebungen eingesetzt.
 \end{figure}
 
 \section{Magnetostriktive Wegaufnehmer}
-\sensorprofil{l}{r}{r}{l}
 \kurzfassung{Absolutes, berührungsloses Verfahren für große Messlängen: Ein
 Stromimpuls und das Feld eines beweglichen Positionsmagneten erzeugen im
 Wellenleiter eine Torsionswelle (Wiedemann-Effekt); aus deren Laufzeit folgt die
 Position. Themen: Laufzeitmessung, große Messbereiche, Einsatz in
 Hydraulikzylindern. \emph{Quellen:} \cite{temposonics_magnetostrictive,vinogradov_wiedemann}.}
+\sensorprofil{l}{r}{r}{l}
 
 Der magnetostriktive Wegaufnehmer ist ein absolutes, berührungsloses
 Messverfahren, das auf dem Wiedemann-Effekt beruht
@@ -285,9 +285,13 @@ beweglichen Positionsmagneten (\cref{abb:magnetostriktiv}). Durch den
 Wellenleiter wird ein kurzer Stromimpuls gesendet, der ein eigenes Magnetfeld
 erzeugt. Überlagert sich dieses Feld am Ort des Positionsmagneten mit dessen
 Magnetfeld, entsteht dort durch Magnetostriktion ein mechanischer
-Torsionsimpuls im Wellenleiter, der sich mit bekannter
+Torsionsimpuls im Wellenleiter, der sich mit der materialabhängigen
 Schallgeschwindigkeit~$v_\mathrm{s}$ zu einem Sensorelement am Stabende
-zurückbewegt. Durch Messung der Zeit~$t$ zwischen Aussenden des
+zurückbewegt. Sowohl die Ausbreitung des Stromimpulses als auch der Aufbau
+des Magnetfelds erfolgen dabei praktisch verzögerungsfrei; die gemessene
+Zeit~$t$ entspricht daher allein der Laufzeit des mechanischen
+Torsionsimpulses, nicht etwa der Geschwindigkeit von Strom oder Elektronen im
+Wellenleiter. Durch Messung der Zeit~$t$ zwischen Aussenden des
 Stromimpulses und Eintreffen des durch die Feldüberlagerung entstandenen
 mechanischen Impulses lässt sich die Position~$s$ des Magneten berechnen:
 \begin{equation}
@@ -334,13 +338,13 @@ integrieren lässt.
 \end{figure}
 
 \section{Optische Maßstäbe (inkremental und absolut)}
-\sensorprofil{b}{r}{r}{l}
 \kurzfassung{Photoelektrische Abtastung einer feinen Gitterteilung auf einem
 Glas- oder Stahlmaßstab. Der inkrementale Maßstab liefert Zählimpulse (plus
 Referenzmarke), der absolute Maßstab trägt eine codierte Spur und kennt die
 Position sofort nach dem Einschalten. Themen: Gitterteilung, Interpolation,
 Referenzmarke, Codespur -- die typische Lösung an Werkzeugmaschinen.
 \emph{Quellen:} \cite{heidenhain_linear}.}
+\sensorprofil{b}{r}{r}{l}
 
 Der optische Maßstab besteht aus einem Glasstab oder einem Stahlband mit einer sehr
 feinen, regelmäßigen Strichgitterteilung. Ein beweglicher Abtastkopf, bestehend aus
@@ -375,9 +379,7 @@ Da die Gitterteilung optisch und damit berührungslos abgetastet wird, ist der
 optische Maßstab nahezu verschleißfrei und erreicht Auflösungen im
 Nanometerbereich. Aufgrund seiner hohen Empfindlichkeit gegen Verschmutzung
 und Feuchtigkeit ist eine Verschalung und ein hoher Eindringschutz notwendig.
-Die thermische Ausdehnung des Maßstabkörpers hängt stark von seinem Material
-ab: Bei einem metallischen Maßstab ist die thermische Dehnung deutlich höher
-als bei Glas. Aufgrund seiner hohen Auflösung ist er die in Werkzeugmaschinen
+Aufgrund seiner hohen Auflösung ist er die in Werkzeugmaschinen
 am weitesten verbreitete Lösung zur direkten Lageerfassung
 \cite{heidenhain_linear}.
 
@@ -464,14 +466,16 @@ optischer Aufbau, keine Fehlerbetrachtung (Luftbrechzahl u.\,Ä.).
 Thema~1 unterlaufen.}
 
 Die Laserinterferometrie nutzt die Interferenz von Laserlicht zur
-hochauflösenden Wegmessung. Ein Laserstrahl wird in einen Referenzstrahl und
-einen Messstrahl aufgeteilt. Der Messstrahl wird an einem mit dem Messobjekt
-verbundenen, beweglichen Spiegel reflektiert und anschließend mit dem
-Referenzstrahl überlagert. Bewegt sich der Spiegel, ändert sich die optische
-Weglänge des Messstrahls und damit die Phasenlage zwischen beiden Strahlen,
-wodurch am Detektor ein periodisches Hell-Dunkel-Muster aus
-Interferenzstreifen entsteht. Jeder gezählte Streifenwechsel entspricht einer
-Spiegelbewegung von einer halben Wellenlänge:
+hochauflösenden Wegmessung. Ein Laserstrahl wird an einem Strahlteiler in
+einen Referenzstrahl und einen Messstrahl aufgeteilt; der Messstrahl wird an
+einem mit dem Messobjekt verbundenen, beweglichen Spiegel reflektiert und
+anschließend mit dem Referenzstrahl überlagert. Jede Wegänderung des
+Messobjekts verändert die optische Weglänge des Messstrahls und damit die
+Phasenlage zur Referenz, wodurch am Detektor ein periodisches
+Streifenmuster entsteht. Aus der Phasenverschiebung -- gezählt als Anzahl der
+Streifenwechsel -- lässt sich unmittelbar die Wegänderung bestimmen. Jeder
+gezählte Streifenwechsel entspricht dabei einer Spiegelbewegung von einer
+halben Wellenlänge:
 \begin{equation}
   s = N\,\frac{\lambda}{2}
   \label{eq:interferometer}
@@ -517,14 +521,12 @@ Laserwellenlänge bezeichnet.
   \label{abb:interferometer}
 \end{figure}
 
-Da die Wellenlänge des Lasers eine über weite Bereiche stabile und
-rückführbare Längeneinheit darstellt, erreicht die Laserinterferometrie die
-höchste Auflösung aller linearen Wegmessverfahren und dient häufig als
-Referenz, an der andere Aufnehmer kalibriert werden. Eine vertiefte
-Behandlung des interferometrischen Aufbaus und der zugehörigen
-Fehlereinflüsse erfolgt hier nicht, da die
-Laserinterferometrie Gegenstand von Thema~1 (Laserscan/Triangulation/
-Konfokal/Interferometrie) ist.
+Da die Laserwellenlänge eine stabile, rückführbare Längeneinheit darstellt,
+erreicht die Laserinterferometrie die höchste Auflösung aller linearen
+Wegmessverfahren und dient häufig als Referenz für andere Aufnehmer. Der
+interferometrische Aufbau selbst sowie die zugehörigen Fehlereinflüsse werden
+hier nicht vertieft, da die Laserinterferometrie Gegenstand von Thema~1
+(Laserscan/Triangulation/Konfokal/Interferometrie) ist.
 
 \section{Verfahrensvergleich}
 \kurzfassung{Gegenüberstellung aller behandelten Verfahren hinsichtlich
@@ -536,10 +538,10 @@ hilfe. \emph{Quellen:} \cite{novotechnik_lwh_datasheet} (Potentiometer),
 Richtwerte im Ballpark bestätigen; für das Interferometer bewusst keine
 Quelle, siehe Abschnitt Laserinterferometrie oben.}
 
-\Cref{tab:wegvergleich} fasst die fünf behandelten
-Wegmessverfahren sowie Laserinterferometer zusammen. Die Auflösungs- und
-Messbereichswerte sind für alle Verfahren außer dem Interferometer durch
-Herstellerdatenblätter belegt.
+\Cref{tab:wegvergleich} stellt die vorgestellten linearen Wegmessverfahren --
+einschließlich der Laserinterferometrie -- in einem direkten Vergleich
+hinsichtlich Messbereich, Auflösung, Berührungslosigkeit und typischer
+Anwendungsbereiche gegenüber.
 
 \begin{table}[htbp]
   \centering
