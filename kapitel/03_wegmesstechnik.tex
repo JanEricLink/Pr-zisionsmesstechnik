@@ -18,8 +18,8 @@
 \renewcommand{\kurzfassung}[1]{}
 
 \planung{6 Seiten (Kernkapitel)}
-{Systematische Behandlung der wichtigsten linearen Wegmessprinzipien –
-je Verfahren: physikalisches Prinzip, Aufbau, Kennlinie, typische
+{Systematische Behandlung der wichtigsten linearen Wegmessprinzipien,
+je Verfahren physikalisches Prinzip, Aufbau, Kennlinie, typische
 Auflösung/Messbereich, Vor-/Nachteile, Einsatzgebiete. Abschluss mit
 Vergleichstabelle. Pro Verfahren ca.\ 1–1,5 Seiten.}
 {
@@ -28,23 +28,23 @@ Vergleichstabelle. Pro Verfahren ca.\ 1–1,5 Seiten.}
   \item \textbf{Diagramm} LVDT-Kennlinie (Ausgangsspannung über Weg,
         Phasenumkehr im Nulldurchgang).
   \item \textbf{Skizze} inkrementaler vs.\ absoluter Maßstab (Gray-Code-Spur).
-  \item \textbf{Große Vergleichstabelle} am Kapitelende: Messbereich,
+  \item \textbf{Große Vergleichstabelle} am Kapitelende mit Messbereich,
         Auflösung, Genauigkeit, Berührung, Kosten, typ.\ Anwendung.
 }
 
 \kurzfassung{Kernkapitel der Arbeit. Es stellt die gängigen Verfahren zur
-Messung einer geradlinigen Verschiebung vor -- vom einfachen
+Messung einer geradlinigen Verschiebung vor, vom einfachen
 Potentiometeraufnehmer über induktive (LVDT), kapazitive und magnetostriktive
 Sensoren bis zu optischen Maßstäben und der Laserinterferometrie. Jedes
-Verfahren wird nach demselben Muster behandelt: physikalisches Prinzip, Aufbau,
+Verfahren wird nach demselben Muster behandelt, nämlich physikalisches Prinzip, Aufbau,
 Kennlinie, typische Auflösung und Messbereich, Vor- und Nachteile,
 Einsatzgebiete. Eine Vergleichstabelle fasst die Verfahren gegenüberstellend
 zusammen. \emph{Scope-Hinweis (Abgrenzung):} Schwerpunkt sind die
-uneingeschränkt zu diesem Thema gehörenden Verfahren -- vor allem die
+uneingeschränkt zu diesem Thema gehörenden Verfahren, vor allem die
 \emph{optischen Maßstäbe} (inkremental/absolut) als klassische Lösung an
 Werkzeugmaschinenachsen sowie magnetostriktive und potentiometrische Aufnehmer.
 Der \emph{LVDT} und der \emph{kapazitive} Aufnehmer werden nur in ihrer Funktion
-als Wegaufnehmer behandelt; ihre allgemeine Sensortheorie ist Gegenstand einer
+als Wegaufnehmer behandelt. Ihre allgemeine Sensortheorie ist Gegenstand einer
 eigenständigen Arbeit (induktive/kapazitive Sensortechnik). Die
 \emph{Laserinterferometrie} wird nur knapp als hochauflösendes Referenzverfahren
 eingeordnet, da die Interferometrie in einer anderen Arbeit vertieft wird.
@@ -52,7 +52,7 @@ eingeordnet, da die Interferometrie in einer anderen Arbeit vertieft wird.
 temposonics_magnetostrictive, heidenhain_linear}.}
 
 \section{Potentiometrische Wegaufnehmer}
-\kurzfassung{Einfachstes Prinzip: ein Schleifer greift die Spannung an einem
+\kurzfassung{Einfachstes Prinzip, ein Schleifer greift die Spannung an einem
 Widerstandselement ab, die Position ergibt sich aus dem Spannungsteiler\-
 verhältnis. Behandelt werden Linearität, Auflösung, der Verschleiß durch den
 mechanischen Kontakt und typische Low-Cost-Anwendungen.
@@ -103,7 +103,7 @@ Billiganwendungen eingesetzt.
 kapazitive Sensortechnik``).} Der LVDT (Linear Variable Differential
 Transformer) misst berührungslos über die Kopplung zwischen einer Primär- und
 zwei gegensinnig geschalteten Sekundärspulen, deren Verhältnis von der Position
-eines Weicheisenkerns abhängt. Hier nur der \emph{Wegmess}-Aspekt: Kennlinie,
+eines Weicheisenkerns abhängt. Hier nur der \emph{Wegmess}-Aspekt, also Kennlinie,
 Auflösung, robuste Bauweise, Einsatz. Trägerfrequenz-Elektronik und die
 allgemeine Induktivsensor-Theorie werden nicht vertieft.
 \emph{Quellen:} \cite{ad_lvdt_cn0301}.}
@@ -178,7 +178,7 @@ Luft- und Raumfahrt eingesetzt \cite{ad_lvdt_cn0301}.
       \node[font=\small, anchor=south west] at (10.4,1.5) {Messstange};
     \end{scope}
   \end{tikzpicture}}
-  \caption{Aufbau eines LVDT (Primär-/Sekundärspulen, beweglicher Kern) --
+  \caption{Aufbau eines LVDT (Primär-/Sekundärspulen, beweglicher Kern),
   mittig ($s=0$) und ausgelenkt um~$s$.}
   \label{abb:lvdt}
 \end{figure}
@@ -207,7 +207,7 @@ Luft- und Raumfahrt eingesetzt \cite{ad_lvdt_cn0301}.
       \node[font=\scriptsize, anchor=north west] at (axis cs:2.65,2.4) {ausgelenkt};
     \end{axis}
   \end{tikzpicture}
-  \caption{LVDT-Kennlinie: Ausgangsspannung über Weg.}
+  \caption{LVDT-Kennlinie, Ausgangsspannung über Weg.}
   \label{abb:lvdtkennlinie}
 \end{figure}
 
@@ -215,7 +215,7 @@ Luft- und Raumfahrt eingesetzt \cite{ad_lvdt_cn0301}.
 \kurzfassung{\textbf{Bewusst knapp gehalten (Abgrenzung zu Thema „induktive/
 kapazitive Sensortechnik``).} Nutzung der Abhängigkeit der Kapazität
 $C=\varepsilon A/d$ vom Plattenabstand oder von der Überdeckungsfläche. Hier nur
-der \emph{Wegmess}-Aspekt: Abstands-/Flächenvariation, sehr hohe Auflösung
+der \emph{Wegmess}-Aspekt, also Abstands-/Flächenvariation, sehr hohe Auflösung
 (nm-Bereich), Empfindlichkeit gegen Verschmutzung. Die Auswerteelektronik und
 die allgemeine Kapazitivsensor-Theorie sind Gegenstand der eigenständigen
 Arbeit. \emph{Quellen:} \cite{microepsilon_capacitive}.}
@@ -234,7 +234,7 @@ in der Formel für die Kapazität eines Plattenkondensators ausgedrückt:
 \end{equation}
 Je nachdem, ob sich die bewegliche Elektrode orthogonal zur Elektrodenfläche
 oder parallel dazu bewegt, ergibt sich derselbe Effekt bei unterschiedlicher
-Bewegungsrichtung: Im ersten Fall ändert sich der Elektrodenabstand~$d$
+Bewegungsrichtung. Im ersten Fall ändert sich der Elektrodenabstand~$d$
 (Abstandsvariante), im zweiten Fall die wirksame Überdeckungsfläche~$A$
 (Flächenvariante). Aufgrund dieses Messprinzips sind sub-nanometergenaue
 Auflösungen erreichbar \cite{microepsilon_capacitive}. Da die Erfassung dabei
@@ -270,10 +270,10 @@ bevorzugt in der Feinmesstechnik sowie in sauberen Laborumgebungen eingesetzt.
 \end{figure}
 
 \section{Magnetostriktive Wegaufnehmer}
-\kurzfassung{Absolutes, berührungsloses Verfahren für große Messlängen: Ein
+\kurzfassung{Absolutes, berührungsloses Verfahren für große Messlängen. Ein
 Stromimpuls und das Feld eines beweglichen Positionsmagneten erzeugen im
-Wellenleiter eine Torsionswelle (Wiedemann-Effekt); aus deren Laufzeit folgt die
-Position. Themen: Laufzeitmessung, große Messbereiche, Einsatz in
+Wellenleiter eine Torsionswelle (Wiedemann-Effekt), aus deren Laufzeit folgt die
+Position. Themen sind Laufzeitmessung, große Messbereiche und der Einsatz in
 Hydraulikzylindern. \emph{Quellen:} \cite{temposonics_magnetostrictive,vinogradov_wiedemann}.}
 \sensorprofil{l}{r}{r}{l}
 
@@ -288,7 +288,7 @@ Magnetfeld, entsteht dort durch Magnetostriktion ein mechanischer
 Torsionsimpuls im Wellenleiter, der sich mit der materialabhängigen
 Schallgeschwindigkeit~$v_\mathrm{s}$ zu einem Sensorelement am Stabende
 zurückbewegt. Sowohl die Ausbreitung des Stromimpulses als auch der Aufbau
-des Magnetfelds erfolgen dabei praktisch verzögerungsfrei; die gemessene
+des Magnetfelds erfolgen dabei praktisch verzögerungsfrei. Die gemessene
 Zeit~$t$ entspricht daher allein der Laufzeit des mechanischen
 Torsionsimpulses, nicht etwa der Geschwindigkeit von Strom oder Elektronen im
 Wellenleiter. Durch Messung der Zeit~$t$ zwischen Aussenden des
@@ -341,8 +341,8 @@ integrieren lässt.
 \kurzfassung{Photoelektrische Abtastung einer feinen Gitterteilung auf einem
 Glas- oder Stahlmaßstab. Der inkrementale Maßstab liefert Zählimpulse (plus
 Referenzmarke), der absolute Maßstab trägt eine codierte Spur und kennt die
-Position sofort nach dem Einschalten. Themen: Gitterteilung, Interpolation,
-Referenzmarke, Codespur -- die typische Lösung an Werkzeugmaschinen.
+Position sofort nach dem Einschalten. Themen sind Gitterteilung, Interpolation,
+Referenzmarke und Codespur, die typische Lösung an Werkzeugmaschinen.
 \emph{Quellen:} \cite{heidenhain_linear}.}
 \sensorprofil{b}{r}{r}{l}
 
@@ -456,24 +456,24 @@ am weitesten verbreitete Lösung zur direkten Lageerfassung
 \end{figure}
 
 \section{Laserinterferometrie}
-\kurzfassung{Ganz grundlegende Einordnung -- die Interferometrie ist Gegenstand
+\kurzfassung{Ganz grundlegende Einordnung, denn die Interferometrie ist Gegenstand
 von Thema~1 (Laserscan/Triangulation/Konfokal/Interferometrie) und wird dort
-vertieft. Hier wird nur das Grundprinzip erklärt: Überlagerung von Referenz-
-und Messstrahl, Entstehung von Interferenzstreifen bei Spiegelbewegung und die
+vertieft. Hier wird nur das Grundprinzip erklärt, nämlich die Überlagerung von Referenz-
+und Messstrahl, die Entstehung von Interferenzstreifen bei Spiegelbewegung und die
 daraus folgende Wegmessung in Einheiten von $\lambda/2$. Kein detaillierter
 optischer Aufbau, keine Fehlerbetrachtung (Luftbrechzahl u.\,Ä.).
-\emph{Quellen:} bewusst keine -- eine Vertiefung würde die Abgrenzung zu
+\emph{Quellen:} bewusst keine, eine Vertiefung würde die Abgrenzung zu
 Thema~1 unterlaufen.}
 
 Die Laserinterferometrie nutzt die Interferenz von Laserlicht zur
 hochauflösenden Wegmessung. Ein Laserstrahl wird an einem Strahlteiler in
-einen Referenzstrahl und einen Messstrahl aufgeteilt; der Messstrahl wird an
+einen Referenzstrahl und einen Messstrahl aufgeteilt. Der Messstrahl wird an
 einem mit dem Messobjekt verbundenen, beweglichen Spiegel reflektiert und
 anschließend mit dem Referenzstrahl überlagert. Jede Wegänderung des
 Messobjekts verändert die optische Weglänge des Messstrahls und damit die
 Phasenlage zur Referenz, wodurch am Detektor ein periodisches
-Streifenmuster entsteht. Aus der Phasenverschiebung -- gezählt als Anzahl der
-Streifenwechsel -- lässt sich unmittelbar die Wegänderung bestimmen. Jeder
+Streifenmuster entsteht. Aus der Phasenverschiebung, gezählt als Anzahl der
+Streifenwechsel, lässt sich unmittelbar die Wegänderung bestimmen. Jeder
 gezählte Streifenwechsel entspricht dabei einer Spiegelbewegung von einer
 halben Wellenlänge:
 \begin{equation}
@@ -534,12 +534,12 @@ Messbereich, Auflösung, Berührung und typischer Anwendung als Entscheidungs\-
 hilfe. \emph{Quellen:} \cite{novotechnik_lwh_datasheet} (Potentiometer),
 \cite{rdp_lvdt_d5d6} (LVDT), \cite{microepsilon_capacitive} (Kapazitiv),
 \cite{balluff_btl_c1} (Magnetostriktiv) und \cite{heidenhain_linear}
-(Optischer Maßstab) -- jeweils reale Herstellerdatenblätter, die die
-Richtwerte im Ballpark bestätigen; für das Interferometer bewusst keine
+(Optischer Maßstab), jeweils reale Herstellerdatenblätter, die die
+Richtwerte im Ballpark bestätigen. Für das Interferometer bewusst keine
 Quelle, siehe Abschnitt Laserinterferometrie oben.}
 
-\Cref{tab:wegvergleich} stellt die vorgestellten linearen Wegmessverfahren --
-einschließlich der Laserinterferometrie -- in einem direkten Vergleich
+\Cref{tab:wegvergleich} stellt die vorgestellten linearen Wegmessverfahren,
+einschließlich der Laserinterferometrie, in einem direkten Vergleich
 hinsichtlich Messbereich, Auflösung, Berührungslosigkeit und typischer
 Anwendungsbereiche gegenüber.
 

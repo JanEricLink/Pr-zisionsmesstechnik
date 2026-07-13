@@ -5,10 +5,10 @@
 \label{kap:winkelmesstechnik}
 
 \planung{4 Seiten}
-{Rotatorisches Pendant zu Kapitel~\ref{kap:wegmesstechnik}: Erfassung von
+{Rotatorisches Pendant zu Kapitel~\ref{kap:wegmesstechnik}, Erfassung von
 Drehwinkel und -stellung. Aufbau je Prinzip analog (Prinzip, Aufbau, Signal,
 Auflösung, Anwendung). Schwerpunkt auf inkrementalen und absoluten Drehgebern
-sowie Resolver; kurzer Vergleich zur linearen Messung.}
+sowie Resolver, dazu ein kurzer Vergleich zur linearen Messung.}
 {
   \item \textbf{Prinzipskizze} inkrementaler Drehgeber (Codescheibe, Abtastung,
         A/B/R-Signale).
@@ -26,18 +26,18 @@ sowie Resolver; kurzer Vergleich zur linearen Messung.}
 die Drehbewegung. Vorgestellt werden inkrementale Drehgeber (Zählimpulse,
 Referenzmarke), absolute Drehgeber (codierte Scheibe, sofortige Positions\-
 kenntnis), Resolver (robuster Drehtransformator für die Antriebstechnik) und
-magnetische Drehgeber (Hall/AMR/GMR). Für jedes Prinzip: Aufbau, Signalbild,
-Auflösung und typische Einsatzfelder, abgeschlossen durch einen Vergleich.
+magnetische Drehgeber (Hall/AMR/GMR). Für jedes Prinzip werden Aufbau, Signalbild,
+Auflösung und typische Einsatzfelder behandelt, abgeschlossen durch einen Vergleich.
 Als Anwendungsbezug stehen \emph{rotatorische Vorschub- und Rundachsen von
 Werkzeugmaschinen} (Spindel-/Servoachsen) im Vordergrund, sekundär die
 \emph{Gelenkwinkelgeber von Sechsachs-Knickarmrobotern}. \emph{Scope-Hinweis:}
-Behandelt wird die Winkel-/Drehstellungsmessung als solche; die Umrechnung in
+Behandelt wird die Winkel-/Drehstellungsmessung als solche. Die Umrechnung in
 Drehzahl folgt erst in \cref{kap:geschwindigkeit}. Der Resolver wird nur in
-seiner Funktion als robuster Winkelgeber dargestellt -- die allgemeine Theorie
+seiner Funktion als robuster Winkelgeber dargestellt. Die allgemeine Theorie
 induktiver Wandler ist Gegenstand einer eigenständigen Arbeit (Thema induktive/
 kapazitive Sensortechnik). Einleitend wird zudem der enge Zusammenhang zwischen
 linearer und rotatorischer Messung herausgestellt (Abrollbedingung $s=r\varphi$,
-Einheitskreis), sodass beide als eng verwandte -- nicht als getrennte --
+Einheitskreis), sodass beide als eng verwandte, nicht als getrennte,
 Verfahren erscheinen (vgl.\ \cref{abb:linrot}). \emph{Quellen:}
 \cite{heidenhain_rotary, ad_resolver_mt030, jogschies_magnetoresistive}.}
 
@@ -91,7 +91,7 @@ behandelt werden.
 \end{figure}
 
 \section{Grundbegriffe: Auflösung und Genauigkeit rotatorischer Geber}
-\kurzfassung{Klärung der rotatorischen Kenngrößen: Schritte bzw.\ Impulse pro
+\kurzfassung{Klärung der rotatorischen Kenngrößen, nämlich Schritte bzw.\ Impulse pro
 Umdrehung, Winkelauflösung in Grad/Winkelsekunden, sowie die Unterscheidung von
 Singleturn (Position innerhalb einer Umdrehung) und Multiturn (Zählung ganzer
 Umdrehungen).}
@@ -111,7 +111,7 @@ Winkelsekunden.
 
 Neben der Auflösung ist entscheidend, ob ein Geber seine absolute Position
 auch über mehrere Umdrehungen hinweg erfassen kann. Ein \emph{Singleturn}-Geber
-bestimmt die Position lediglich innerhalb einer einzelnen Umdrehung; nach
+bestimmt die Position lediglich innerhalb einer einzelnen Umdrehung. Nach
 einer weiteren Umdrehung beginnt die Positionsbestimmung erneut innerhalb
 desselben Bereichs. Ein \emph{Multiturn}-Geber erfasst zusätzlich die Anzahl
 vollständiger Umdrehungen und kennt seine absolute Position dadurch auch über
@@ -128,7 +128,7 @@ Ausgangswelle gerade befindet.
 \kurzfassung{Eine rotierende Strichscheibe wird photoelektrisch abgetastet und
 liefert zwei um $90^\circ$ versetzte Signale (A, B) plus einen Referenzimpuls
 (R) je Umdrehung. Aus der Reihenfolge der Flanken folgt die Drehrichtung, aus
-der Flankenzahl der Winkel. Themen: Aufbau, Quadraturauswertung, Auflösungs\-
+der Flankenzahl der Winkel. Themen sind Aufbau, Quadraturauswertung, Auflösungs\-
 erhöhung (x1/x2/x4). \emph{Quellen:} \cite{heidenhain_rotary}.}
 \sensorprofil{r}{r}{r}{l}
 
@@ -247,8 +247,8 @@ zur Winkel- und Drehzahlerfassung eingesetzt wird \cite{heidenhain_rotary}.
 
 \section{Absolute Drehgeber}
 \kurzfassung{Die Codescheibe trägt mehrere Spuren, sodass jede Winkelstellung
-einem eindeutigen (meist Gray-)Codewort entspricht -- die Position ist sofort
-nach dem Einschalten bekannt, ohne Referenzfahrt. Themen: Single-/Multiturn,
+einem eindeutigen (meist Gray-)Codewort entspricht, wodurch die Position sofort
+nach dem Einschalten bekannt ist, ohne Referenzfahrt. Themen sind Single-/Multiturn,
 Gray-Code, Zusammenhang Bitbreite $\leftrightarrow$ Auflösung. \emph{Quellen:}
 \cite{heidenhain_rotary}.}
 \sensorprofil{l}{r}{r}{l}
@@ -309,9 +309,9 @@ unerwünscht oder sicherheitskritisch ist.
 
 \section{Resolver}
 \kurzfassung{Elektromagnetischer Drehwinkelgeber nach dem Drehtransformator\-
-prinzip: Eine Rotorwicklung koppelt lageabhängig in zwei um $90^\circ$ versetzte
+prinzip. Eine Rotorwicklung koppelt lageabhängig in zwei um $90^\circ$ versetzte
 Statorwicklungen, die ein Sinus- und ein Kosinussignal liefern. Sehr robust,
-daher Standard in der Antriebstechnik; Auswertung über RDC-Bausteine.
+daher Standard in der Antriebstechnik, mit Auswertung über RDC-Bausteine.
 \emph{Quellen:} \cite{ad_resolver_mt030}.}
 \sensorprofil{l}{r}{l}{l}
 
@@ -391,7 +391,7 @@ Servoantriebe in rauen Umgebungen \cite{ad_resolver_mt030}.
 \section{Magnetische Drehgeber}
 \kurzfassung{Berührungslose Abtastung eines magnetischen Polrads oder
 Diametralmagneten durch Hall-, AMR- oder GMR-Sensoren. Robust gegen Schmutz, Öl
-und Vibration, dafür meist geringere Auflösung als optische Geber -- verbreitet
+und Vibration, dafür meist geringere Auflösung als optische Geber. Verbreitet
 in Automotive und mobilen Systemen. \emph{Quellen:}
 \cite{jogschies_magnetoresistive}.}
 \sensorprofil{l}{r}{r}{l}
@@ -464,11 +464,11 @@ allem in der Automobiltechnik und in mobilen Systemen breite Anwendung
 
 \section{Vergleich der Winkelmessverfahren}
 \kurzfassung{Zusammenfassende Gegenüberstellung nach Auflösung, Notwendigkeit
-einer Referenzfahrt und typischer Anwendung -- als Auswahlhilfe und Brücke zum
+einer Referenzfahrt und typischer Anwendung, als Auswahlhilfe und Brücke zum
 Vergleich mit den linearen Verfahren aus \cref{kap:wegmesstechnik}.
 \emph{Quellen:} \cite{heidenhain_rotary} (Inkremental-/Absolut-Zeile, optisch),
 \cite{ad_resolver_mt030} (Resolver) und \cite{jogschies_magnetoresistive}
-(magnetisch) -- jeweils reale Datenblätter bzw.\ Übersichtsquellen, die die
+(magnetisch), jeweils reale Datenblätter bzw.\ Übersichtsquellen, die die
 Richtwerte im Ballpark bestätigen.}
 
 \Cref{tab:winkelvergleich} stellt die vier behandelten rotatorischen

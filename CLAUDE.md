@@ -91,6 +91,41 @@ These carry the scaffold. Use them; don't hand-roll equivalents.
 
 ## Conventions that matter
 
+- **⚠️ HARD RULE — NO em-dashes, NO colons, NO semicolons in prose. EVER. ⚠️**
+  The user has explicitly and repeatedly demanded this; do not reintroduce any
+  of the three, in *any* newly written or edited sentence, anywhere in the
+  document (running Fließtext, `\kurzfassung`/`\planung` box text, captions,
+  table-cell prose — everywhere natural-language sentences occur).
+  - **No Gedankenstriche** (the parenthetical dash, written `--` *with a space
+    on each side*, e.g. `Text -- Einschub -- Text`). Rewrite with a comma, a
+    new sentence, or a conjunction instead.
+  - **No colons in running prose**, *except* directly introducing a
+    formula/figure/table (i.e. a colon immediately followed by
+    `\begin{equation}`, `\cref{abb:...}`/`\cref{tab:...}`, or an inline
+    reference to one). A colon that merely introduces an explanation, a list,
+    or an aside in prose is **not** allowed — rewrite as two sentences or
+    restructure the clause.
+  - **Colons ARE fine in chapter/section/subsection titles** (`\chapter{...}`,
+    `\section{...}`, `\subsection{...}`), e.g. `\section{Grundmodell:
+    Feder-Masse-Dämpfer-System}` is acceptable as a "Topic: Subtopic"-style
+    title — this is the one place the user explicitly wants the colon kept.
+    Do **not** reword section/subsection headings just to remove a colon.
+  - **No semicolons** in prose sentences. Split into two sentences or rejoin
+    with "und"/"während"/etc.
+  - **NOT in scope**: this rule is about natural-language punctuation only.
+    It does **not** apply to LaTeX/TikZ syntax — `\draw ... -- (x,y);`,
+    `\cite[S.~40, Begriff~4.12]{...}`, `\label{sec:...}`, `\cref{kap:...}`,
+    etc. are code, not prose, and must stay untouched. It also does **not**
+    apply to unspaced en-dashes used for numeric ranges (`12–14\,bit`,
+    `10\,nm\,--\,1\,\mathrm{\mu m}`), to the bare `--` placeholder used as a
+    table-cell value meaning "entfällt"/n.a., or to the fixed structural
+    field-labels `\emph{Quellen:}`, `\emph{Scope-Hinweis:}`,
+    `\emph{Abgrenzung:}` that trail every Kurzfassung box (these are metadata
+    tags, not prose sentences, same exemption class as `Bezug:`/`Kontakt:` in
+    the `\sensorprofil` box).
+  - Before finishing any writing/editing task on this document, do a final
+    pass specifically hunting for these three characters in whatever prose
+    was touched.
 - **Language is German**; source is UTF-8 with umlauts. When writing chapter
   files programmatically, save **UTF-8 without BOM** (a BOM in an `\input` file
   breaks the build).

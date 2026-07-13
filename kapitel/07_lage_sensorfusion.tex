@@ -5,45 +5,45 @@
 \label{kap:sensorfusion}
 
 \planung{3 Seiten}
-{Zusammenführung der vorigen Kapitel: Wie entsteht aus Beschleunigung und
+{Zusammenführung der vorigen Kapitel. Wie entsteht aus Beschleunigung und
 Drehrate eine vollständige Lageinformation? Kernproblem doppelte Integration
-und Drift; Lösung durch Sensorfusion (Komplementär-/Kalman-Filter). Praktischer
-Bezug: IMU in Fahrzeug, Robotik, mobilen Geräten.}
+und Drift, Lösung durch Sensorfusion (Komplementär-/Kalman-Filter). Praktischer
+Bezug ist die IMU in Fahrzeug, Robotik und mobilen Geräten.}
 {
   \item \textbf{Blockschaltbild} einer IMU (3 Beschl.\ + 3 Gyro + optional
         Magnetometer).
   \item \textbf{Diagramm} Driftverlauf durch doppelte Integration
         (Fehler wächst $\propto t^2$).
-  \item \textbf{Blockschaltbild} Sensorfusion (Komplementär-/Kalman-Filter):
+  \item \textbf{Blockschaltbild} Sensorfusion (Komplementär-/Kalman-Filter),
         schnelle Gyro-Daten + langzeitstabiler Beschl./Mag.-Bezug.
   \item \textbf{Tabelle} Fehlerquellen der Inertialsensorik (Bias, Skalenfehler,
         Rauschen, Temperaturgang).
 }
 
 \kurzfassung{Dieses Kapitel schließt den roten Faden „von der Beschleunigung zur
-Lage``: Durch zweifache Integration der Beschleunigung (bzw.\ einfache
-Integration der Drehrate) lässt sich prinzipiell die Lage rekonstruieren -- in
+Lage``. Durch zweifache Integration der Beschleunigung (bzw.\ einfache
+Integration der Drehrate) lässt sich prinzipiell die Lage rekonstruieren, in
 der Praxis wächst dabei jedoch der Fehler durch Bias und Rauschen rasch an
 (Drift). Als Lösung wird die Sensorfusion eingeführt, die schnelle inertiale
 Daten mit langzeitstabilen Referenzen (Magnetometer, GNSS) über einen
 Komplementär- oder Kalman-Filter verknüpft. Aufbau und Fehlerquellen der IMU
 runden das Kapitel ab. \emph{Scope-Hinweis:} Filtertheorie nur qualitativ (ein
-Absatz), kein vertiefter mathematischer Kalman-Herleitungsteil -- das würde den
+Absatz), kein vertiefter mathematischer Kalman-Herleitungsteil, das würde den
 Titelrahmen sprengen. \emph{Quellen:} \cite{xuan_imu_array} (Fehleranalyse,
-Kalman-Filter als Fusionsverfahren -- der Review behandelt genau genommen
-\emph{Arrays} mehrerer IMUs, die Fehler-/Filtergrundlagen gelten aber ebenso für
-eine einzelne IMU); für den Grundaufbau einer einzelnen IMU (Achsanordnung,
-Strapdown) noch keine passende Quelle gefunden (offen, siehe Abschnitt~7.2).}
+Kalman-Filter als Fusionsverfahren, wobei der Review genau genommen
+\emph{Arrays} mehrerer IMUs behandelt, die Fehler-/Filtergrundlagen gelten aber ebenso für
+eine einzelne IMU). Für den Grundaufbau einer einzelnen IMU (Achsanordnung,
+Strapdown) wurde noch keine passende Quelle gefunden (offen, siehe Abschnitt~7.2).}
 
 \section{Von der Beschleunigung zur Lage}
 \kurzfassung{Darstellung des Integrationswegs $a \to v \to s$ bzw.\
-$\omega \to \varphi$ und des zentralen Problems: Ein konstanter Messfehler
+$\omega \to \varphi$ und des zentralen Problems. Ein konstanter Messfehler
 (Bias) führt nach doppelter Integration zu einem quadratisch mit der Zeit
 wachsenden Positionsfehler. Motiviert, warum reine Inertialmessung ohne
 Stützung nicht langzeitstabil ist. \emph{Quellen:} \cite{xuan_imu_array}
 (Bias, Rauschen und deren Modellierung als Driftursache).}
 \bildplatz[0.6\textwidth]{3.2cm}{Fehlerakkumulation durch doppelte Integration (Drift).}{abb:drift}
-{Diagramm „Positionsfehler über Zeit``: eine flach beginnende, dann
+{Diagramm „Positionsfehler über Zeit``, eine flach beginnende, dann
 zunehmend steiler ansteigende Kurve ($\propto t^2$), die aus einem kleinen
 konstanten Beschleunigungs-Bias entsteht. Zum Vergleich gestrichelt der
 lineare Geschwindigkeitsfehler ($\propto t$). Beschriftung „Bias
@@ -52,10 +52,10 @@ $\Rightarrow$ Drift`` und Achsen klar benannt.}
 \section{Inertiale Messeinheit (IMU)}
 \kurzfassung{Vorstellung der IMU als Kombination von drei orthogonalen
 Beschleunigungssensoren und drei Drehratensensoren (Gyroskopen), oft ergänzt um
-ein Dreiachs-Magnetometer. Themen: Achsanordnung, Strapdown-Prinzip und das
+ein Dreiachs-Magnetometer. Themen sind Achsanordnung, Strapdown-Prinzip und das
 Coriolis-Messprinzip des MEMS-Gyroskops. \emph{Quellen:} noch keine passende
 öffentliche Quelle für den Grundaufbau einer \emph{einzelnen} IMU gefunden
-(offen) -- \cite{xuan_imu_array} behandelt gezielt Arrays aus mehreren IMUs,
+(offen). \cite{xuan_imu_array} behandelt gezielt Arrays aus mehreren IMUs,
 nicht die Basisarchitektur.}
 \bildplatz{3.4cm}{Aufbau einer inertialen Messeinheit (IMU).}{abb:imu}
 {Würfel-/Koordinatendarstellung mit den drei Achsen $x,y,z$. An jeder Achse ein
@@ -69,13 +69,13 @@ kurzfristig genauen, aber driftenden Gyro-Daten mit den langfristig stabilen,
 aber verrauschten Beschleunigungs-/Magnetometerdaten kombiniert, um eine robuste
 Lageschätzung zu erhalten. Optional Erweiterung um GNSS. Damit ist die
 Sensorfusion zugleich das zentrale Mittel, um die in \cref{sec:fehlerquellen}
-genannten Einzelfehler (Bias, Rauschen, Drift) zu kompensieren -- statt sich auf
+genannten Einzelfehler (Bias, Rauschen, Drift) zu kompensieren, statt sich auf
 einen einzelnen Sensor zu verlassen, werden mehrere, sich ergänzende Sensoren
 gegeneinander gestützt. \emph{Quellen:} \cite{xuan_imu_array} (Kalman-Filter als
-Hauptverfahren der Sensorfusion; der Review betrachtet primär die Fusion
-mehrerer IMUs, das Kalman-Prinzip selbst ist jedoch identisch).}
+Hauptverfahren der Sensorfusion, wobei der Review primär die Fusion
+mehrerer IMUs betrachtet, das Kalman-Prinzip selbst ist jedoch identisch).}
 \bildplatz{3.4cm}{Blockschaltbild einer Sensorfusion (Komplementär-/Kalman-Filter).}{abb:fusion}
-{Blockschaltbild: links Eingänge „Gyroskop ($\omega$)`` und „Beschleunigung/
+{Blockschaltbild mit links den Eingängen „Gyroskop ($\omega$)`` und „Beschleunigung/
 Magnetometer``. Der Gyro-Zweig geht über einen Integrator (schnell, driftend),
 der Beschl./Mag.-Zweig liefert einen langzeitstabilen Referenzwinkel. Beide
 laufen in einen Fusionsblock (Komplementär-/Kalman-Filter) zusammen, Ausgang
@@ -84,9 +84,9 @@ laufen in einen Fusionsblock (Komplementär-/Kalman-Filter) zusammen, Ausgang
 \section{Fehlerquellen der Inertialsensorik}
 \label{sec:fehlerquellen}
 \kurzfassung{Überblick über die typischen Fehleranteile von MEMS-Inertial\-
-sensoren: Bias(-Stabilität), Skalenfaktorfehler, Achsfehlausrichtung,
-Rauschen (Random Walk) und Temperaturgang -- und wie sie sich auf die
+sensoren, nämlich Bias(-Stabilität), Skalenfaktorfehler, Achsfehlausrichtung,
+Rauschen (Random Walk) und Temperaturgang, und wie sie sich auf die
 Lageschätzung auswirken. Reine Aufzählung/Einordnung, keine
 Unsicherheitsberechnung. \emph{Quellen:} \cite{xuan_imu_array} (dessen
-Fehleranalyse -- Bias, Skalenfaktor, Achsfehlausrichtung, Random Walk, Allan-
-Varianz -- direkt auf diese Begriffe passt).}
+Fehleranalyse, nämlich Bias, Skalenfaktor, Achsfehlausrichtung, Random Walk und Allan-
+Varianz, direkt auf diese Begriffe passt).}
