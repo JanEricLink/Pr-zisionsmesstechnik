@@ -73,7 +73,7 @@ in dieser Ausarbeitung behandelten Messmethoden (\cref{kap:wegmesstechnik} bis
   \centering
   \resizebox{0.95\textwidth}{!}{%
   \begin{tikzpicture}[
-      block/.style={draw, thick, minimum height=1.4cm, minimum width=2.1cm, align=center, font=\small},
+      block/.style={draw, thick, minimum height=1.4cm, minimum width=2.1cm, align=center, font=\normalsize},
       arr/.style={-{Latex[length=2.5mm]}, thick}
     ]
     \node[block] (mg)  {Messgröße\\[1pt]$s,\varphi,v,a$};
@@ -85,7 +85,7 @@ in dieser Ausarbeitung behandelten Messmethoden (\cref{kap:wegmesstechnik} bis
     \draw[arr] (sen) -- (sig);
     \draw[arr] (sig) -- (ad);
     \draw[arr] (ad) -- (aus);
-    \node[font=\small, above=0.9cm of sen] (stoer) {Stör-/Umwelteinflüsse};
+    \node[font=\normalsize, above=0.9cm of sen] (stoer) {Stör-/Umwelteinflüsse};
     \draw[arr] (stoer) -- (sen.north);
   \end{tikzpicture}}
   \caption{Signalfluss in einer typischen Messkette.\\ \emph{Quelle: Eigene Darstellung}}
@@ -153,8 +153,8 @@ realen Kurve von der Idealgeraden.
         axis lines=left,
         xtick=\empty, ytick=\empty,
         axis line style={-{Latex[length=2.5mm]}, thick},
-        xlabel style={font=\small},
-        ylabel style={font=\small},
+        xlabel style={font=\normalsize},
+        ylabel style={font=\normalsize},
         clip=false,
       ]
       % Ideale Gerade (Winkelhalbierende)
@@ -175,19 +175,19 @@ realen Kurve von der Idealgeraden.
       % Steigungsdreieck: weiter links unten, an einem Punkt, wo beide Realkurven
       % ueber der Mittelgeraden liegen (keine Ueberlappung mit den Kurven)
       \draw[dotted] (axis cs:2.3,2.3) -- (axis cs:3.3,2.3) -- (axis cs:3.3,3.3);
-      \node[font=\scriptsize] at (axis cs:2.8,2.0) {$\Delta x$};
-      \node[font=\scriptsize] at (axis cs:3.6,2.8) {$\Delta y$};
+      \node[font=\normalsize] at (axis cs:2.8,2.0) {$\Delta x$};
+      \node[font=\normalsize] at (axis cs:3.6,2.8) {$\Delta y$};
 
       % Linearitaetsabweichung: bei x=7, wo reale Kurve am weitesten unter der
       % Idealgeraden liegt; Beschriftung naeher am Pfeil, weiter links, ohne Verbindungslinie
       \draw[{Latex[length=1.8mm]}-{Latex[length=1.8mm]}] (axis cs:7,6.3) -- (axis cs:7,7.0);
-      \node[font=\scriptsize, anchor=east, align=right] at (axis cs:6.95,7.4)
+      \node[font=\normalsize, anchor=east, align=right] at (axis cs:6.95,7.4)
         {Linearitäts-\\abweichung};
 
       % Hysterese: bei x=2, wo die Schleife am weitesten offen ist; Beschriftung
       % naeher am Pfeil, ohne Verbindungslinie
       \draw[{Latex[length=1.8mm]}-{Latex[length=1.8mm]}] (axis cs:2,2.2) -- (axis cs:2,3.5);
-      \node[font=\scriptsize, anchor=east, align=right] at (axis cs:1.95,3.8)
+      \node[font=\normalsize, anchor=east, align=right] at (axis cs:1.95,3.8)
         {Hysterese};
     \end{axis}
   \end{tikzpicture}

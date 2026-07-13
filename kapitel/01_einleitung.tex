@@ -6,7 +6,7 @@
 
 \planung{2 Seiten}
 {Motivation der Weg-, Winkel-, Geschwindigkeits- und Beschleunigungs\-messung
-in der Präzisionsmesstechnik. Abgrenzung der vier Messgrößen und ihres
+in der Präzisionsmesstechnik. Abgrenzung der drei Messgrößen und ihres
 Zusammenhangs (Ableitungskette). Einführung des durchgängigen Motivs
 \emph{direkte vs.\ abgeleitete Messgröße} sowie eine knappe Zielsetzung
 (¼--½ Seite), die den roten Faden eröffnet und in \cref{kap:zusammenfassung}
@@ -26,7 +26,7 @@ Sensorfusion.}
 \kurzfassung{Die Einleitung führt in das Themenfeld ein und begründet, warum
 die präzise Erfassung von Lage, Geschwindigkeit und Beschleunigung in
 Fertigung, Antriebstechnik und Fahrzeugtechnik von zentraler Bedeutung ist.
-Anschließend werden die vier Messgrößen sauber gegeneinander abgegrenzt und
+Anschließend werden die drei Messgrößen sauber gegeneinander abgegrenzt und
 über die Differentiation bzw.\ Integration in Beziehung gesetzt. Den Abschluss
 bildet ein Überblick über Ziel und Aufbau der Arbeit. \emph{Scope-Hinweis:}
 Hier bewusst nur Motivation und Einordnung, keine Sensorprinzipien und keine
@@ -44,7 +44,7 @@ Augen zu führen.}
 \kurzfassung{Definition von Weg~$s$ und Winkel~$\varphi$ als Lagegrößen sowie
 deren zeitlichen Ableitungen Geschwindigkeit ($v=\dot{s}$, $\omega=\dot\varphi$)
 und Beschleunigung ($a=\ddot{s}$, $\alpha=\ddot\varphi$). Es wird betont, dass
-sich alle vier Größen ineinander umrechnen lassen, und zwar durch Differentiation
+sich alle drei Größen ineinander umrechnen lassen, und zwar durch Differentiation
 (rauschverstärkend) oder Integration (driftbehaftet). Dieser Zusammenhang ist
 der rote Faden der gesamten Arbeit. \emph{Quellen:} \cite{jcgm_vim} (Definition
 von Messgröße und abgeleiteter Größe).}
@@ -53,9 +53,9 @@ Lage (Weg~$s$, Winkel~$\varphi$), Geschwindigkeit
 ($a=\ddot{s}$, $\alpha=\ddot{\varphi}$) stehen über Differentiation bzw.
 Integration in Zusammenhang (\cref{abb:ableitungskette}).
 
-Weil sich alle vier Größen auf diese Weise ineinander umrechnen lassen,
+Weil sich alle drei Größen auf diese Weise ineinander umrechnen lassen,
 liefert im Grunde jeder Sensor, der eine von ihnen direkt erfasst, automatisch
-auch Zugriff auf die übrigen drei, wenn auch nur abgeleitet und mit den
+auch Zugriff auf die übrigen zwei, wenn auch nur abgeleitet und mit den
 bekannten Nachteilen von Rauschverstärkung bzw.\ Drift. Ein
 Geschwindigkeitssensor etwa liefert über eine einfache Integration auch den
 zurückgelegten Weg, über eine Differentiation zusätzlich die Beschleunigung.
@@ -69,58 +69,76 @@ vorhandenen Weg- oder Winkelsignal abgeleitet, siehe dazu
   \resizebox{\textwidth}{!}{%
   \begin{tikzpicture}[scale=1]
     % ---------- Block 1: Lage s,phi ----------
-    \node[font=\small\bfseries] at (1.5,3.0) {Lage $s,\varphi$};
+    \node[font=\normalsize\bfseries] at (1.5,3.0) {Lage $s,\varphi$};
     \draw[thick] (-0.4,-0.7) rectangle (3.4,2.6);
-    \draw[-{Latex[length=1.8mm]}] (-0.1,0) -- (3.0,0) node[right,font=\scriptsize]{$t$};
-    \draw[-{Latex[length=1.8mm]}] (0,-0.1) -- (0,2.3);
-    \draw[thick, domain=0:1, samples=20] plot (\x,{0.5*\x*\x});
-    \draw[thick, domain=1:2, samples=20] plot (\x,{\x-0.5});
-    \draw[thick, domain=2:3, samples=20] plot (\x,{-0.5*\x*\x+3*\x-2.5});
+    \begin{scope}[shift={(0.224,0)}]
+      \begin{scope}[xscale=0.88, yscale=0.88]
+        \draw[-{Latex[length=1.8mm]}] (-0.1,0) -- (3.0,0) node[right,font=\normalsize]{$t$};
+        \draw[-{Latex[length=1.8mm]}] (0,-0.1) -- (0,2.3);
+        \begin{scope}[xscale=0.9, yscale=0.9]
+          \draw[thick, domain=0:1, samples=20] plot (\x,{0.5*\x*\x});
+          \draw[thick, domain=1:2, samples=20] plot (\x,{\x-0.5});
+          \draw[thick, domain=2:3, samples=20] plot (\x,{-0.5*\x*\x+3*\x-2.5});
+        \end{scope}
+      \end{scope}
+    \end{scope}
 
     % ---------- Pfeile 1 -> 2 ----------
-    \draw[-{Latex[length=2.5mm]}, thick] (3.5,1.6) -- (5.5,1.6);
-    \node[font=\small] at (4.5,1.9) {$d/dt$};
-    \node[font=\scriptsize] at (4.5,1.35) {(Rauschen)};
-    \draw[-{Latex[length=2.5mm]}, thick] (5.5,0.3) -- (3.5,0.3);
-    \node[font=\small] at (4.5,0.0) {$\int dt$};
-    \node[font=\scriptsize] at (4.5,0.55) {(Drift)};
+    \draw[-{Latex[length=2.5mm]}, thick] (3.5,1.475) -- (5.5,1.475);
+    \node[font=\normalsize] at (4.5,1.775) {$d/dt$};
+    \draw[-{Latex[length=2.5mm]}, thick] (5.5,0.425) -- (3.5,0.425);
+    \node[font=\normalsize] at (4.5,0.125) {$\int dt$};
 
     % ---------- Block 2: Geschwindigkeit v,omega ----------
     \begin{scope}[xshift=6.0cm]
-      \node[font=\small\bfseries] at (1.5,3.0) {Geschwindigkeit $v,\omega$};
+      \node[font=\normalsize\bfseries] at (1.5,3.0) {Geschwindigkeit $v,\omega$};
       \draw[thick] (-0.4,-0.7) rectangle (3.4,2.6);
-      \draw[-{Latex[length=1.8mm]}] (-0.1,0) -- (3.0,0) node[right,font=\scriptsize]{$t$};
-      \draw[-{Latex[length=1.8mm]}] (0,-0.1) -- (0,2.3);
-      \draw[thick, domain=0:1, samples=20] plot (\x,{2*\x});
-      \draw[thick, domain=1:2, samples=20] plot (\x,{2});
-      \draw[thick, domain=2:3, samples=20] plot (\x,{6-2*\x});
+      \begin{scope}[shift={(0.224,0)}]
+        \begin{scope}[xscale=0.88, yscale=0.88]
+          \draw[-{Latex[length=1.8mm]}] (-0.1,0) -- (3.0,0) node[right,font=\normalsize]{$t$};
+          \draw[-{Latex[length=1.8mm]}] (0,-0.1) -- (0,2.3);
+          \begin{scope}[xscale=0.9, yscale=0.9]
+            \draw[thick, domain=0:1, samples=20] plot (\x,{2*\x});
+            \draw[thick, domain=1:2, samples=20] plot (\x,{2});
+            \draw[thick, domain=2:3, samples=20] plot (\x,{6-2*\x});
+          \end{scope}
+        \end{scope}
+      \end{scope}
     \end{scope}
 
     % ---------- Pfeile 2 -> 3 ----------
     \begin{scope}[xshift=6.0cm]
-      \draw[-{Latex[length=2.5mm]}, thick] (3.5,1.6) -- (5.5,1.6);
-      \node[font=\small] at (4.5,1.9) {$d/dt$};
-      \node[font=\scriptsize] at (4.5,1.35) {(Rauschen)};
-      \draw[-{Latex[length=2.5mm]}, thick] (5.5,0.3) -- (3.5,0.3);
-      \node[font=\small] at (4.5,0.0) {$\int dt$};
-      \node[font=\scriptsize] at (4.5,0.55) {(Drift)};
+      \draw[-{Latex[length=2.5mm]}, thick] (3.5,1.475) -- (5.5,1.475);
+      \node[font=\normalsize] at (4.5,1.775) {$d/dt$};
+      \draw[-{Latex[length=2.5mm]}, thick] (5.5,0.425) -- (3.5,0.425);
+      \node[font=\normalsize] at (4.5,0.125) {$\int dt$};
     \end{scope}
 
     % ---------- Block 3: Beschleunigung a,alpha ----------
     \begin{scope}[xshift=12.0cm]
-      \node[font=\small\bfseries] at (1.5,3.0) {Beschleunigung $a,\alpha$};
+      \node[font=\normalsize\bfseries] at (1.5,3.0) {Beschleunigung $a,\alpha$};
       \draw[thick] (-0.4,-0.7) rectangle (3.4,2.6);
-      \draw[-{Latex[length=1.8mm]}] (-0.1,0) -- (3.0,0) node[right,font=\scriptsize]{$t$};
-      \draw[-{Latex[length=1.8mm]}] (0,-0.1) -- (0,2.3);
-      \draw[dashed, gray] (-0.1,1) -- (3.2,1);
-      \node[font=\scriptsize, anchor=east] at (-0.05,1) {$0$};
-      \draw[thick] (0,1) -- (0,2);
-      \draw[thick] (0,2) -- (1,2);
-      \draw[thick] (1,2) -- (1,1);
-      \draw[thick] (1,1) -- (2,1);
-      \draw[thick] (2,1) -- (2,0);
-      \draw[thick] (2,0) -- (3,0);
-      \draw[thick] (3,0) -- (3,1);
+      \begin{scope}[shift={(0.224,0)}]
+        \begin{scope}[xscale=0.88, yscale=0.88]
+          \draw[-{Latex[length=1.8mm]}] (-0.1,0) -- (3.0,0) node[right,font=\normalsize]{$t$};
+          \draw[-{Latex[length=1.8mm]}] (0,-0.1) -- (0,2.3);
+          \draw[dashed, gray] (-0.1,1) -- (3.2,1);
+          \node[font=\normalsize, anchor=east] at (-0.05,1) {$0$};
+          \begin{scope}[shift={(0,1)}]
+            \begin{scope}[xscale=0.9, yscale=0.9]
+              \begin{scope}[shift={(0,-1)}]
+                \draw[thick] (0,1) -- (0,2);
+                \draw[thick] (0,2) -- (1,2);
+                \draw[thick] (1,2) -- (1,1);
+                \draw[thick] (1,1) -- (2,1);
+                \draw[thick] (2,1) -- (2,0);
+                \draw[thick] (2,0) -- (3,0);
+                \draw[thick] (3,0) -- (3,1);
+              \end{scope}
+            \end{scope}
+          \end{scope}
+        \end{scope}
+      \end{scope}
     \end{scope}
   \end{tikzpicture}}
   \caption{Zusammenhang von Lage, Geschwindigkeit und Beschleunigung.\\ \emph{Quelle: Eigene Darstellung}}

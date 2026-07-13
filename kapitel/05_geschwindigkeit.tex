@@ -92,26 +92,26 @@ Drehzahlermittlung aus dem Signal eines Servoantriebs.
   \centering
   \resizebox{0.6\textwidth}{!}{%
   \begin{tikzpicture}[scale=1, x=0.5cm]
-    \node[font=\small\bfseries] at (10.5,3.3) {(a) Zählverfahren};
+    \node[font=\normalsize\bfseries] at (10.5,3.3) {(a) Zählverfahren};
     \draw[thick] (0,0) -- (0,2.6);
     \foreach \x in {0,3,...,18} { \draw[thick] (\x,0.3) -- (\x,1.3) -- (\x+1.5,1.3) -- (\x+1.5,0.3) -- (\x+3,0.3); }
-    \draw[-{Latex[length=2mm]}] (-0.5,0) -- (22,0) node[right,font=\small]{$t$};
+    \draw[-{Latex[length=2mm]}] (-0.5,0) -- (22,0) node[right,font=\normalsize]{$t$};
     \draw[dashed] (2.25,-0.3) -- (2.25,2.4);
     \draw[dashed] (14.25,-0.3) -- (14.25,2.4);
     \draw[{Latex[length=1.8mm]}-{Latex[length=1.8mm]}] (2.25,2.0) -- (14.25,2.0);
-    \node[font=\small] at (8.25,2.3) {$\Delta t$};
+    \node[font=\normalsize] at (8.25,2.3) {$\Delta t$};
     % Zaehlpfeile: kuerzer, mehr Abstand zur Delta-t-Linie
     \foreach \x in {3,6,9,12} { \draw[-{Latex[length=1.6mm]}] (\x,1.65) -- (\x,1.35); }
 
     \begin{scope}[yshift=-6.0cm]
-      \node[font=\small\bfseries] at (10.5,3.3) {(b) Periodendauerverfahren};
+      \node[font=\normalsize\bfseries] at (10.5,3.3) {(b) Periodendauerverfahren};
       \draw[thick] (0,0) -- (0,2.6);
       \foreach \x in {0,3,...,18} { \draw[thick] (\x,0.3) -- (\x,1.3) -- (\x+1.5,1.3) -- (\x+1.5,0.3) -- (\x+3,0.3); }
-      \draw[-{Latex[length=2mm]}] (-0.5,0) -- (22,0) node[right,font=\small]{$t$};
+      \draw[-{Latex[length=2mm]}] (-0.5,0) -- (22,0) node[right,font=\normalsize]{$t$};
       \draw[dashed] (3,-0.3) -- (3,2.4);
       \draw[dashed] (6,-0.3) -- (6,2.4);
       \draw[{Latex[length=1.8mm]}-{Latex[length=1.8mm]}] (3,2.0) -- (6,2.0);
-      \node[font=\small] at (4.5,2.3) {$T$};
+      \node[font=\normalsize] at (4.5,2.3) {$T$};
     \end{scope}
   \end{tikzpicture}}
   \caption{Geschwindigkeit aus Encoder-Impulsen (Zeit-/Frequenzmessverfahren).\\ \emph{Quelle: Eigene Darstellung}}
@@ -165,16 +165,16 @@ einfachen Drehzahlregelkreisen eingesetzt wird.
     \foreach \a in {0,90,180,270} {
       \foreach \off in {-8,-4,0,4,8} { \draw ({1.35*cos(\a+\off)},{1.35*sin(\a+\off)}) -- ({1.6*cos(\a+\off)},{1.6*sin(\a+\off)}); }
     }
-    \node[font=\small] at (0,2.1) {Stator (Wicklung)};
+    \node[font=\normalsize] at (0,2.1) {Stator (Wicklung)};
     \draw[thin] (0,1.98) -- (0,1.65);
     % Rotor mit Permanentmagnet
     \draw[thick, fill=white] (0,0) circle (0.8);
     \draw[thick] (-0.8,0) -- (0.8,0);
-    \node[font=\small] at (0,0.4) {N};
-    \node[font=\small] at (0,-0.4) {S};
+    \node[font=\normalsize] at (0,0.4) {N};
+    \node[font=\normalsize] at (0,-0.4) {S};
     % Rotationspfeil, naeher am Rotor, Omega direkt am Pfeil
     \draw[-{Latex[length=2.2mm]}, thick] (110:0.95) arc (110:340:0.95);
-    \node[font=\small] at (225:1.15) {$\omega$};
+    \node[font=\normalsize] at (225:1.15) {$\omega$};
     % Spannungsabtastung an der rechten Wicklung (0 Grad), rechts mittig:
     % angesetzt am obersten und untersten Strich dieser Wicklung, wie ueblich
     \draw[thick] ({1.6*cos(8)},{1.6*sin(8)}) -- (2.8,{1.6*sin(8)});
@@ -182,7 +182,7 @@ einfachen Drehzahlregelkreisen eingesetzt wird.
     \draw[thick] ({1.6*cos(-8)},{1.6*sin(-8)}) -- (2.8,{1.6*sin(-8)});
     \draw[thick] (2.8,{1.6*sin(-8)}) circle (0.05);
     \draw[{Latex[length=1.8mm]}-{Latex[length=1.8mm]}, thick] (2.8,{1.6*sin(-8)}) -- (2.8,{1.6*sin(8)});
-    \node[font=\small, anchor=west] at (2.95,0) {$U$};
+    \node[font=\normalsize, anchor=west] at (2.95,0) {$U$};
   \end{tikzpicture}}
   \caption{Tachogenerator zur direkten Drehzahlmessung.\\ \emph{Quelle: Eigene Darstellung}}
   \label{abb:tacho}
@@ -230,31 +230,31 @@ hier nicht, da diese Gegenstand einer eigenständigen Arbeit ist.
   \resizebox{0.75\textwidth}{!}{%
   \begin{tikzpicture}[scale=1]
     \draw[thick] (0,1.2) rectangle (1.6,2.0);
-    \node[font=\small] at (0.8,1.6) {Laser};
+    \node[font=\normalsize] at (0.8,1.6) {Laser};
     \draw[thick,-{Latex[length=2.5mm]}] (1.6,1.6) -- (3.65,1.6);
 
     % Strahlteiler exakt bei 45 Grad
     \draw[thick] (3.2,1.15) -- (4.1,2.05);
-    \node[font=\small, anchor=south] at (3.9,2.3) {Strahlteiler};
+    \node[font=\normalsize, anchor=south] at (3.9,2.3) {Strahlteiler};
 
     % Eingehendes Licht: ab Spiegel (auf der 45-Grad-Linie) zum Objekt, enger zum rueckgestr. Licht
     \draw[thick,-{Latex[length=2.5mm]}] (3.75,1.70) -- (7.2,1.70);
-    \node[font=\small, anchor=south] at (5.5,1.75) {eingeh. Licht};
+    \node[font=\normalsize, anchor=south] at (5.5,1.75) {eingeh. Licht};
 
     % Bewegtes Objekt
     \draw[thick, fill=gray!20] (7.2,0.95) rectangle (7.8,2.15);
-    \draw[-{Latex[length=2.5mm]}, thick] (7.8,1.55) -- (8.8,1.55) node[right,font=\small]{$v$};
-    \node[font=\small] at (7.5,2.4) {Objekt};
+    \draw[-{Latex[length=2.5mm]}, thick] (7.8,1.55) -- (8.8,1.55) node[right,font=\normalsize]{$v$};
+    \node[font=\normalsize] at (7.5,2.4) {Objekt};
 
     % Rueckgestreutes Licht: Objekt -> Spiegel, graeulich (Frequenz veraendert);
     % Pfeilspitze faellt exakt mit dem Beginn der Vertikalen auf dem Spiegel zusammen
     \draw[thick, gray, -{Latex[length=2.5mm]}] (7.2,1.40) -- (3.45,1.40);
-    \node[font=\small, align=center, anchor=north] at (5.5,1.35) {rückgestr.\ Licht\\(frequenzverschoben)};
+    \node[font=\normalsize, align=center, anchor=north] at (5.5,1.35) {rückgestr.\ Licht\\(frequenzverschoben)};
 
     % Referenz: Spiegel -> Detektor (gestrichelt), nah am rueckgestreuten Licht,
     % Beschriftung hoeher und leicht nach links
     \draw[thick, dashed, -{Latex[length=2mm]}] (3.65,1.6) -- (3.65,-0.6);
-    \node[font=\small, anchor=east] at (3.35,0.5) {Referenz};
+    \node[font=\normalsize, anchor=east] at (3.35,0.5) {Referenz};
 
     % Rueckgestreuter Anteil ab Spiegel weiter zum Detektor, graeulich, gleicher
     % Ansatzpunkt wie die Pfeilspitze des rueckgestreuten Lichts oben
@@ -262,9 +262,9 @@ hier nicht, da diese Gegenstand einer eigenständigen Arbeit ist.
 
     % Detektor: mittig zwischen den beiden ankommenden Pfeilen (x=3.45/3.65)
     \draw[thick] (3.05,-1.3) rectangle (4.05,-0.6);
-    \node[font=\small] at (3.55,-1.55) {Detektor};
+    \node[font=\normalsize] at (3.55,-1.55) {Detektor};
 
-    \node[font=\small] at (6.0,-0.9) {$\Delta f = 2v/\lambda$};
+    \node[font=\normalsize] at (6.0,-0.9) {$\Delta f = 2v/\lambda$};
   \end{tikzpicture}}
   \caption{Laser-Doppler-Prinzip zur Geschwindigkeitsmessung.\\ \emph{Quelle: Eigene Darstellung}}
   \label{abb:doppler}

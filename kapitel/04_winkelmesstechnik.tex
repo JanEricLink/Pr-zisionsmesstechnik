@@ -73,18 +73,18 @@ behandelt werden.
     % Mittelpunkt
     \fill (2.2,1.7) circle (1.5pt);
     % Radius nach unten (zum unteren offenen Ende), mit r beschriftet
-    \draw[-{Latex[length=2mm]}] (2.2,1.7) -- (2.2,-0.1) node[midway, left, font=\small] {$r$};
+    \draw[-{Latex[length=2mm]}] (2.2,1.7) -- (2.2,-0.1) node[midway, left, font=\normalsize] {$r$};
     % Radius zum rechten offenen Ende
     \draw[-{Latex[length=2mm]}] (2.2,1.7) -- (3.759,2.6);
     % Winkel phi zwischen den beiden Radien (in der Luecke)
     \draw (2.2,1.7) ++(-90:0.6) arc (-90:30:0.6);
-    \node[font=\small] at ({2.2+0.85*cos(-30)},{1.7+0.85*sin(-30)}) {$\varphi$};
+    \node[font=\normalsize] at ({2.2+0.85*cos(-30)},{1.7+0.85*sin(-30)}) {$\varphi$};
     % Gerade Linie vom unteren offenen Ende nach rechts (abgerollte Laenge, ohne Pfeile)
     \draw[thick] (2.2,-0.1) -- (6.0,-0.1);
     % Bemassung darunter (Masshilfslinien gestrichelt + Masslinie mit Pfeilen)
     \draw[dashed] (2.2,-0.1) -- (2.2,-0.9);
     \draw[dashed] (6.0,-0.1) -- (6.0,-0.9);
-    \draw[{Latex[length=2mm]}-{Latex[length=2mm]}] (2.2,-0.75) -- (6.0,-0.75) node[midway, below, font=\small] {$s = r\,\varphi$};
+    \draw[{Latex[length=2mm]}-{Latex[length=2mm]}] (2.2,-0.75) -- (6.0,-0.75) node[midway, below, font=\normalsize] {$s = r\,\varphi$};
   \end{tikzpicture}}
   \caption{Zusammenhang von linearer und rotatorischer Messung ($s=r\varphi$).\\ \emph{Quelle: Eigene Darstellung}}
   \label{abb:linrot}
@@ -174,16 +174,16 @@ zur Winkel- und Drehzahlerfassung eingesetzt wird \cite{heidenhain_rotary}.
     \draw[thick] (0,0) circle (0.35);
     \draw[thick] (-0.15,-0.15) rectangle (0.15,0.15);
     % Codescheibe: oben, kuerzerer Strich zur Drehscheibe (Rand)
-    \node[font=\small, anchor=east] at (-3.4,0.4) {Codescheibe};
+    \node[font=\normalsize, anchor=east] at (-3.4,0.4) {Codescheibe};
     \draw[-,thin] (-3.2,0.37) -- (160:1.85);
 
     % Welle: unten, laengerer Strich nach draussen (zur Nabe)
-    \node[font=\small, anchor=east] at (-3.4,-0.4) {Welle};
+    \node[font=\normalsize, anchor=east] at (-3.4,-0.4) {Welle};
     \draw[-,thin] (-3.2,-0.37) -- (-0.4,-0.05);
 
     % LED innerhalb der Scheibe, leuchtet auf die Inkrementalstriche
     \draw[thick] (-0.3,-1.3) rectangle (0.3,-0.8);
-    \node[font=\small, anchor=east] at (-0.4,-1.05) {LED};
+    \node[font=\normalsize, anchor=east] at (-0.4,-1.05) {LED};
     \draw[-{Latex[length=1.8mm]}] (0,-1.3) -- (0,-1.95);
 
     % Lichtweg ausserhalb: Scheibenrand -> Verzweigung -> Sensoren A/B
@@ -192,19 +192,19 @@ zur Winkel- und Drehzahlerfassung eingesetzt wird \cite{heidenhain_rotary}.
     \draw[-{Latex[length=1.6mm]}] (0,-2.3) -- (0.45,-2.72);
     \draw[thick] (-0.65,-3.1) rectangle (-0.25,-2.7);
     \draw[thick] (0.25,-3.1) rectangle (0.65,-2.7);
-    \node[font=\small] at (-0.45,-3.35) {A};
-    \node[font=\small] at (0.45,-3.35) {B};
+    \node[font=\normalsize] at (-0.45,-3.35) {A};
+    \node[font=\normalsize] at (0.45,-3.35) {B};
 
     % Referenzmarke R (innerer, einzelner Strich) + eigener Detektor, rechts abgesetzt
     \draw[thick, red] (0,0) ++(-45:0.9) -- ++(-45:0.8);
     \draw[thick, red] (1.9,-2.6) rectangle (2.3,-2.2);
-    \node[font=\small, red] at (2.5,-2.4) {R};
+    \node[font=\normalsize, red] at (2.5,-2.4) {R};
     \draw[-{Latex[length=1.8mm]}, red] (2.1,-2.15) .. controls (2.1,-1.3) and (1.4,-0.9) .. (0.75,-0.75);
     % Drehrichtung
     \draw[-{Latex[length=2.5mm]}, thick] (2.4,0.7) arc (20:70:2.4);
-    \node[font=\small] at (2.85,1.6) {$\omega$};
+    \node[font=\normalsize] at (2.85,1.6) {$\omega$};
     % Signale angedeutet
-    \node[font=\small, anchor=west, align=left] at (1.0,-3.7) {Ausgangs-\\signale\\$A,B,R$};
+    \node[font=\normalsize, anchor=west, align=left] at (1.0,-3.7) {Ausgangs-\\signale\\$A,B,R$};
   \end{tikzpicture}}
   \caption{Aufbau eines inkrementalen Drehgebers.\\ \emph{Quelle: Eigene Darstellung}}
   \label{abb:inkrementalgeber}
@@ -216,30 +216,30 @@ zur Winkel- und Drehzahlerfassung eingesetzt wird \cite{heidenhain_rotary}.
   \begin{tikzpicture}[scale=1, x=0.9cm]
     % Signal A (Rechteck)
     \draw[thick] (0,5) -- (1,5) -- (1,6) -- (3,6) -- (3,5) -- (5,5) -- (5,6) -- (7,6) -- (7,5) -- (9,5) -- (9,6) -- (10,6);
-    \node[font=\small] at (-0.6,5.5) {$A$};
+    \node[font=\normalsize] at (-0.6,5.5) {$A$};
     % Signal B (um 90 Grad versetzt)
     \draw[thick] (0,3) -- (2,3) -- (2,4) -- (4,4) -- (4,3) -- (6,3) -- (6,4) -- (8,4) -- (8,3) -- (10,3);
-    \node[font=\small] at (-0.6,3.5) {$B$};
+    \node[font=\normalsize] at (-0.6,3.5) {$B$};
     % Referenzimpuls R: flach, nur am Ende ein kurzer Puls
     \draw[thick, red] (0,1) -- (9.3,1) -- (9.3,2) -- (9.7,2) -- (9.7,1) -- (10,1);
-    \node[font=\small, red] at (-0.6,1.5) {$R$};
+    \node[font=\normalsize, red] at (-0.6,1.5) {$R$};
 
     % Rechtslauf-Hinweis (A eilt B voraus)
     \draw[-{Latex[length=1.8mm]}] (1,6.5) -- (2,6.5);
-    \node[font=\small, anchor=south] at (1.5,6.55) {Rechtslauf: $A$ vor $B$};
+    \node[font=\normalsize, anchor=south] at (1.5,6.55) {Rechtslauf: $A$ vor $B$};
 
     % Auswertbare Flanken (x1/x2/x4) unten angedeutet
     \draw[dotted] (1,5) -- (1,-1.3);
     \draw[dotted] (2,3) -- (2,-1.3);
     \draw[dotted] (3,6) -- (3,-1.3);
     \draw[dotted] (4,4) -- (4,-1.3);
-    \node[font=\scriptsize] at (1,-1.5) {x1};
-    \node[font=\scriptsize] at (2,-1.8) {x2};
-    \node[font=\scriptsize] at (3,-1.5) {x2};
-    \node[font=\scriptsize] at (4,-1.8) {x4};
-    \node[font=\small, anchor=west] at (10.5,-1.5) {steigende/fallende Flanken};
+    \node[font=\normalsize] at (1,-1.5) {x1};
+    \node[font=\normalsize] at (2,-1.8) {x2};
+    \node[font=\normalsize] at (3,-1.5) {x2};
+    \node[font=\normalsize] at (4,-1.8) {x4};
+    \node[font=\normalsize, anchor=west] at (10.5,-1.5) {steigende/fallende Flanken};
 
-    \draw[-{Latex[length=2mm]}] (-1,0) -- (11,0) node[right,font=\small]{$t$};
+    \draw[-{Latex[length=2mm]}] (-1,0) -- (11,0) node[right,font=\normalsize]{$t$};
   \end{tikzpicture}}
   \caption{Quadratursignale A/B und Drehrichtungserkennung.\\ \emph{Quelle: Eigene Darstellung}}
   \label{abb:quadratur}
@@ -297,11 +297,11 @@ unerwünscht oder sicherheitskritisch ist.
     \draw[thick] (0,0) circle (0.15);
     % Abtastlinie (Mitte des ersten Sektors, Codewort 0000)
     \draw[thick, red, dashed] (0,0) -- (11.25:2.1);
-    \node[font=\small, red, anchor=north west] at (2.0,0.35) {Abtastlinie};
-    \node[font=\small, anchor=west] at (2.3,1.3) {$n$ Spuren $\Rightarrow 2^n$};
-    \node[font=\small, anchor=west] at (2.3,0.85) {Positionen/Umdrehung};
-    \node[font=\small, anchor=west] at (2.3,-0.9) {Beispiel: 4 Spuren};
-    \node[font=\small, anchor=west] at (2.3,-1.35) {$\Rightarrow 16$ Positionen};
+    \node[font=\normalsize, red, anchor=north west] at (2.0,0.35) {Abtastlinie};
+    \node[font=\normalsize, anchor=west] at (2.3,1.3) {$n$ Spuren $\Rightarrow 2^n$};
+    \node[font=\normalsize, anchor=west] at (2.3,0.85) {Positionen/Umdrehung};
+    \node[font=\normalsize, anchor=west] at (2.3,-0.9) {Beispiel: 4 Spuren};
+    \node[font=\normalsize, anchor=west] at (2.3,-1.35) {$\Rightarrow 16$ Positionen};
   \end{tikzpicture}}
   \caption{Absolute Codescheibe mit Gray-Code-Spuren.\\ \emph{Quelle: Eigene Darstellung}}
   \label{abb:absolutgeber}
@@ -351,36 +351,36 @@ Servoantriebe in rauen Umgebungen \cite{ad_resolver_mt030}.
     % Statorwicklung S1 (oben, Sinus) - Spulenbuendel, durchgezogen
     \foreach \x in {-0.3,-0.15,0,0.15,0.3} { \draw (\x,1.85) -- (\x,2.4); }
     \draw[thick] (-0.4,1.85) -- (0.4,1.85);
-    \node[font=\small, anchor=south] at (0,2.5) {$S_1$ (Sinus)};
+    \node[font=\normalsize, anchor=south] at (0,2.5) {$S_1$ (Sinus)};
     % Statorwicklung S2 (rechts, Kosinus) - auf der Referenzachse, Vollinien
     \foreach \y in {-0.3,-0.15,0,0.15,0.3} { \draw (1.85,\y) -- (2.4,\y); }
     \draw[thick] (1.85,-0.4) -- (1.85,0.4);
-    \node[font=\small, anchor=west] at (2.6,0.55) {$S_2$ (Kosinus)};
+    \node[font=\normalsize, anchor=west] at (2.6,0.55) {$S_2$ (Kosinus)};
     % Rotor
     \draw[thick] (0,0) circle (1.1);
-    \node[font=\small] at (0,-1.4) {Rotor};
+    \node[font=\normalsize] at (0,-1.4) {Rotor};
     % Erregerwicklung: EIN rotierender Doppelpfeil bei Winkel phi (zur S2/Kosinus-Achse)
     \draw[thick, {Latex[length=2mm]}-{Latex[length=2mm]}] ({0.95*cos(35)},{0.95*sin(35)}) -- ({-0.95*cos(35)},{-0.95*sin(35)});
     % Erregerwicklung-Label: weiter oben links, Verbindungslinie flacher (nicht 45 Grad);
     % Ansetzpunkt bei einem Viertel der Doppelpfeil-Laenge, nicht am Ende und nicht in der Mitte
-    \node[font=\small, anchor=east] at (-2.0,2.3) {Erregerwicklung};
+    \node[font=\normalsize, anchor=east] at (-2.0,2.3) {Erregerwicklung};
     \draw[thin] (-1.9,2.25) -- ({0.475*cos(35)},{0.475*sin(35)});
     \draw (0.55,0) arc (0:35:0.55);
-    \node[font=\small] at (0.78,0.2) {$\varphi$};
+    \node[font=\normalsize] at (0.78,0.2) {$\varphi$};
 
     % Ausgangssignale rechts, monochrom (durchgezogen=Sinus, gestrichelt=Kosinus)
     \begin{scope}[xshift=6.4cm, yshift=0]
-      \draw[-{Latex[length=1.8mm]}] (-0.3,0) -- (4.2,0) node[right,font=\small]{$\varphi$};
+      \draw[-{Latex[length=1.8mm]}] (-0.3,0) -- (4.2,0) node[right,font=\normalsize]{$\varphi$};
       \draw[thick, domain=0:4, samples=60] plot (\x,{1.2*sin(\x*90)});
       \draw[thick, dashed, domain=0:4, samples=60] plot (\x,{1.2*cos(\x*90)});
       \draw[-{Latex[length=1.5mm]}] (0.9,1.6) -- (1.0,1.15);
-      \node[font=\small, anchor=south east] at (0.9,1.65) {$U_{S_1}=U\sin\varphi$};
+      \node[font=\normalsize, anchor=south east] at (0.9,1.65) {$U_{S_1}=U\sin\varphi$};
       \draw[-{Latex[length=1.5mm]}] (3.7,1.6) -- (3.5,0.85);
-      \node[font=\small, anchor=south west] at (3.7,1.65) {$U_{S_2}=U\cos\varphi$};
+      \node[font=\normalsize, anchor=south west] at (3.7,1.65) {$U_{S_2}=U\cos\varphi$};
       % Gradmarken bei 0/180/360 Grad
       \foreach \xpos/\lbl in {0/{0^\circ}, 2/{180^\circ}, 4/{360^\circ}} {
         \draw[gray, dashed] (\xpos,-1.4) -- (\xpos,1.4);
-        \node[font=\scriptsize, anchor=north] at (\xpos,-1.45) {$\lbl$};
+        \node[font=\normalsize, anchor=north] at (\xpos,-1.45) {$\lbl$};
       }
     \end{scope}
   \end{tikzpicture}}
@@ -436,26 +436,26 @@ allem in der Automobiltechnik und in mobilen Systemen breite Anwendung
     % Referenzrichtung (0 Grad, hellgrau gestrichelt), nur bis zum Kreisrand
     \draw[dashed, gray] (0,1.9) -- (1.4,1.9);
     \draw (0.8,1.9) arc (0:35:0.8);
-    \node[font=\small] at (1.15,2.15) {$\varphi$};
+    \node[font=\normalsize] at (1.15,2.15) {$\varphi$};
 
     % Box als groesseres Quadrat, Magnet-Kreis exakt zentriert, = Sensorchip mit x/y-Doppelpfeilen
     \draw[thick] (-2.1,-0.2) rectangle (2.1,4.0);
     \draw[thick, {Latex[length=1.8mm]}-{Latex[length=1.8mm]}] (-2.1,-0.5) -- (2.1,-0.5);
-    \node[font=\small, anchor=north] at (0,-0.55) {$x$};
+    \node[font=\normalsize, anchor=north] at (0,-0.55) {$x$};
     \draw[thick, {Latex[length=1.8mm]}-{Latex[length=1.8mm]}] (-2.4,-0.2) -- (-2.4,4.0);
-    \node[font=\small, anchor=east] at (-2.45,1.9) {$y$};
-    \node[font=\small, anchor=north, align=center] at (0,-0.9) {Sensorchip\\(Hall/AMR/GMR)};
+    \node[font=\normalsize, anchor=east] at (-2.45,1.9) {$y$};
+    \node[font=\normalsize, anchor=north, align=center] at (0,-0.9) {Sensorchip\\(Hall/AMR/GMR)};
 
     % --- Rechtes Teilbild: Vektorzerlegung des Feldes ---
     \begin{scope}[xshift=4.3cm, yshift=1.0cm]
-      \draw[-{Latex[length=2mm]}] (0,0) -- (3.0,0) node[right,font=\small]{$B_x$};
-      \draw[-{Latex[length=2mm]}] (0,0) -- (0,2.2) node[above,font=\small]{$B_y$};
+      \draw[-{Latex[length=2mm]}] (0,0) -- (3.0,0) node[right,font=\normalsize]{$B_x$};
+      \draw[-{Latex[length=2mm]}] (0,0) -- (0,2.2) node[above,font=\normalsize]{$B_y$};
       \draw[thick, -{Latex[length=2.5mm]}] (0,0) -- ({2.2*cos(35)},{2.2*sin(35)});
-      \draw[dashed] ({2.2*cos(35)},{2.2*sin(35)}) -- ({2.2*cos(35)},0) node[midway, right, font=\small]{$B_y$};
-      \draw[dashed] ({2.2*cos(35)},{2.2*sin(35)}) -- (0,{2.2*sin(35)}) node[midway, above, font=\small]{$B_x$};
+      \draw[dashed] ({2.2*cos(35)},{2.2*sin(35)}) -- ({2.2*cos(35)},0) node[midway, right, font=\normalsize]{$B_y$};
+      \draw[dashed] ({2.2*cos(35)},{2.2*sin(35)}) -- (0,{2.2*sin(35)}) node[midway, above, font=\normalsize]{$B_x$};
       \draw (0.5,0) arc (0:35:0.5);
-      \node[font=\small] at (0.75,0.25) {$\varphi$};
-      \node[font=\small] at ({2.2*cos(35)+0.3},{2.2*sin(35)+0.3}) {$B$};
+      \node[font=\normalsize] at (0.75,0.25) {$\varphi$};
+      \node[font=\normalsize] at ({2.2*cos(35)+0.3},{2.2*sin(35)+0.3}) {$B$};
     \end{scope}
   \end{tikzpicture}}
   \caption{Magnetischer Drehgeber.\\ \emph{Quelle: Eigene Darstellung}}
