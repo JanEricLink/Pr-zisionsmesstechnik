@@ -50,6 +50,19 @@
 \setkomafont{disposition}{\normalfont\bfseries}
 \addtokomafont{chapter}{\Large}
 
+% Verhindert, dass eine \section-/\subsection-Überschrift ganz unten auf einer
+% Seite landet, ohne dass noch etwas vom zugehoerigen Text mit draufpasst:
+% vor der Ueberschrift wird geprueft, ob genug Platz fuer sie plus ein paar
+% Zeilen Fliesstext bleibt -- wenn nicht, wandert die gesamte Ueberschrift
+% (nicht nur der Text) auf die naechste Seite.
+\usepackage{needspace}
+\makeatletter
+\let\org@section\section
+\renewcommand{\section}{\Needspace{6\baselineskip}\org@section}
+\let\org@subsection\subsection
+\renewcommand{\subsection}{\Needspace{5\baselineskip}\org@subsection}
+\makeatother
+
 % ---------------------------------------------------------------------
 %  Mathematik & Einheiten
 % ---------------------------------------------------------------------
@@ -213,8 +226,8 @@
   left=4pt, right=4pt, top=2pt, bottom=2pt,
   fonttitle=\bfseries\footnotesize, title={Sensorprofil}
 }
-\setlength{\columnsep}{25pt}  % Sensorprofil-Box <-> Fliesstext links
-\setlength{\intextsep}{7pt}   % Sensorprofil-Box <-> Fliesstext unten (gleich gross wie links)
+\setlength{\columnsep}{20pt}  % Sensorprofil-Box <-> Fliesstext links
+\setlength{\intextsep}{4pt}   % Sensorprofil-Box <-> Fliesstext unten (Rest wird unten per vspace kompensiert)
 \newcommand{\sensorprofil}[4]{%
   \begin{wrapfigure}{r}{6.1cm}
   \vspace{-0.6\baselineskip}
@@ -227,6 +240,7 @@
       Messwert: & \spdim{#4}{direkt}{abgeleitet}\\
     \end{tabular}
   \end{sensorprofilbox}
+  \vspace{-0.5\baselineskip}
   \end{wrapfigure}%
 }
 
