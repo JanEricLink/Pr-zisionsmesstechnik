@@ -223,30 +223,34 @@ clarified by the user directly and do not apply as literally printed:**
 User-defined day-by-day plan for the final push. Update this as days are
 completed or the plan shifts.
 
-- **Montag (heute):** Read/revise the wording of the already-finished Kap. 2–6
-  prose together with the user (content is done; this is a phrasing pass, not
-  a rewrite). Once a chapter's wording is confirmed final, hide its
-  Planung/Kurzfassung boxes via the `\let`/`\renewcommand` toggle (Kap. 2/3
-  already hidden; Kap. 4/5/6 still pending this toggle). Separately, write
-  Kap. 7 (Lage & Sensorfusion) from scratch today: prose + source research,
-  then iterate wording with the user, then build its 3 figures
-  (Drift-Diagramm, IMU-Aufbau, Sensorfusion-Blockschaltbild). **Goal: Kap. 2–7
-  fully closed out (final wording + boxes hidden + figures done) by tonight.**
+- **Montag:** Read/revise the wording of the already-finished Kap. 2–6 prose
+  together with the user (content is done; this is a phrasing pass, not a
+  rewrite). Kap. 2/3 boxes hidden via the toggle; **Kap. 4/5/6 boxes still
+  live** (comment-out deferred). Kap. 5 and 6 each got a full targeted
+  revision pass (style, factual fixes, new/repositioned figures). Kap. 1 got
+  a merge of the old §1.2+§1.3 into one section, several factual/wording
+  fixes, and full removal of §1.5 (Themenabgrenzung). Title page went through
+  many rounds of layout polish (logo crop fix, Hausarbeit label, ordering).
+  **Kap. 7 (Lage & Sensorfusion) was NOT written** — Monday's goal of writing
+  it from scratch did not happen; it is still scaffold-only. **Carry this
+  over explicitly to the next open work session.**
 - **Dienstag (full day free):** Finish Kap. 1 completely — write §1.1
-  (Motivation) and §1.4 (Zielsetzung und Aufbau), and resolve the §1.5
-  duplicate `\planung`-box issue. Finish Kap. 9 (`09_grenzen_stand.tex`,
-  Grenzen & Stand der Technik) completely, including source research for its
-  2 open gaps (Kap. 9.3: encoder self-calibration, optical frequency combs).
+  (Motivation) and §1.4 (now §1.3, Zielsetzung und Aufbau); §1.5 is already
+  resolved (deleted, not just merged). Write Kap. 7 from scratch (carried
+  over from Monday, see above) — prose + source research + its 3 figures
+  (Drift-Diagramm, IMU-Aufbau, Sensorfusion-Blockschaltbild). Finish Kap. 9
+  (`09_grenzen_stand.tex`, Grenzen & Stand der Technik) completely, including
+  source research for its 2 open gaps (Kap. 9.3: encoder self-calibration,
+  optical frequency combs). **Kap. 8 (Anwendungen) is descoped for now** (see
+  Open issues below) and no longer part of the active to-write list.
 - **Mittwoch + Donnerstag-Vormittag:** User has an unrelated exam
   (Qualitätssicherung) — **no work on this document.**
-- **Donnerstag-Nachmittag:** Finish Kap. 8 (Anwendungen) — the three general
-  sections plus the Exkursionen section (needs the user's
-  Messtronic/Mitutoyo/Werth input first). Then write Kap. 10
-  (`09_zusammenfassung.tex`, Zusammenfassung/Ausblick) last, as planned, by
-  condensing what actually ended up in the other chapters. Then a full
-  proofread pass of the whole document. User also shares the draft with
-  friends/family for outside review. **Goal: everything done by Thursday
-  evening**, so Friday morning starts stress-free.
+- **Donnerstag-Nachmittag:** Write Kap. 10 (`09_zusammenfassung.tex`,
+  Zusammenfassung/Ausblick) last, as planned, by condensing what actually
+  ended up in the other chapters. Then a full proofread pass of the whole
+  document. User also shares the draft with friends/family for outside
+  review. **Goal: everything done by Thursday evening**, so Friday morning
+  starts stress-free.
 - **Freitag (deadline 12:00):** No substantive work planned — buffer for
   last-minute polish only; submit relaxed.
 
@@ -256,36 +260,47 @@ Things postponed or awaiting a decision. Check this before assuming a topic is
 settled; update it as items get resolved.
 
 ### Chapters not yet written as running prose
-- **Kap. 1** (Einleitung) — partially drafted: §1.2 (Abgrenzung der
-  Messgrößen, incl. a real Abb. 1.1 s/v/a-Diagramm replacing the old
-  `\bildplatz`) and §1.3 (Direkte/abgeleitete Messgrößen) have real
-  Fließtext. §1.1 (Motivation) and §1.4 (Zielsetzung und Aufbau) are still
-  scaffold-only (Kurzfassung box, no prose yet). §1.5 (Themenabgrenzung) has
-  real prose but still carries a leftover subsection-level `\planung` box
-  (see pending decisions below).
+- **Kap. 1** (Einleitung) — the old §1.2 (Abgrenzung der Messgrößen) and §1.3
+  (Direkte/abgeleitete Messgrößen) have been merged into one section, §1.2
+  "Zusammenhang der Messgrößen: direkt oder abgeleitet" (real Fließtext,
+  incl. the real Abb. 1.1 s/v/a-Diagramm). §1.1 (Motivation) and §1.3
+  (renumbered from old §1.4, Zielsetzung und Aufbau) are still scaffold-only
+  (Kurzfassung box, no prose yet). §1.5 (Themenabgrenzung) has been **deleted
+  entirely**, resolving the old leftover-`\planung`-box issue by removal
+  rather than merge.
 - **Kap. 2 and 3** — fully written as running prose, citations inline in the
   actual sentences, scaffold boxes hidden via the `\let`/`\renewcommand`
   toggle. **Kap. 2 is the de-facto style reference.**
 - **Kap. 4, 5, and 6** — fully written as running prose (Fließtext below
-  each Kurzfassung, citations inline and verified by fetching sources). All
-  figures in these three chapters are done as real inline TikZ and have been
-  through many rounds of user-driven visual refinement. **Boxes are still
-  live in all three** (comment-out via the `\let`/`\renewcommand` toggle
-  deferred to a later pass, same as Kap. 2/3 already got).
+  each Kurzfassung, citations inline and verified by fetching sources). Kap.
+  5 and 6 each went through a full targeted revision pass (style/factual
+  fixes, new figures, repositioned figures). All figures in these three
+  chapters are done as real inline TikZ and have been through many rounds of
+  user-driven visual refinement. **Boxes are still live in all three**
+  (comment-out via the `\let`/`\renewcommand` toggle deferred to a later
+  pass, same as Kap. 2/3 already got).
 - **Kap. 7** (Lage & Sensorfusion) — still scaffold only (Kurzfassung boxes +
   3 `\bildplatz` figure placeholders: Drift-Diagramm, IMU-Aufbau,
-  Sensorfusion-Blockschaltbild), no running text yet.
-- **Kap. 8** (Anwendungen/Exkursionen) — still scaffold only (3
-  `\bildplatz` placeholders). The three general application sections
-  (Werkzeugmaschine, Robotik, Fahrzeugtechnik) could be written without
-  further input; the Exkursionen section is explicitly deferred by the
-  user and needs additional input from them (details on the
-  Messtronic/Mitutoyo/Werth visits) before it can be written.
+  Sensorfusion-Blockschaltbild), no running text yet. This was originally
+  planned to be written on Montag but that did not happen — still open.
+- **Kap. 8** (Anwendungen) — **descoped, not part of the active to-write
+  list.** Its Exkursionen section (Messtronic/Mitutoyo/Werth) has been
+  deleted outright (not just deferred), and its `\input` line in `main.tex`
+  is commented out, so the chapter no longer compiles into the document at
+  all. The chapter file `kapitel/08_anwendungen.tex` itself still exists
+  on disk with §8.1–8.3 (Werkzeugmaschine/Robotik/Fahrzeugtechnik, still
+  scaffold-only `\bildplatz` placeholders) in case the chapter gets
+  re-enabled later — don't delete that file without asking first. The one
+  cross-reference to it from elsewhere (`\cref{kap:anwendungen}` in Kap. 2's
+  hidden chapter-level Kurzfassung) was removed to keep the build clean.
 - **Kap. 9** (`09_grenzen_stand.tex`, "Grenzen & Stand der Technik") — still
-  scaffold only (1 `\bildplatz`: Abbe-Fehler).
+  scaffold only (1 `\bildplatz`: Abbe-Fehler). Note: with Kap. 8 commented
+  out, this now compiles as chapter 8 in the numbered output (chapter numbers
+  come from `\input` order in `main.tex`, not filenames).
 - **Kap. 10** (`09_zusammenfassung.tex`, Zusammenfassung/Ausblick) —
   explicitly deferred; write last, after all other chapters have real
-  prose, by condensing what actually ended up in them.
+  prose, by condensing what actually ended up in them. Now compiles as
+  chapter 9 with Kap. 8 disabled.
 
 ### Pending content decisions (need the user's call)
 - **Kap. 2.4, closing paragraph** ("Die Matrix macht das Merkmal `Messwert`
