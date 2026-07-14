@@ -11,11 +11,13 @@ Winkelmesstechnik – Messung von Lage, Geschwindigkeit und Beschleunigung*
 box and sum to ~31 body pages (+ title/TOC/bibliography).
 
 The document is **mid-transition from scaffold to finished prose**: Kapitel 1–7
-now have real running text and real inline-TikZ figures, with their scaffold
-boxes hidden via the toggle; Kap. 8 and 9 (both files) still hold a green
-*Kurzfassung*
-box per (sub)section describing what the final running text will say, with
-figures still grey `\bildplatz` placeholder boxes there. It compiles fully
+plus the Grenzen/Stand-der-Forschung chapter (`09_grenzen_stand.tex`, compiles
+as chapter 8) now have real running text and real inline-TikZ figures, with
+their scaffold boxes hidden via the toggle; only `09_zusammenfassung.tex`
+(Zusammenfassung, compiles as chapter 9) still holds a green *Kurzfassung*
+box per (sub)section describing what the final running text will say
+(`08_anwendungen.tex` is descoped and commented out of `main.tex`). It compiles
+fully
 without any real image files — all figures are drawn directly in TikZ, none
 are external image includes. Every *Kurzfassung* box (finished or not) still
 ends with a `\emph{Quellen:} \cite{...}` line naming the sources that apply to
@@ -303,10 +305,15 @@ settled; update it as items get resolved.
   re-enabled later — don't delete that file without asking first. The one
   cross-reference to it from elsewhere (`\cref{kap:anwendungen}` in Kap. 2's
   hidden chapter-level Kurzfassung) was removed to keep the build clean.
-- **Kap. 9** (`09_grenzen_stand.tex`, "Grenzen & Stand der Technik") — still
-  scaffold only (1 `\bildplatz`: Abbe-Fehler). Note: with Kap. 8 commented
-  out, this now compiles as chapter 8 in the numbered output (chapter numbers
-  come from `\input` order in `main.tex`, not filenames).
+- **Kap. 9** (`09_grenzen_stand.tex`, now titled "Grenzen der Verfahren und
+  Stand der Forschung") — **fully written as running prose and box-hidden via
+  the toggle** (done 2026-07-14). Four sections (Grenzen der linearen Weg-/
+  Winkelmessung with a real inline-TikZ Abbe-Fehler figure `abb:abbe`; Grenzen
+  der Geschwindigkeits-/Beschleunigungsmessung; Stand der Forschung with the
+  `tab:standtechnik` table; Offene Herausforderungen). Both prior open source
+  gaps are now filled with verified fetchable open-access sources (see below).
+  Renders on ~3 pages. Compiles as chapter 8 in the numbered output (chapter
+  numbers come from `\input` order in `main.tex`, not filenames).
 - **Kap. 10** (`09_zusammenfassung.tex`, Zusammenfassung/Ausblick) —
   explicitly deferred; write last, after all other chapters have real
   prose, by condensing what actually ended up in them. Now compiles as
@@ -330,11 +337,12 @@ settled; update it as items get resolved.
   fall back to plain Arial/Helvetica instead. Not yet confirmed.
 
 ### Ongoing (not one-time) tasks
-- **Citations are inline in running prose for Kap. 1–7.** Every (sub)section's
-  Kurzfassung still ends with `\emph{Quellen:} \cite{...}` as a trailer, but
-  the real Fließtext in these chapters already carries the citation into the
-  actual sentence it supports. Kap. 8 and 9 (both files) are still
-  scaffold-only, so their citations still live only in the Kurzfassung
+- **Citations are inline in running prose for Kap. 1–7 and the Grenzen/Stand
+  chapter (`09_grenzen_stand.tex`).** Every (sub)section's Kurzfassung still
+  ends with `\emph{Quellen:} \cite{...}` as a trailer, but the real Fließtext
+  in these chapters already carries the citation into the actual sentence it
+  supports. Only `09_zusammenfassung.tex` (Zusammenfassung) is still
+  scaffold-only, so its citations still live only in the Kurzfassung
   trailer for now — carry them into the sentences when those sections get
   real Fließtext.
 - **Known source gaps** — searched for but no fitting open-access/manufacturer
@@ -365,8 +373,17 @@ settled; update it as items get resolved.
     `xuan_imu_array` stays **out** of 7.2 (verified earlier by fetch: it's
     about *arrays* of IMUs, not single-IMU basics) but is correctly used in
     7.1/7.3/7.4 (drift, Kalman fusion, error analysis incl. Allan variance).
-  - Kap. 9.3 — the specific research claims "encoder self-calibration" and
-    "optical frequency combs in length metrology" still need a source.
+  - Kap. 9.3 (Stand der Forschung) — the two research claims "encoder
+    self-calibration" and "optical frequency combs in length metrology":
+    **resolved.** Self-calibration is now cited to the new `wang_encoder_selfcal`
+    (MDPI *Sensors* 2024, 24, 3069, doi 10.3390/s24103069 — fetch-verified via
+    the PMC mirror: circular-encoder self-calibration, eccentricity/graduation
+    error, single vs. multiple read-heads). Optical frequency combs are cited
+    to the new `vandenberg_comb` (Nature *Sci. Rep.* 2015, 5, 14661, doi
+    10.1038/srep14661 — fetch-verified: femtosecond comb stabilized to an atomic
+    clock, absolute distance over 50 m with 10^-8 agreement vs. a reference
+    interferometer). Both are open-access, DOI'd, same publisher class as the
+    other reviews in the bib.
 - **Verify-by-fetching discipline**: two sources were caught mid-project as
   mis-scoped purely from their titles/WebSearch snippets and had to be fixed:
   `paredes_encoders` (title said "electromagnetic encoders" but the actual
