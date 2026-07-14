@@ -4,6 +4,16 @@
 \chapter{Geschwindigkeitsmessung}
 \label{kap:geschwindigkeit}
 
+% ---------------------------------------------------------------------
+%  Kapitel inhaltlich fertig und gegen die Kurzfassungen verifiziert.
+%  Planungs-/Kurzfassungsboxen bis zum Kapitelende deaktiviert (nicht
+%  geloescht -- \let stellt die Originalbefehle am Kapitelende wieder her).
+% ---------------------------------------------------------------------
+\let\planungORIG\planung
+\let\kurzfassungORIG\kurzfassung
+\renewcommand{\planung}[3]{}
+\renewcommand{\kurzfassung}[1]{}
+
 \planung{3 Seiten}
 {Direkte und indirekte Verfahren zur Erfassung translatorischer und
 rotatorischer Geschwindigkeit. Roter Faden von der Differentiation der Lage
@@ -302,3 +312,7 @@ typischen Anwendung.
   \caption{Vergleich der Geschwindigkeitsmessverfahren (Richtwerte).}
   \label{tab:geschwvergleich}
 \end{table}
+
+% ---- Planungs-/Kurzfassungsbefehle fuer die folgenden Kapitel wiederherstellen ----
+\let\planung\planungORIG
+\let\kurzfassung\kurzfassungORIG

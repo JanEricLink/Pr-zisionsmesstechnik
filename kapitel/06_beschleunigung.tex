@@ -4,6 +4,16 @@
 \chapter{Beschleunigungsmessung}
 \label{kap:beschleunigung}
 
+% ---------------------------------------------------------------------
+%  Kapitel inhaltlich fertig und gegen die Kurzfassungen verifiziert.
+%  Planungs-/Kurzfassungsboxen bis zum Kapitelende deaktiviert (nicht
+%  geloescht -- \let stellt die Originalbefehle am Kapitelende wieder her).
+% ---------------------------------------------------------------------
+\let\planungORIG\planung
+\let\kurzfassungORIG\kurzfassung
+\renewcommand{\planung}[3]{}
+\renewcommand{\kurzfassung}[1]{}
+
 \planung{3 Seiten}
 {Grundmodell Feder-Masse-Dämpfer als gemeinsame Basis aller Beschleunigungs\-
 sensoren, danach die drei wichtigsten Wandlerprinzipien (piezoelektrisch,
@@ -443,3 +453,7 @@ typischen Anwendung.
   \caption{Vergleich von Beschleunigungssensor-Prinzipien.}
   \label{tab:beschlvergleich}
 \end{table}
+
+% ---- Planungs-/Kurzfassungsbefehle fuer die folgenden Kapitel wiederherstellen ----
+\let\planung\planungORIG
+\let\kurzfassung\kurzfassungORIG

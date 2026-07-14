@@ -4,6 +4,16 @@
 \chapter{Winkelmesstechnik}
 \label{kap:winkelmesstechnik}
 
+% ---------------------------------------------------------------------
+%  Kapitel inhaltlich fertig und gegen die Kurzfassungen verifiziert.
+%  Planungs-/Kurzfassungsboxen bis zum Kapitelende deaktiviert (nicht
+%  geloescht -- \let stellt die Originalbefehle am Kapitelende wieder her).
+% ---------------------------------------------------------------------
+\let\planungORIG\planung
+\let\kurzfassungORIG\kurzfassung
+\renewcommand{\planung}[3]{}
+\renewcommand{\kurzfassung}[1]{}
+
 \planung{4 Seiten}
 {Rotatorisches Pendant zu Kapitel~\ref{kap:wegmesstechnik}, Erfassung von
 Drehwinkel und -stellung. Aufbau je Prinzip analog (Prinzip, Aufbau, Signal,
@@ -492,3 +502,7 @@ Anwendung gegenüber.
   \caption{Vergleich rotatorischer Messverfahren (Richtwerte).}
   \label{tab:winkelvergleich}
 \end{table}
+
+% ---- Planungs-/Kurzfassungsbefehle fuer die folgenden Kapitel wiederherstellen ----
+\let\planung\planungORIG
+\let\kurzfassung\kurzfassungORIG
