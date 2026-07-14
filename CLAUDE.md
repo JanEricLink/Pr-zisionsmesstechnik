@@ -10,9 +10,10 @@ Winkelmesstechnik – Messung von Lage, Geschwindigkeit und Beschleunigung*
 **target 30–35**. Per-chapter page budgets live in each chapter's `\planung`
 box and sum to ~31 body pages (+ title/TOC/bibliography).
 
-The document is **mid-transition from scaffold to finished prose**: Kapitel 2–6
-(and part of Kap. 1) now have real running text and real inline-TikZ figures;
-Kap. 1 (partially), 7, 8, and 9 (both files) still hold a green *Kurzfassung*
+The document is **mid-transition from scaffold to finished prose**: Kapitel 1–6
+now have real running text and real inline-TikZ figures, with their scaffold
+boxes hidden via the toggle; Kap. 7, 8, and 9 (both files) still hold a green
+*Kurzfassung*
 box per (sub)section describing what the final running text will say, with
 figures still grey `\bildplatz` placeholder boxes there. It compiles fully
 without any real image files — all figures are drawn directly in TikZ, none
@@ -263,14 +264,16 @@ Things postponed or awaiting a decision. Check this before assuming a topic is
 settled; update it as items get resolved.
 
 ### Chapters not yet written as running prose
-- **Kap. 1** (Einleitung) — the old §1.2 (Abgrenzung der Messgrößen) and §1.3
-  (Direkte/abgeleitete Messgrößen) have been merged into one section, §1.2
+- **Kap. 1** (Einleitung) — **fully written as running prose and box-hidden
+  via the toggle** (done 2026-07-14, after a line-by-line wording review with
+  the user). The old §1.2 (Abgrenzung der Messgrößen) and §1.3
+  (Direkte/abgeleitete Messgrößen) were merged into one section, §1.2
   "Zusammenhang der Messgrößen: direkt oder abgeleitet" (real Fließtext,
   incl. the real Abb. 1.1 s/v/a-Diagramm). §1.1 (Motivation) and §1.3
-  (renumbered from old §1.4, Zielsetzung und Aufbau) are still scaffold-only
-  (Kurzfassung box, no prose yet). §1.5 (Themenabgrenzung) has been **deleted
-  entirely**, resolving the old leftover-`\planung`-box issue by removal
-  rather than merge.
+  (renumbered from old §1.4, Zielsetzung und Aufbau) now have real prose.
+  §1.5 (Themenabgrenzung) was **deleted entirely**, resolving the old
+  leftover-`\planung`-box issue by removal rather than merge. **So Kap. 1–6
+  are now all content-complete with boxes hidden.**
 - **Kap. 2 and 3** — fully written as running prose, citations inline in the
   actual sentences, scaffold boxes hidden via the `\let`/`\renewcommand`
   toggle. **Kap. 2 is the de-facto style reference.**

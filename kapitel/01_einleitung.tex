@@ -4,6 +4,16 @@
 \chapter{Einleitung und Zielsetzung}
 \label{kap:einleitung}
 
+% ---------------------------------------------------------------------
+%  Kapitel inhaltlich fertig und gegen die Kurzfassungen verifiziert.
+%  Planungs-/Kurzfassungsboxen bis zum Kapitelende deaktiviert (nicht
+%  geloescht -- \let stellt die Originalbefehle am Kapitelende wieder her).
+% ---------------------------------------------------------------------
+\let\planungORIG\planung
+\let\kurzfassungORIG\kurzfassung
+\renewcommand{\planung}[3]{}
+\renewcommand{\kurzfassung}[1]{}
+
 \planung{2 Seiten}
 {Motivation der Weg-, Winkel-, Geschwindigkeits- und Beschleunigungs\-messung
 in der Präzisionsmesstechnik. Zusammenhang der drei Messgrößen (Ableitungskette)
@@ -40,11 +50,11 @@ Augen zu führen.}
 Die präzise Erfassung von Lage, Geschwindigkeit und Beschleunigung bildet die
 Grundlage für die Präzision moderner technischer Systeme. Eine besondere Rolle
 spielt sie in Werkzeugmaschinen, in der Robotik sowie in Fahrdynamik- und
-Sicherheitssystemen des Fahrzeugs, in denen die erreichbare Genauigkeit
-unmittelbar von der Auflösung der zugrunde liegenden Weg- und Winkelmessung
-abhängt.
+Sicherheitssystemen eines Fahrzeugs. In diesen hängt die erreichbare
+Genauigkeit und Sicherheit der Funktion unmittelbar von der Auflösung der
+zugrunde liegenden Messtechnik ab.
 
-Die geforderten Genauigkeitsanforderungen reichen dabei je nach
+Die Genauigkeitsanforderungen reichen dabei je nach
 Anwendungsbereich von wenigen Mikrometern bis in den Nanometerbereich. In der
 Winkelmessung befindet sich die geforderte Auflösung meist im
 Winkelsekundenbereich.
@@ -64,7 +74,7 @@ Lage (Weg~$s$, Winkel~$\varphi$), Geschwindigkeit
 ($a=\ddot{s}$, $\alpha=\ddot{\varphi}$) stehen über zeitliche Differentiation
 beziehungsweise Integration miteinander in Zusammenhang
 (\cref{abb:ableitungskette}). Aus einer direkt erfassten Messgröße lassen
-sich daher die beiden anderen Größen auf diese Weise mathematisch bestimmen.
+sich daher die beiden anderen Größen mathematisch bestimmen.
 Allerdings entstehen dabei gewisse Nachteile der Signalverarbeitung,
 insbesondere Rauschverstärkung bei der Differentiation und Drift bei der
 Integration.
@@ -158,16 +168,17 @@ Messverfahren. Weg-, Winkel-, Geschwindigkeits- und Beschleunigungssensoren
 erfassen ihre jeweilige Zielgröße dabei unmittelbar über ein eigenständiges
 Messprinzip und nicht durch Ableitung aus einer anderen Größe.
 
-Verfügt eine Messgröße über kein eigenes Messprinzip, so kann sie dennoch als
-abgeleitete Größe durch Differentiation oder Integration bestimmt werden. Der
-Vorteil einer abgeleiteten Messgröße ist, dass kein zusätzlicher Sensor
-verbaut werden muss, da ein ohnehin vorhandenes Messsignal genutzt werden
-kann. Dieses Verfahren hat jedoch zwei prägnante Nachteile. Bei der
-Differentiation wird das Rauschen des Ausgangssignals verstärkt, während es
-bei der Integration zu einem mit der Zeit anwachsenden Driftfehler kommt. Ein
-typisches Beispiel hierfür ist die Geschwindigkeitsbestimmung aus Weg- oder
-Winkelsignalen durch zeitliche Differentiation, wie in
-\cref{sec:differentiation} beschrieben.
+Verfügt eine Messgröße in einer Anwendung nicht über ein eigenes Messprinzip,
+so kann sie in derselben Anwendung dennoch als abgeleitete Größe durch
+Differentiation oder Integration verwendet werden. Der Vorteil einer
+abgeleiteten Messgröße ist, dass kein zusätzlicher Sensor verbaut werden muss,
+da ein ohnehin vorhandenes Messsignal genutzt werden kann. Dieses Verfahren
+hat jedoch zwei prägnante Nachteile. Bei der Differentiation wird das Rauschen
+des Ausgangssignals verstärkt, während es bei der Integration zu einem mit der
+Zeit anwachsenden Driftfehler kommen kann. Ein typisches Beispiel für eine
+abgeleitete Messgröße ist die Geschwindigkeitsbestimmung aus Weg- oder
+Winkelsignalen durch zeitliche Differentiation, wie sie in
+\cref{sec:differentiation} beschrieben wird.
 
 \section{Zielsetzung und Aufbau der Arbeit}
 \kurzfassung{Formulierung des Ziels (systematischer Überblick über Verfahren
@@ -177,8 +188,8 @@ Grundlagen (\cref{kap:grundlagen}) bis zur Zusammenfassung
 (\cref{kap:zusammenfassung}). Hier wird der \emph{rote Faden} der Arbeit
 eröffnet, der in der Zusammenfassung wieder aufgegriffen wird.}
 Ziel dieser Arbeit ist ein systematischer Überblick über die Verfahren zur
-linearen Weg- und Winkelmessung sowie der darauf aufbauenden
-Geschwindigkeits- und Beschleunigungsmessung. Die in
+linearen Weg- und Winkelmessung sowie der Geschwindigkeits- und
+Beschleunigungsmessung. Die in
 \cref{sec:direktabgeleitet} eingeführte Unterscheidung zwischen direkter und
 abgeleiteter Messgröße wird dabei an mehreren Stellen der Arbeit wieder
 aufgegriffen.
@@ -186,15 +197,18 @@ aufgegriffen.
 Nach den in \cref{kap:grundlagen} eingeführten Grundlagen und Begriffen der
 Messtechnik behandeln \cref{kap:wegmesstechnik} und
 \cref{kap:winkelmesstechnik} die direkten Messverfahren für die lineare
-Wegmessung beziehungsweise die rotatorische Winkelmessung.
+Wegmessung und die rotatorische Winkelmessung.
 \Cref{kap:geschwindigkeit} stellt mehrere direkte Verfahren der
 Geschwindigkeitsmessung vor und behandelt ergänzend die Bestimmung der
 Geschwindigkeit aus einem vorhandenen Weg- oder Winkelsignal durch
-Differentiation, dem in dieser Arbeit behandelten Beispiel einer
-abgeleiteten Messgröße. \Cref{kap:beschleunigung} beschränkt sich auf
+Differentiation. \Cref{kap:beschleunigung} beschränkt sich auf
 direkte Sensorprinzipien der Beschleunigungsmessung. \Cref{kap:sensorfusion}
 führt diese Einzelverfahren zu einer vollständigen Lagebestimmung zusammen
 und behandelt die Sensorfusion sowie die Driftproblematik der Integration.
 \Cref{kap:standtechnik} ordnet die behandelten Verfahren hinsichtlich ihrer
 Grenzen und des aktuellen Stands der Technik ein, bevor
 \cref{kap:zusammenfassung} die Arbeit zusammenfasst und einen Ausblick gibt.
+
+% ---- Planungs-/Kurzfassungsbefehle fuer die folgenden Kapitel wiederherstellen ----
+\let\planung\planungORIG
+\let\kurzfassung\kurzfassungORIG
