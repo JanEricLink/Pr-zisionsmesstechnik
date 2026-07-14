@@ -37,60 +37,48 @@ Positionierung von Werkzeugmaschinen, Lageregelung in Robotern, Fahrdynamik-
 und Sicherheitssysteme im Fahrzeug. Ziel ist es, dem Leser die praktische
 Relevanz und die geforderten Genauigkeiten (µm bis nm, Winkelsekunden) vor
 Augen zu führen.}
-Wo immer sich etwas bewegt oder positioniert werden muss, hängt die
-erreichbare Qualität unmittelbar von der Genauigkeit ab, mit der sich diese
-Bewegung erfassen lässt. In der Werkzeugmaschine bestimmt die Auflösung des
-linearen Maßstabs an der Vorschubachse direkt die erreichbare
-Bearbeitungsgenauigkeit des Werkstücks. Bei einem sechsachsigen
-Knickarmroboter entscheidet die Winkelauflösung der Gelenkgeber darüber, wie
-präzise sich der Endeffektor im Raum positionieren lässt, wobei sich die
-Fehler der einzelnen Achsen über die Kinematik addieren. Auch
-Fahrdynamik- und Sicherheitssysteme im Fahrzeug wie ESP und Airbag hängen von
-einer zuverlässigen Beschleunigungs- und Drehratenmessung ab, die innerhalb
-weniger Millisekunden über eine Reaktion der Steuerung entscheidet.
+Die präzise Erfassung von Lage, Geschwindigkeit und Beschleunigung bildet die
+Grundlage für die Genauigkeit moderner technischer Systeme. In der
+Werkzeugmaschine bestimmt die Auflösung des linearen Maßstabs an der
+Vorschubachse direkt die erreichbare Bearbeitungsgenauigkeit des Werkstücks.
+Bei einem sechsachsigen Knickarmroboter bestimmt die Winkelauflösung der
+Gelenkgeber, wie präzise sich der Endeffektor im Raum positionieren lässt. Da
+sich die Winkelfehler der einzelnen Achsen über die Kinematik der Armkette zur
+Gesamtpositionierabweichung aufsummieren, wirkt sich bereits eine geringe
+Auflösungsungenauigkeit an einem einzelnen Gelenk auf die gesamte
+Positionierung aus. Auch Fahrdynamik- und Sicherheitssysteme im Fahrzeug wie
+ESP und Airbag hängen von einer zuverlässigen Beschleunigungs- und
+Drehratenmessung ab, die innerhalb weniger Millisekunden über eine Reaktion
+der Steuerung entscheidet.
 
 Die dabei geforderten Genauigkeiten reichen von wenigen Mikrometern im
 Werkzeugmaschinenbau bis in den Nanometerbereich bei hochauflösenden
 optischen Maßstäben, während Winkelmessungen häufig auf wenige
-Winkelsekunden genau aufgelöst werden müssen. Diese Präzisionsanforderungen
-ziehen sich durch alle drei in dieser Arbeit behandelten Bewegungsgrößen
-(Lage, Geschwindigkeit und Beschleunigung) sowie durch deren rotatorische
-Entsprechungen.
+Winkelsekunden genau aufgelöst werden müssen. Diese Anforderungen an die
+Genauigkeit gelten gleichermaßen für alle drei in dieser Arbeit behandelten
+Messgrößen (Lage, Geschwindigkeit und Beschleunigung) sowie für ihre
+rotatorischen Entsprechungen Winkel, Winkelgeschwindigkeit und
+Winkelbeschleunigung.
 
 \section{Zusammenhang der Messgrößen: direkt oder abgeleitet}
 \label{sec:direktabgeleitet}
-\kurzfassung{Definition von Weg~$s$ und Winkel~$\varphi$ als Lagegrößen sowie
-deren zeitlichen Ableitungen Geschwindigkeit ($v=\dot{s}$, $\omega=\dot\varphi$)
-und Beschleunigung ($a=\ddot{s}$, $\alpha=\ddot\varphi$). Aufbauend auf diesem
-Zusammenhang wird der für die gesamte Arbeit zentrale Gegensatz zwischen
-\emph{direkt gemessenen} und \emph{abgeleiteten} Größen eingeführt. Eine Größe
-kann entweder unmittelbar über ein geeignetes physikalisches Prinzip erfasst
-werden (z.\,B.\ Weg über einen Maßstab, Beschleunigung über ein
-Feder-Masse-System) oder rechnerisch aus einer anderen Größe gewonnen werden,
-und zwar durch \emph{Differentiation} (rauschverstärkend) oder
-\emph{Integration} (driftbehaftet). Diese Unterscheidung entscheidet über
-Rauschen, Drift, Latenz und Aufwand und wird in den folgenden Kapiteln nicht
-erneut hergeleitet, sondern nur noch kurz aufgegriffen, unter anderem als
-eigene Zeile im \emph{Sensorprofil} jedes Verfahrens (\cref{kap:grundlagen}).
-\emph{Quellen:} \cite{jcgm_vim} (Definition von Messgröße und abgeleiteter
-Größe).}
+\kurzfassung{Einführung der drei betrachteten Messgrößen Lage, Geschwindigkeit
+und Beschleunigung sowie ihres mathematischen Zusammenhangs über
+Differentiation und Integration. Abgrenzung direkter Messgrößen, die
+unmittelbar über ein eigenes physikalisches Messprinzip erfasst werden, von
+abgeleiteten Messgrößen, die rechnerisch aus einer anderen Größe gewonnen
+werden und dabei die bekannten Nachteile Rauschverstärkung beziehungsweise
+Drift mit sich bringen. \emph{Quellen:} \cite{jcgm_vim} (Definition von
+Messgröße und abgeleiteter Größe).}
 Lage (Weg~$s$, Winkel~$\varphi$), Geschwindigkeit
 ($v=\dot{s}$, $\omega=\dot{\varphi}$) und Beschleunigung
-($a=\ddot{s}$, $\alpha=\ddot{\varphi}$) stehen über Differentiation bzw.
-Integration in Zusammenhang (\cref{abb:ableitungskette}). Da sich die drei
-Größen auf diese Weise über zeitliche Differentiation beziehungsweise
-Integration ineinander überführen lassen, kann aus einem direkt erfassten
-Messwert grundsätzlich auch auf die beiden anderen Größen geschlossen werden,
-allerdings nur abgeleitet und mit den bekannten Nachteilen von
-Rauschverstärkung beziehungsweise Drift. Ein Geschwindigkeitssensor liefert
-beispielsweise über eine Integration auch den zurückgelegten Weg und über
-eine Differentiation zusätzlich die Beschleunigung.
-
-In der Praxis begegnet einem dabei besonders häufig der umgekehrte Fall. Die
-Geschwindigkeit wird gar nicht direkt gemessen, sondern aus einem ohnehin
-vorhandenen Weg- oder Winkelsignal abgeleitet. Ein typisches Beispiel hierfür
-ist die Geschwindigkeitsbestimmung aus Weg- oder Winkelsignalen durch
-zeitliche Differentiation, wie in \cref{sec:differentiation} beschrieben.
+($a=\ddot{s}$, $\alpha=\ddot{\varphi}$) stehen über zeitliche Differentiation
+beziehungsweise Integration miteinander in Zusammenhang
+(\cref{abb:ableitungskette}). Aus einer direkt erfassten Größe lassen sich
+die beiden anderen Größen auf diese Weise grundsätzlich mathematisch
+bestimmen, allerdings entstehen dabei die bekannten Nachteile der
+Signalverarbeitung, nämlich Rauschverstärkung bei der Differentiation und
+Drift bei der Integration.
 
 \begin{figure}[htbp]
   \centering
@@ -173,14 +161,23 @@ zeitliche Differentiation, wie in \cref{sec:differentiation} beschrieben.
   \label{abb:ableitungskette}
 \end{figure}
 
-Die Unterscheidung zwischen direkten und abgeleiteten Messgrößen beschreibt
-nicht die Messgröße selbst, sondern die Art ihrer Erfassung. Abhängig vom
-verwendeten Messprinzip kann dieselbe physikalische Größe direkt gemessen
-oder aus einer anderen Messgröße abgeleitet werden. Aus dem Signal eines
-einzigen Wegaufnehmers lassen sich durch zeitliche Ableitung auch
-Geschwindigkeit und Beschleunigung gewinnen, allerdings mit den bekannten
-Nachteilen der Rauschverstärkung beziehungsweise Drift, die in
-\cref{kap:geschwindigkeit} und \cref{kap:sensorfusion} vertieft werden.
+Eine Messgröße gilt als direkt, wenn sie unmittelbar über ein eigenes
+physikalisches Messprinzip erfasst wird, beispielsweise Weg über einen
+optischen Maßstab oder Beschleunigung über ein Feder-Masse-System. Der
+überwiegende Teil der in dieser Arbeit behandelten Verfahren sind direkte
+Messverfahren. Weg-, Winkel-, Geschwindigkeits- und Beschleunigungssensoren
+erfassen ihre jeweilige Zielgröße dabei jeweils unmittelbar über ein
+eigenständiges Messprinzip und nicht durch Ableitung aus einer anderen
+Größe.
+
+Daneben lässt sich eine Messgröße auch aus einer anderen Messgröße durch
+Differentiation oder Integration bestimmen. Dieser Weg benötigt keinen
+zusätzlichen Sensor und nutzt ein ohnehin vorhandenes Messsignal, hat jedoch
+zwei bekannte Nachteile. Differentiation verstärkt das Rauschen des
+Ausgangssignals, während Integration zu einem mit der Zeit anwachsenden
+Driftfehler führt. Ein typisches Beispiel hierfür ist die
+Geschwindigkeitsbestimmung aus Weg- oder Winkelsignalen durch zeitliche
+Differentiation, wie in \cref{sec:differentiation} beschrieben.
 
 \section{Zielsetzung und Aufbau der Arbeit}
 \kurzfassung{Formulierung des Ziels (systematischer Überblick über Verfahren
@@ -191,20 +188,23 @@ Grundlagen (\cref{kap:grundlagen}) bis zur Zusammenfassung
 eröffnet, der in der Zusammenfassung wieder aufgegriffen wird.}
 Ziel dieser Arbeit ist ein systematischer Überblick über die Verfahren zur
 linearen Weg- und Winkelmessung sowie der darauf aufbauenden
-Geschwindigkeits- und Beschleunigungsmessung, wie sie in Fertigung, Robotik
-und Fahrzeugtechnik eingesetzt werden. Der in \cref{sec:direktabgeleitet}
-eingeführte Gegensatz zwischen direkter und abgeleiteter Messgröße zieht sich
-dabei als roter Faden durch die gesamte Arbeit.
+Geschwindigkeits- und Beschleunigungsmessung. Die in
+\cref{sec:direktabgeleitet} eingeführte Unterscheidung zwischen direkter und
+abgeleiteter Messgröße wird dabei an mehreren Stellen der Arbeit wieder
+aufgegriffen.
 
 Nach den in \cref{kap:grundlagen} eingeführten Grundlagen und Begriffen der
 Messtechnik behandeln \cref{kap:wegmesstechnik} und
-\cref{kap:winkelmesstechnik} die lineare beziehungsweise rotatorische
-Wegmessung als direkte Messgrößen. Darauf aufbauend zeigen
-\cref{kap:geschwindigkeit} und \cref{kap:beschleunigung}, wie sich
-Geschwindigkeit und Beschleunigung sowohl direkt als auch durch
-Differentiation eines Wegsignals bestimmen lassen. \Cref{kap:sensorfusion}
+\cref{kap:winkelmesstechnik} die direkten Messverfahren für die lineare
+Wegmessung beziehungsweise die rotatorische Winkelmessung.
+\Cref{kap:geschwindigkeit} stellt mehrere direkte Verfahren der
+Geschwindigkeitsmessung vor und behandelt ergänzend die Bestimmung der
+Geschwindigkeit aus einem vorhandenen Weg- oder Winkelsignal durch
+Differentiation. \Cref{kap:beschleunigung} beschränkt sich auf direkte
+Sensorprinzipien der Beschleunigungsmessung, nämlich das piezoelektrische,
+das piezoresistive und das kapazitive MEMS-Prinzip. \Cref{kap:sensorfusion}
 führt diese Einzelverfahren zu einer vollständigen Lagebestimmung zusammen
-und zeigt, wie Sensorfusion die Driftproblematik der Integration eingrenzt.
+und behandelt die Sensorfusion sowie die Driftproblematik der Integration.
 \Cref{kap:standtechnik} ordnet die behandelten Verfahren hinsichtlich ihrer
 Grenzen und des aktuellen Stands der Technik ein, bevor
 \cref{kap:zusammenfassung} die Arbeit zusammenfasst und einen Ausblick gibt.
