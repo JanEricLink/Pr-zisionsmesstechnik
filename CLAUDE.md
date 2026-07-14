@@ -225,12 +225,15 @@ completed or the plan shifts.
 
 - **Montag:** Read/revise the wording of the already-finished Kap. 2–6 prose
   together with the user (content is done; this is a phrasing pass, not a
-  rewrite). Kap. 2/3 boxes hidden via the toggle; **Kap. 4/5/6 boxes still
-  live** (comment-out deferred). Kap. 5 and 6 each got a full targeted
-  revision pass (style, factual fixes, new/repositioned figures). Kap. 1 got
-  a merge of the old §1.2+§1.3 into one section, several factual/wording
-  fixes, and full removal of §1.5 (Themenabgrenzung). Title page went through
-  many rounds of layout polish (logo crop fix, Hausarbeit label, ordering).
+  rewrite). Kap. 5 and 6 each got a full targeted revision pass (style,
+  factual fixes, new/repositioned figures). Kap. 1 got a merge of the old
+  §1.2+§1.3 into one section, several factual/wording fixes, and full removal
+  of §1.5 (Themenabgrenzung). Kap. 8 was descoped (see Open issues). Title
+  page went through many rounds of layout polish (logo crop fix, Hausarbeit
+  label, ordering). **On Dienstag morning, Kap. 4/5/6 boxes were hidden via
+  the toggle** (Kap. 2/3 already had this from before Montag) — so as of now
+  **Kap. 2–6 all have boxes hidden**, matching the original Montag-night goal
+  for the box-hiding part, just completed a day late.
   **Kap. 7 (Lage & Sensorfusion) was NOT written** — Monday's goal of writing
   it from scratch did not happen; it is still scaffold-only. **Carry this
   over explicitly to the next open work session.**
@@ -276,9 +279,8 @@ settled; update it as items get resolved.
   5 and 6 each went through a full targeted revision pass (style/factual
   fixes, new figures, repositioned figures). All figures in these three
   chapters are done as real inline TikZ and have been through many rounds of
-  user-driven visual refinement. **Boxes are still live in all three**
-  (comment-out via the `\let`/`\renewcommand` toggle deferred to a later
-  pass, same as Kap. 2/3 already got).
+  user-driven visual refinement. **Boxes now hidden via the toggle in all
+  three**, same mechanism as Kap. 2/3.
 - **Kap. 7** (Lage & Sensorfusion) — still scaffold only (Kurzfassung boxes +
   3 `\bildplatz` figure placeholders: Drift-Diagramm, IMU-Aufbau,
   Sensorfusion-Blockschaltbild), no running text yet. This was originally
