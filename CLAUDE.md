@@ -10,9 +10,9 @@ Winkelmesstechnik – Messung von Lage, Geschwindigkeit und Beschleunigung*
 **target 30–35**. Per-chapter page budgets live in each chapter's `\planung`
 box and sum to ~31 body pages (+ title/TOC/bibliography).
 
-The document is **mid-transition from scaffold to finished prose**: Kapitel 1–6
+The document is **mid-transition from scaffold to finished prose**: Kapitel 1–7
 now have real running text and real inline-TikZ figures, with their scaffold
-boxes hidden via the toggle; Kap. 7, 8, and 9 (both files) still hold a green
+boxes hidden via the toggle; Kap. 8 and 9 (both files) still hold a green
 *Kurzfassung*
 box per (sub)section describing what the final running text will say, with
 figures still grey `\bildplatz` placeholder boxes there. It compiles fully
@@ -284,10 +284,15 @@ settled; update it as items get resolved.
   chapters are done as real inline TikZ and have been through many rounds of
   user-driven visual refinement. **Boxes now hidden via the toggle in all
   three**, same mechanism as Kap. 2/3.
-- **Kap. 7** (Lage & Sensorfusion) — still scaffold only (Kurzfassung boxes +
-  3 `\bildplatz` figure placeholders: Drift-Diagramm, IMU-Aufbau,
-  Sensorfusion-Blockschaltbild), no running text yet. This was originally
-  planned to be written on Montag but that did not happen — still open.
+- **Kap. 7** (Lage & Sensorfusion) — **fully written as running prose and
+  box-hidden via the toggle** (done 2026-07-14). Four sections (Von der
+  Beschleunigung zur Lage, IMU, Sensorfusion, Fehlerquellen) with real inline
+  TikZ figures replacing all 3 `\bildplatz` placeholders (Drift-Diagramm as a
+  pgfplots $t^2$/$t$ curve, IMU-Aufbau as coordinate-triad + block diagram,
+  Sensorfusion-Blockschaltbild) plus the Fehlerquellen table (Bias,
+  Skalenfaktor, Achsfehlausrichtung, Random Walk, Temperaturgang). Renders on
+  ~3 pages, matching the budget. Citations verified inline. **So Kap. 1–7 are
+  now all content-complete with boxes hidden.**
 - **Kap. 8** (Anwendungen) — **descoped, not part of the active to-write
   list.** Its Exkursionen section (Messtronic/Mitutoyo/Werth) has been
   deleted outright (not just deferred), and its `\input` line in `main.tex`
@@ -325,11 +330,10 @@ settled; update it as items get resolved.
   fall back to plain Arial/Helvetica instead. Not yet confirmed.
 
 ### Ongoing (not one-time) tasks
-- **Citations are inline in running prose for Kap. 1 (§1.2/1.3), 2, 3, 4, 5,
-  and 6.** Every (sub)section's Kurzfassung still ends with
-  `\emph{Quellen:} \cite{...}` as a trailer, but the real Fließtext in these
-  chapters already carries the citation into the actual sentence it
-  supports. Kap. 1 (§1.1/1.4), 7, 8, and 9 (both files) are still
+- **Citations are inline in running prose for Kap. 1–7.** Every (sub)section's
+  Kurzfassung still ends with `\emph{Quellen:} \cite{...}` as a trailer, but
+  the real Fließtext in these chapters already carries the citation into the
+  actual sentence it supports. Kap. 8 and 9 (both files) are still
   scaffold-only, so their citations still live only in the Kurzfassung
   trailer for now — carry them into the sentences when those sections get
   real Fließtext.
@@ -350,11 +354,17 @@ settled; update it as items get resolved.
     citation from `pcb_piezo` (which is primarily about the piezoelectric
     type); no dedicated piezoresistive source yet.
   - Kap. 7.2 — basic single-IMU architecture (axis layout, strapdown,
-    Coriolis MEMS gyro). `xuan_imu_array` is deliberately **not** to be cited
-    here once written — verified by fetching it: it's specifically about
-    *arrays* of multiple IMUs, not single-IMU basics (it *is* correctly
-    scoped for 7.1/7.3/7.4 use — drift, Kalman fusion, error analysis, which
-    generalize fine — once those sections get real prose).
+    Coriolis MEMS gyro): **resolved.** The Coriolis MEMS-gyro principle is now
+    cited to the new `ad_mems_gyro` (Analog Devices technical article "MEMS
+    Gyroscope Provides Precision Inertial Sensing"; AD is already a cited
+    publisher here). NB the AD/ST JS pages timed out on WebFetch, so this one
+    was confirmed via the WebSearch content synthesis + unambiguous title
+    match rather than a full fetch — flag to swap if a cleaner fetchable
+    source turns up. The accelerometer building block of the IMU is
+    cross-referenced to `\cref{kap:beschleunigung}` instead of re-citing.
+    `xuan_imu_array` stays **out** of 7.2 (verified earlier by fetch: it's
+    about *arrays* of IMUs, not single-IMU basics) but is correctly used in
+    7.1/7.3/7.4 (drift, Kalman fusion, error analysis incl. Allan variance).
   - Kap. 9.3 — the specific research claims "encoder self-calibration" and
     "optical frequency combs in length metrology" still need a source.
 - **Verify-by-fetching discipline**: two sources were caught mid-project as

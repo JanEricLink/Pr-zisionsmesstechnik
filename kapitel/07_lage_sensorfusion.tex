@@ -4,6 +4,16 @@
 \chapter{Lagebestimmung und Sensorfusion}
 \label{kap:sensorfusion}
 
+% ---------------------------------------------------------------------
+%  Kapitel inhaltlich fertig und gegen die Kurzfassungen verifiziert.
+%  Planungs-/Kurzfassungsboxen bis zum Kapitelende deaktiviert (nicht
+%  geloescht -- \let stellt die Originalbefehle am Kapitelende wieder her).
+% ---------------------------------------------------------------------
+\let\planungORIG\planung
+\let\kurzfassungORIG\kurzfassung
+\renewcommand{\planung}[3]{}
+\renewcommand{\kurzfassung}[1]{}
+
 \planung{3 Seiten}
 {Zusammenführung der vorigen Kapitel. Wie entsteht aus Beschleunigung und
 Drehrate eine vollständige Lageinformation? Kernproblem doppelte Integration
@@ -29,41 +39,161 @@ Daten mit langzeitstabilen Referenzen (Magnetometer, GNSS) über einen
 Komplementär- oder Kalman-Filter verknüpft. Aufbau und Fehlerquellen der IMU
 runden das Kapitel ab. \emph{Scope-Hinweis:} Filtertheorie nur qualitativ (ein
 Absatz), kein vertiefter mathematischer Kalman-Herleitungsteil, das würde den
-Titelrahmen sprengen. \emph{Quellen:} \cite{xuan_imu_array} (Fehleranalyse,
-Kalman-Filter als Fusionsverfahren, wobei der Review genau genommen
-\emph{Arrays} mehrerer IMUs behandelt, die Fehler-/Filtergrundlagen gelten aber ebenso für
-eine einzelne IMU). Für den Grundaufbau einer einzelnen IMU (Achsanordnung,
-Strapdown) wurde noch keine passende Quelle gefunden (offen, siehe Abschnitt~7.2).}
+Titelrahmen sprengen. \emph{Quellen:} \cite{xuan_imu_array} (Drift, Fehleranalyse,
+Kalman-Filter als Fusionsverfahren) und \cite{ad_mems_gyro} (Coriolis-Prinzip
+des MEMS-Gyroskops). Der Beschleunigungssensor-Baustein der IMU ist in
+\cref{kap:beschleunigung} belegt.}
+
+In \cref{kap:beschleunigung} wurde bereits darauf hingewiesen, dass sich aus
+einem Beschleunigungssignal durch zweifache Integration wieder Geschwindigkeit
+und Position gewinnen lassen. Dieses Kapitel führt die Messgrößen der
+vorangegangenen Kapitel zu einer vollständigen Lageinformation zusammen.
+Grundgedanke ist, aus den Signalen von Beschleunigungs- und Drehratensensoren
+fortlaufend Position und Orientierung eines Körpers im Raum zu berechnen.
 
 \section{Von der Beschleunigung zur Lage}
+\label{sec:beschlzulage}
 \kurzfassung{Darstellung des Integrationswegs $a \to v \to s$ bzw.\
 $\omega \to \varphi$ und des zentralen Problems. Ein konstanter Messfehler
 (Bias) führt nach doppelter Integration zu einem quadratisch mit der Zeit
 wachsenden Positionsfehler. Motiviert, warum reine Inertialmessung ohne
 Stützung nicht langzeitstabil ist. \emph{Quellen:} \cite{xuan_imu_array}
 (Bias, Rauschen und deren Modellierung als Driftursache).}
-\bildplatz[0.6\textwidth]{3.2cm}{Fehlerakkumulation durch doppelte Integration (Drift).}{abb:drift}
-{Diagramm „Positionsfehler über Zeit``, eine flach beginnende, dann
-zunehmend steiler ansteigende Kurve ($\propto t^2$), die aus einem kleinen
-konstanten Beschleunigungs-Bias entsteht. Zum Vergleich gestrichelt der
-lineare Geschwindigkeitsfehler ($\propto t$). Beschriftung „Bias
-$\Rightarrow$ Drift`` und Achsen klar benannt.}
+
+Der rechnerische Weg von der Beschleunigung zur Lage folgt unmittelbar aus dem
+in \cref{sec:direktabgeleitet} beschriebenen Zusammenhang der Messgrößen. Aus
+der gemessenen Beschleunigung ergibt sich durch einmalige Integration die
+Geschwindigkeit und durch nochmalige Integration der zurückgelegte Weg. Für die
+Orientierung liefert die integrierte Drehrate den Drehwinkel
+\begin{equation}
+  v(t) = \int a(t)\,\mathrm{d}t, \qquad
+  s(t) = \int v(t)\,\mathrm{d}t, \qquad
+  \varphi(t) = \int \omega(t)\,\mathrm{d}t.
+  \label{eq:integration}
+\end{equation}
+
+Ein zentrales Problem tritt auf, sobald das Beschleunigungssignal einen
+konstanten Messfehler enthält. Ein solcher Nullpunktfehler (Bias) wird bei der
+ersten Integration zu einem linear mit der Zeit anwachsenden
+Geschwindigkeitsfehler und bei der zweiten Integration zu einem quadratisch mit
+der Zeit anwachsenden Positionsfehler \cite{xuan_imu_array}. Bereits ein
+kleiner, kaum messbarer Bias führt daher nach kurzer Zeit zu einer erheblichen
+Abweichung der berechneten Position (\cref{abb:drift}). Dieser Effekt wird als
+Drift bezeichnet. Gleiches gilt für das überlagerte Messrauschen, dessen
+Einfluss sich bei der Integration ebenfalls aufsummiert.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.7\textwidth}{!}{%
+  \begin{tikzpicture}
+    \begin{axis}[
+        width=12cm, height=7cm,
+        xlabel={Zeit~$t$},
+        ylabel={Fehler},
+        xmin=0, xmax=10, ymin=0, ymax=10.5,
+        axis lines=left,
+        xtick=\empty, ytick=\empty,
+        axis line style={-{Latex[length=2.5mm]}, thick},
+        xlabel style={font=\normalsize},
+        ylabel style={font=\normalsize},
+        clip=false,
+      ]
+      % Positionsfehler ~ t^2 (durchgezogen)
+      \addplot[thick, domain=0:10, samples=100] {0.1*x^2};
+      % Geschwindigkeitsfehler ~ t (gestrichelt)
+      \addplot[thick, dashed, domain=0:10, samples=2] {0.55*x};
+      % Beschriftung Positionsfehler
+      \draw[-{Latex[length=1.4mm]}] (axis cs:5.4,6.6) -- (axis cs:7.15,5.2);
+      \node[font=\normalsize, anchor=south east] at (axis cs:5.4,6.6)
+        {Positionsfehler $\propto t^2$};
+      % Beschriftung Geschwindigkeitsfehler
+      \draw[-{Latex[length=1.4mm]}] (axis cs:6.6,2.3) -- (axis cs:5.4,2.95);
+      \node[font=\normalsize, anchor=north west] at (axis cs:6.6,2.3)
+        {Geschwindigkeitsfehler $\propto t$};
+      % Ursache
+      \node[font=\normalsize, anchor=north west] at (axis cs:0.3,10.3)
+        {Bias $\Rightarrow$ Drift};
+    \end{axis}
+  \end{tikzpicture}}
+  \caption{Fehlerakkumulation durch doppelte Integration eines konstanten
+  Bias.\\ \emph{Quelle: Eigene Darstellung}}
+  \label{abb:drift}
+\end{figure}
+
+Eine reine Inertialmessung ist damit ohne zusätzliche Stützung nicht
+langzeitstabil. Genau an diesem Punkt setzt die in \cref{sec:sensorfusion}
+behandelte Sensorfusion an.
 
 \section{Inertiale Messeinheit (IMU)}
 \kurzfassung{Vorstellung der IMU als Kombination von drei orthogonalen
 Beschleunigungssensoren und drei Drehratensensoren (Gyroskopen), oft ergänzt um
 ein Dreiachs-Magnetometer. Themen sind Achsanordnung, Strapdown-Prinzip und das
-Coriolis-Messprinzip des MEMS-Gyroskops. \emph{Quellen:} noch keine passende
-öffentliche Quelle für den Grundaufbau einer \emph{einzelnen} IMU gefunden
-(offen). \cite{xuan_imu_array} behandelt gezielt Arrays aus mehreren IMUs,
-nicht die Basisarchitektur.}
-\bildplatz{3.4cm}{Aufbau einer inertialen Messeinheit (IMU).}{abb:imu}
-{Würfel-/Koordinatendarstellung mit den drei Achsen $x,y,z$. An jeder Achse ein
-Symbol für einen Beschleunigungssensor ($a_x,a_y,a_z$) und ein Drehratensensor
-($\omega_x,\omega_y,\omega_z$), optional ein Magnetometer. Rechts ein kleiner
-Block „Sensorfusion / Auswertung`` mit Ausgang „Lage (Roll, Nick, Gier)``.}
+Coriolis-Messprinzip des MEMS-Gyroskops. \emph{Quellen:} \cite{ad_mems_gyro}
+(Coriolis-Prinzip des MEMS-Gyroskops). Der Beschleunigungssensor-Baustein ist
+in \cref{kap:beschleunigung} behandelt.}
+
+Die zur Lagebestimmung nötigen Inertialsensoren werden üblicherweise in einer
+inertialen Messeinheit (Inertial Measurement Unit, IMU) zusammengefasst. Eine
+IMU besteht aus drei orthogonal angeordneten Beschleunigungssensoren und drei
+ebenfalls orthogonal angeordneten Drehratensensoren, sodass sie die
+Beschleunigung entlang aller drei Raumachsen und die Drehrate um alle drei
+Achsen gleichzeitig erfasst (\cref{abb:imu}). Häufig wird sie um ein
+Dreiachs-Magnetometer ergänzt, das die Richtung des Erdmagnetfelds als
+zusätzliche Orientierungsreferenz liefert.
+
+Die Beschleunigungssensoren arbeiten nach dem in \cref{kap:beschleunigung}
+beschriebenen kapazitiven MEMS-Prinzip. Die Drehratensensoren sind als
+MEMS-Gyroskope ausgeführt und nutzen den Coriolis-Effekt. In ihnen wird eine
+kleine Masse elektrostatisch in eine ständige Schwingung versetzt. Dreht sich
+der Sensor um eine Achse quer zu dieser Schwingung, wirkt auf die schwingende
+Masse eine Corioliskraft, die proportional zur Drehrate ist und die Masse
+senkrecht zur Schwingungsrichtung auslenkt \cite{ad_mems_gyro}. Diese
+Auslenkung wird kapazitiv erfasst und in ein zur Drehrate proportionales Signal
+umgewandelt \cite{ad_mems_gyro}.
+
+Weil die Sensoren fest mit dem Gehäuse verbunden sind und sich mit dem
+Messobjekt mitbewegen, spricht man von einem Strapdown-Aufbau. Die Messwerte
+beziehen sich dann zunächst auf das mitbewegte Sensorkoordinatensystem und
+müssen über die aktuelle Orientierung in ein ortsfestes Bezugssystem
+umgerechnet werden.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.95\textwidth}{!}{%
+  \begin{tikzpicture}[
+      block/.style={draw, thick, minimum height=1.3cm, minimum width=2.6cm, align=center, font=\normalsize},
+      arr/.style={-{Latex[length=2.5mm]}, thick}
+    ]
+    % IMU-Rahmen (gestrichelt)
+    \draw[thick, dashed] (0,0) rectangle (7.0,3.6);
+    \node[font=\normalsize\bfseries, anchor=north west] at (0.15,3.5) {IMU};
+    % Sensorliste
+    \node[font=\normalsize, anchor=west, align=left] at (0.3,2.55)
+      {Beschleunigungssensoren\\$a_x,\,a_y,\,a_z$};
+    \node[font=\normalsize, anchor=west, align=left] at (0.3,1.35)
+      {Drehratensensoren\\$\omega_x,\,\omega_y,\,\omega_z$};
+    \node[font=\normalsize, anchor=west] at (0.3,0.5)
+      {optional Magnetometer};
+    % Koordinatentriade oben rechts
+    \coordinate (O) at (6.0,2.4);
+    \draw[arr] (O) -- ++(0,0.8)  node[above,font=\normalsize]{$z$};
+    \draw[arr] (O) -- ++(0.65,0.38) node[right,font=\normalsize]{$x$};
+    \draw[arr] (O) -- ++(-0.6,-0.35) node[left,font=\normalsize]{$y$};
+    % Fusionsblock
+    \node[block] (fus) at (9.4,1.8) {Sensorfusion /\\Auswertung};
+    \draw[arr] (7.0,1.8) -- (fus.west);
+    % Ausgang
+    \node[font=\normalsize, anchor=west, align=left] (out) at (11.2,1.8)
+      {Lage\\(Roll, Nick, Gier)};
+    \draw[arr] (fus.east) -- (out.west);
+  \end{tikzpicture}}
+  \caption{Aufbau einer inertialen Messeinheit (IMU) und Weiterverarbeitung zur
+  Lage.\\ \emph{Quelle: Eigene Darstellung}}
+  \label{abb:imu}
+\end{figure}
 
 \section{Sensorfusion}
+\label{sec:sensorfusion}
 \kurzfassung{Qualitative Erklärung, wie ein Komplementär- oder Kalman-Filter die
 kurzfristig genauen, aber driftenden Gyro-Daten mit den langfristig stabilen,
 aber verrauschten Beschleunigungs-/Magnetometerdaten kombiniert, um eine robuste
@@ -74,12 +204,61 @@ einen einzelnen Sensor zu verlassen, werden mehrere, sich ergänzende Sensoren
 gegeneinander gestützt. \emph{Quellen:} \cite{xuan_imu_array} (Kalman-Filter als
 Hauptverfahren der Sensorfusion, wobei der Review primär die Fusion
 mehrerer IMUs betrachtet, das Kalman-Prinzip selbst ist jedoch identisch).}
-\bildplatz{3.4cm}{Blockschaltbild einer Sensorfusion (Komplementär-/Kalman-Filter).}{abb:fusion}
-{Blockschaltbild mit links den Eingängen „Gyroskop ($\omega$)`` und „Beschleunigung/
-Magnetometer``. Der Gyro-Zweig geht über einen Integrator (schnell, driftend),
-der Beschl./Mag.-Zweig liefert einen langzeitstabilen Referenzwinkel. Beide
-laufen in einen Fusionsblock (Komplementär-/Kalman-Filter) zusammen, Ausgang
-„geschätzte Lage``. Hinweis auf Hochpass (Gyro) / Tiefpass (Beschl.).}
+
+Da eine reine Integration der Inertialdaten wegen der Drift nicht
+langzeitstabil ist, kombiniert man in der Praxis mehrere sich ergänzende
+Sensoren. Dieses Vorgehen wird als Sensorfusion bezeichnet. Die Grundidee
+besteht darin, sich nicht auf einen einzelnen Sensor zu verlassen, sondern die
+Stärken verschiedener Sensoren so zu verknüpfen, dass sich ihre jeweiligen
+Schwächen ausgleichen.
+
+Das Drehratensignal des Gyroskops ist kurzfristig sehr genau und rauscharm,
+driftet aber wegen der Integration langfristig weg. Der aus den Beschleunigungs-
+und Magnetometerdaten berechnete Orientierungswinkel ist umgekehrt langfristig
+stabil, kurzfristig jedoch stark verrauscht, weil jede Bewegung des Körpers die
+Messung überlagert. Ein Fusionsfilter gewichtet beide Signale entsprechend
+ihrer Zuverlässigkeit. Das schnelle Gyrosignal wird über einen Hochpass, die
+langsame, aber stabile Referenz über einen Tiefpass berücksichtigt
+(\cref{abb:fusion}).
+
+In der einfachsten Form geschieht dies über einen Komplementärfilter, der beide
+Anteile mit festen, sich zu eins ergänzenden Gewichten zusammenführt. Das in der
+Praxis am weitesten verbreitete Verfahren ist der Kalman-Filter, der die
+Gewichtung fortlaufend an die geschätzte Unsicherheit der einzelnen Größen
+anpasst \cite{xuan_imu_array}. Bei Bedarf lässt sich die Fusion um weitere
+Stützgrößen wie ein GNSS-Signal erweitern, das eine absolute Position als
+zusätzliche Referenz beisteuert. Damit ist die Sensorfusion zugleich das
+zentrale Mittel, um die im folgenden Abschnitt genannten Einzelfehler zu
+kompensieren.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.95\textwidth}{!}{%
+  \begin{tikzpicture}[
+      block/.style={draw, thick, minimum height=1.2cm, minimum width=2.9cm, align=center, font=\normalsize},
+      arr/.style={-{Latex[length=2.5mm]}, thick}
+    ]
+    % Eingaenge
+    \node[block] (gyro) at (0,2.6) {Gyroskop\\$\omega$};
+    \node[block] (acc)  at (0,0)   {Beschleunigung /\\Magnetometer};
+    % Vorverarbeitung
+    \node[block] (int)  at (4.2,2.6) {Integration\\(Hochpass)};
+    \node[block] (ref)  at (4.2,0)   {Referenzwinkel\\(Tiefpass)};
+    % Fusion
+    \node[block] (fus)  at (8.6,1.3) {Komplementär- /\\Kalman-Filter};
+    % Ausgang
+    \node[block] (out)  at (12.6,1.3) {geschätzte\\Lage};
+    % Verbindungen
+    \draw[arr] (gyro) -- (int);
+    \draw[arr] (acc)  -- (ref);
+    \draw[arr] (int.east) -- (fus.west);
+    \draw[arr] (ref.east) -- (fus.west);
+    \draw[arr] (fus) -- (out);
+  \end{tikzpicture}}
+  \caption{Blockschaltbild einer Sensorfusion aus schnellem, driftendem
+  Gyro-Zweig und langzeitstabiler Referenz.\\ \emph{Quelle: Eigene Darstellung}}
+  \label{abb:fusion}
+\end{figure}
 
 \section{Fehlerquellen der Inertialsensorik}
 \label{sec:fehlerquellen}
@@ -90,3 +269,47 @@ Lageschätzung auswirken. Reine Aufzählung/Einordnung, keine
 Unsicherheitsberechnung. \emph{Quellen:} \cite{xuan_imu_array} (dessen
 Fehleranalyse, nämlich Bias, Skalenfaktor, Achsfehlausrichtung, Random Walk und Allan-
 Varianz, direkt auf diese Begriffe passt).}
+
+Die Qualität der Lageschätzung hängt unmittelbar von den Fehlern der einzelnen
+Inertialsensoren ab. Gerade bei den kostengünstigen MEMS-Sensoren sind diese
+Fehler nicht vernachlässigbar. \Cref{tab:imu_fehler} fasst die wichtigsten
+Fehleranteile zusammen und beschreibt jeweils ihre Wirkung auf die
+Lageschätzung \cite{xuan_imu_array}.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{@{}lXX@{}}
+    \toprule
+    \textbf{Fehleranteil} & \textbf{Bedeutung} &
+    \textbf{Wirkung auf die Lageschätzung} \\
+    \midrule
+    Bias (Nullpunktfehler) & konstanter Offset des Sensorsignals &
+      wächst nach Integration zur Drift auf \\
+    Skalenfaktorfehler & Abweichung der Empfindlichkeit vom Sollwert &
+      Fehler proportional zur Messgröße \\
+    Achsfehlausrichtung & nicht exakt orthogonale Sensorachsen &
+      Übersprechen zwischen den Achsen \\
+    Rauschen (Random Walk) & stochastisches Signalrauschen &
+      zufällige Streuung, wächst mit $\sqrt{t}$ \\
+    Temperaturgang & Temperaturabhängigkeit von Bias und Skalenfaktor &
+      zusätzliche, temperaturbedingte Drift \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Fehlerquellen der MEMS-Inertialsensorik und ihre Wirkung.}
+  \label{tab:imu_fehler}
+\end{table}
+
+Besonders kritisch ist der Bias, da er als einziger Fehleranteil nach der
+Integration unbegrenzt anwächst und damit die Drift dominiert. Zur
+Charakterisierung dieser Fehler, insbesondere der Bias-Stabilität und des
+Rauschverhaltens, wird üblicherweise die Allan-Varianz herangezogen
+\cite{xuan_imu_array}. Ein Teil der Fehler wie der Skalenfaktor und die
+Achsfehlausrichtung lässt sich durch eine Kalibrierung im Vorfeld verringern,
+während die verbleibenden zeitveränderlichen Anteile erst durch die
+Sensorfusion beherrschbar werden.
+
+% ---- Planungs-/Kurzfassungsbefehle fuer die folgenden Kapitel wiederherstellen ----
+\let\planung\planungORIG
+\let\kurzfassung\kurzfassungORIG
