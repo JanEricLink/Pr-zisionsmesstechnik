@@ -37,6 +37,25 @@ Positionierung von Werkzeugmaschinen, Lageregelung in Robotern, Fahrdynamik-
 und Sicherheitssysteme im Fahrzeug. Ziel ist es, dem Leser die praktische
 Relevanz und die geforderten Genauigkeiten (µm bis nm, Winkelsekunden) vor
 Augen zu führen.}
+Wo immer sich etwas bewegt oder positioniert werden muss, hängt die
+erreichbare Qualität unmittelbar von der Genauigkeit ab, mit der sich diese
+Bewegung erfassen lässt. In der Werkzeugmaschine bestimmt die Auflösung des
+linearen Maßstabs an der Vorschubachse direkt die erreichbare
+Bearbeitungsgenauigkeit des Werkstücks. Bei einem sechsachsigen
+Knickarmroboter entscheidet die Winkelauflösung der Gelenkgeber darüber, wie
+präzise sich der Endeffektor im Raum positionieren lässt, wobei sich die
+Fehler der einzelnen Achsen über die Kinematik addieren. Auch
+Fahrdynamik- und Sicherheitssysteme im Fahrzeug wie ESP und Airbag hängen von
+einer zuverlässigen Beschleunigungs- und Drehratenmessung ab, die innerhalb
+weniger Millisekunden über eine Reaktion der Steuerung entscheidet.
+
+Die dabei geforderten Genauigkeiten reichen von wenigen Mikrometern im
+Werkzeugmaschinenbau bis in den Nanometerbereich bei hochauflösenden
+optischen Maßstäben, während Winkelmessungen häufig auf wenige
+Winkelsekunden genau aufgelöst werden müssen. Diese Präzisionsanforderungen
+ziehen sich durch alle drei in dieser Arbeit behandelten Bewegungsgrößen
+(Lage, Geschwindigkeit und Beschleunigung) sowie durch deren rotatorische
+Entsprechungen.
 
 \section{Zusammenhang der Messgrößen: direkt oder abgeleitet}
 \label{sec:direktabgeleitet}
@@ -170,3 +189,22 @@ Beschleunigungsmessung) und kurze Vorstellung der Kapitelabfolge von den
 Grundlagen (\cref{kap:grundlagen}) bis zur Zusammenfassung
 (\cref{kap:zusammenfassung}). Hier wird der \emph{rote Faden} der Arbeit
 eröffnet, der in der Zusammenfassung wieder aufgegriffen wird.}
+Ziel dieser Arbeit ist ein systematischer Überblick über die Verfahren zur
+linearen Weg- und Winkelmessung sowie der darauf aufbauenden
+Geschwindigkeits- und Beschleunigungsmessung, wie sie in Fertigung, Robotik
+und Fahrzeugtechnik eingesetzt werden. Der in \cref{sec:direktabgeleitet}
+eingeführte Gegensatz zwischen direkter und abgeleiteter Messgröße zieht sich
+dabei als roter Faden durch die gesamte Arbeit.
+
+Nach den in \cref{kap:grundlagen} eingeführten Grundlagen und Begriffen der
+Messtechnik behandeln \cref{kap:wegmesstechnik} und
+\cref{kap:winkelmesstechnik} die lineare beziehungsweise rotatorische
+Wegmessung als direkte Messgrößen. Darauf aufbauend zeigen
+\cref{kap:geschwindigkeit} und \cref{kap:beschleunigung}, wie sich
+Geschwindigkeit und Beschleunigung sowohl direkt als auch durch
+Differentiation eines Wegsignals bestimmen lassen. \Cref{kap:sensorfusion}
+führt diese Einzelverfahren zu einer vollständigen Lagebestimmung zusammen
+und zeigt, wie Sensorfusion die Driftproblematik der Integration eingrenzt.
+\Cref{kap:standtechnik} ordnet die behandelten Verfahren hinsichtlich ihrer
+Grenzen und des aktuellen Stands der Technik ein, bevor
+\cref{kap:zusammenfassung} die Arbeit zusammenfasst und einen Ausblick gibt.
