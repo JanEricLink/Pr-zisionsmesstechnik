@@ -38,27 +38,16 @@ und Sicherheitssysteme im Fahrzeug. Ziel ist es, dem Leser die praktische
 Relevanz und die geforderten Genauigkeiten (µm bis nm, Winkelsekunden) vor
 Augen zu führen.}
 Die präzise Erfassung von Lage, Geschwindigkeit und Beschleunigung bildet die
-Grundlage für die Genauigkeit moderner technischer Systeme. In der
-Werkzeugmaschine bestimmt die Auflösung des linearen Maßstabs an der
-Vorschubachse direkt die erreichbare Bearbeitungsgenauigkeit des Werkstücks.
-Bei einem sechsachsigen Knickarmroboter bestimmt die Winkelauflösung der
-Gelenkgeber, wie präzise sich der Endeffektor im Raum positionieren lässt. Da
-sich die Winkelfehler der einzelnen Achsen über die Kinematik der Armkette zur
-Gesamtpositionierabweichung aufsummieren, wirkt sich bereits eine geringe
-Auflösungsungenauigkeit an einem einzelnen Gelenk auf die gesamte
-Positionierung aus. Auch Fahrdynamik- und Sicherheitssysteme im Fahrzeug wie
-ESP und Airbag hängen von einer zuverlässigen Beschleunigungs- und
-Drehratenmessung ab, die innerhalb weniger Millisekunden über eine Reaktion
-der Steuerung entscheidet.
+Grundlage für die Präzision moderner technischer Systeme. Eine besondere Rolle
+spielt sie in Werkzeugmaschinen, in der Robotik sowie in Fahrdynamik- und
+Sicherheitssystemen des Fahrzeugs, in denen die erreichbare Genauigkeit
+unmittelbar von der Auflösung der zugrunde liegenden Weg- und Winkelmessung
+abhängt.
 
-Die dabei geforderten Genauigkeiten reichen von wenigen Mikrometern im
-Werkzeugmaschinenbau bis in den Nanometerbereich bei hochauflösenden
-optischen Maßstäben, während Winkelmessungen häufig auf wenige
-Winkelsekunden genau aufgelöst werden müssen. Diese Anforderungen an die
-Genauigkeit gelten gleichermaßen für alle drei in dieser Arbeit behandelten
-Messgrößen (Lage, Geschwindigkeit und Beschleunigung) sowie für ihre
-rotatorischen Entsprechungen Winkel, Winkelgeschwindigkeit und
-Winkelbeschleunigung.
+Die geforderten Genauigkeitsanforderungen reichen dabei je nach
+Anwendungsbereich von wenigen Mikrometern bis in den Nanometerbereich. In der
+Winkelmessung befindet sich die geforderte Auflösung meist im
+Winkelsekundenbereich.
 
 \section{Zusammenhang der Messgrößen: direkt oder abgeleitet}
 \label{sec:direktabgeleitet}
@@ -74,11 +63,11 @@ Lage (Weg~$s$, Winkel~$\varphi$), Geschwindigkeit
 ($v=\dot{s}$, $\omega=\dot{\varphi}$) und Beschleunigung
 ($a=\ddot{s}$, $\alpha=\ddot{\varphi}$) stehen über zeitliche Differentiation
 beziehungsweise Integration miteinander in Zusammenhang
-(\cref{abb:ableitungskette}). Aus einer direkt erfassten Größe lassen sich
-die beiden anderen Größen auf diese Weise grundsätzlich mathematisch
-bestimmen, allerdings entstehen dabei die bekannten Nachteile der
-Signalverarbeitung, nämlich Rauschverstärkung bei der Differentiation und
-Drift bei der Integration.
+(\cref{abb:ableitungskette}). Aus einer direkt erfassten Messgröße lassen
+sich daher die beiden anderen Größen auf diese Weise mathematisch bestimmen.
+Allerdings entstehen dabei gewisse Nachteile der Signalverarbeitung,
+insbesondere Rauschverstärkung bei der Differentiation und Drift bei der
+Integration.
 
 \begin{figure}[htbp]
   \centering
@@ -166,18 +155,19 @@ physikalisches Messprinzip erfasst wird, beispielsweise Weg über einen
 optischen Maßstab oder Beschleunigung über ein Feder-Masse-System. Der
 überwiegende Teil der in dieser Arbeit behandelten Verfahren sind direkte
 Messverfahren. Weg-, Winkel-, Geschwindigkeits- und Beschleunigungssensoren
-erfassen ihre jeweilige Zielgröße dabei jeweils unmittelbar über ein
-eigenständiges Messprinzip und nicht durch Ableitung aus einer anderen
-Größe.
+erfassen ihre jeweilige Zielgröße dabei unmittelbar über ein eigenständiges
+Messprinzip und nicht durch Ableitung aus einer anderen Größe.
 
-Daneben lässt sich eine Messgröße auch aus einer anderen Messgröße durch
-Differentiation oder Integration bestimmen. Dieser Weg benötigt keinen
-zusätzlichen Sensor und nutzt ein ohnehin vorhandenes Messsignal, hat jedoch
-zwei bekannte Nachteile. Differentiation verstärkt das Rauschen des
-Ausgangssignals, während Integration zu einem mit der Zeit anwachsenden
-Driftfehler führt. Ein typisches Beispiel hierfür ist die
-Geschwindigkeitsbestimmung aus Weg- oder Winkelsignalen durch zeitliche
-Differentiation, wie in \cref{sec:differentiation} beschrieben.
+Verfügt eine Messgröße über kein eigenes Messprinzip, so kann sie dennoch als
+abgeleitete Größe durch Differentiation oder Integration bestimmt werden. Der
+Vorteil einer abgeleiteten Messgröße ist, dass kein zusätzlicher Sensor
+verbaut werden muss, da ein ohnehin vorhandenes Messsignal genutzt werden
+kann. Dieses Verfahren hat jedoch zwei prägnante Nachteile. Bei der
+Differentiation wird das Rauschen des Ausgangssignals verstärkt, während es
+bei der Integration zu einem mit der Zeit anwachsenden Driftfehler kommt. Ein
+typisches Beispiel hierfür ist die Geschwindigkeitsbestimmung aus Weg- oder
+Winkelsignalen durch zeitliche Differentiation, wie in
+\cref{sec:differentiation} beschrieben.
 
 \section{Zielsetzung und Aufbau der Arbeit}
 \kurzfassung{Formulierung des Ziels (systematischer Überblick über Verfahren
@@ -200,9 +190,9 @@ Wegmessung beziehungsweise die rotatorische Winkelmessung.
 \Cref{kap:geschwindigkeit} stellt mehrere direkte Verfahren der
 Geschwindigkeitsmessung vor und behandelt ergänzend die Bestimmung der
 Geschwindigkeit aus einem vorhandenen Weg- oder Winkelsignal durch
-Differentiation. \Cref{kap:beschleunigung} beschränkt sich auf direkte
-Sensorprinzipien der Beschleunigungsmessung, nämlich das piezoelektrische,
-das piezoresistive und das kapazitive MEMS-Prinzip. \Cref{kap:sensorfusion}
+Differentiation, dem in dieser Arbeit behandelten Beispiel einer
+abgeleiteten Messgröße. \Cref{kap:beschleunigung} beschränkt sich auf
+direkte Sensorprinzipien der Beschleunigungsmessung. \Cref{kap:sensorfusion}
 führt diese Einzelverfahren zu einer vollständigen Lagebestimmung zusammen
 und behandelt die Sensorfusion sowie die Driftproblematik der Integration.
 \Cref{kap:standtechnik} ordnet die behandelten Verfahren hinsichtlich ihrer
