@@ -176,11 +176,19 @@ These carry the scaffold. Use them; don't hand-roll equivalents.
   actually uses (AMR/GMR come up unexplained; LVDT and MEMS are spelled out
   inline already). Don't add one without asking first.
 - **HFU logo is in place**: user supplied `bilder/hfu_logo.svg`. pdfLaTeX can't
-  include SVG directly, so it was converted once to `bilder/hfu_logo.pdf` via
-  `svglib`/`reportlab` (no Inkscape or cairo available on this machine — plain
-  `pip install svglib reportlab` was enough). `main.tex`'s titlepage now does
-  `\includegraphics[height=2.2cm]{hfu_logo.pdf}`. If the SVG is ever edited,
-  redo the same conversion and overwrite the PDF.
+  include SVG directly, so it is converted to `bilder/hfu_logo.pdf` via
+  `svglib`/`reportlab` (no Inkscape/cairo native lib on this machine — `cairosvg`
+  is installed but errors out on the missing cairo DLL; only `svglib` works).
+  `main.tex`'s titlepage does `\includegraphics[width=8cm]{hfu_logo.pdf}`.
+  **Conversion recipe (reproduce this if the SVG is edited):** svglib renders the
+  full 652² viewBox to a 489×489 pt PDF with the complete logo and generous
+  margins (nothing clipped), then `pdfcrop` trims tight and adds a top margin so
+  the logo does not sit flush against the top edge:
+  `python -c "from svglib.svglib import svg2rlg; from reportlab.graphics import renderPDF; renderPDF.drawToFile(svg2rlg('bilder/hfu_logo.svg'),'full.pdf')"`
+  then `pdfcrop --margins "0 37 0 0" full.pdf bilder/hfu_logo.pdf` (margins are
+  left/top/right/bottom; ~37 pt top ≈ 0.65 cm on the page at width=8cm). The
+  earlier one-off crop was too tight at the top and clipped the green arc — do
+  **not** re-crop without the top margin.
 - **Header/footer**: every page (including chapter-opening ones) now shows the
   same header — chapter/section name (`\ihead{\headmark}`, inner) and page
   number (`\ohead{\pagemark}`, outer) — with a rule underneath
