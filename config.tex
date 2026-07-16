@@ -64,10 +64,15 @@
 % vor der Ueberschrift wird geprueft, ob genug Platz fuer sie plus ein paar
 % Zeilen Fliesstext bleibt -- wenn nicht, wandert die gesamte Ueberschrift
 % (nicht nur der Text) auf die naechste Seite.
+% Der \section-Wert (11 Zeilen) ist bewusst so gross gewaehlt, dass er neben der
+% Ueberschrift auch die rechtsbuendige \sensorprofil-Box (ca. 4,8 Zeilen hoch)
+% samt der daneben umflossenen Textzeilen aufnimmt -- sonst ragt diese Box unten
+% in den Seitenrand, wenn ein Abschnitt kurz vor Seitenende beginnt. Zu wenig
+% Platz -> ganzer Abschnitt auf naechste Seite.
 \usepackage{needspace}
 \makeatletter
 \let\org@section\section
-\renewcommand{\section}{\Needspace{6\baselineskip}\org@section}
+\renewcommand{\section}{\Needspace{11\baselineskip}\org@section}
 \let\org@subsection\subsection
 \renewcommand{\subsection}{\Needspace{5\baselineskip}\org@subsection}
 \makeatother
