@@ -155,9 +155,14 @@ These carry the scaffold. Use them; don't hand-roll equivalents.
 - **Captions stay short — max ~1.5 lines.** No multi-sentence figure/table
   captions; put any explanation into the running prose, not the caption. A
   caption names what the figure shows, nothing more.
-- **Every figure caption ends with `\\ \emph{Quelle: Eigene Darstellung}`**
-  (own-work attribution), modeled after a predecessor's Ausarbeitung the user
-  reviewed. Done for all real `\begin{figure}` captions in Kap. 1–8 (incl. the
+- **Every figure caption ends with `\quelleeigen`** (own-work attribution,
+  modeled after a predecessor's Ausarbeitung the user reviewed). `\quelleeigen`
+  is defined in `config.tex` and expands to `\\ \emph{Quelle: Eigene
+  Darstellung}` **only outside the List of Figures** — a `\ifinlistoffigures`
+  flag (set by a wrapped `\listoffigures`) suppresses it so the LoF shows just
+  the caption title, not the source line. So write `\caption{Titel.\quelleeigen}`
+  for new figures; do **not** hand-write the literal `\\ \emph{Quelle …}` string
+  anymore. Done for all real `\begin{figure}` captions in Kap. 1–8 (incl. the
   new inline-TikZ figures in Kap. 7 and the Abbe figure in Kap. 8). Only
   `09_zusammenfassung.tex` still has no real figures. Table captions do **not**
   get this line (their

@@ -40,7 +40,10 @@
 \begin{titlepage}
   \vspace*{-1.2cm}
   \begin{flushright}
-    \includegraphics[width=8cm]{hfu_logo.pdf}
+    % Der Viewport ist oben (ury) ueber die natuerliche Bildhoehe (165.8pt)
+    % hinaus erweitert, damit ueber dem eng beschnittenen Logo etwas Luft
+    % entsteht (sonst klebt es oben am Bildrand). Rest des Bildes unveraendert.
+    \includegraphics[width=8cm, viewport=0 0 455.648 200, clip]{hfu_logo.pdf}
   \end{flushright}
   \vspace{0.3cm}
 

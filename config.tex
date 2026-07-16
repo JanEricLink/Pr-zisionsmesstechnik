@@ -97,6 +97,16 @@
 \usepackage{subcaption}
 \captionsetup{font=small,labelfont=bf}
 \usepackage{float}
+
+% Die Zeile "Quelle: Eigene Darstellung" soll UNTER der Abbildung stehen, aber
+% NICHT im Abbildungsverzeichnis auftauchen (dort nur der eigentliche Titel).
+% \quelleeigen zeigt die Zeile nur ausserhalb des Verzeichnisses; waehrend
+% \listoffigures wird das Flag gesetzt, sodass die Zeile dort entfaellt.
+\newif\ifinlistoffigures
+\DeclareRobustCommand{\quelleeigen}{%
+  \ifinlistoffigures\else\\ \emph{Quelle: Eigene Darstellung}\fi}
+\let\origlistoffigures\listoffigures
+\renewcommand{\listoffigures}{\inlistoffigurestrue\origlistoffigures\inlistoffiguresfalse}
 % Standard-Gegenmittel gegen grosse Weissraum-/Leerseiten durch Gleitobjekte:
 % LaTeX erlaubt grosszuegiger, Abbildungen/Tabellen direkt bei Text zu platzieren,
 % statt sie auf eine eigene (dann meist nur teilweise gefuellte) Seite zu schieben.
