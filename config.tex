@@ -138,6 +138,11 @@
 \usepackage[most]{tcolorbox}
 \usepackage{etoolbox}                % \ifstrequal (fuer das Sensorprofil)
 
+% Einheitlicher Abstand ueber jeder Tabelle: eine Dreiviertelzeile Luft zwischen
+% dem darueberstehenden Text und der Tabellen-Oberkante (sonst klebt die Tabelle
+% am Text). Gilt automatisch fuer alle table-Umgebungen.
+\AtBeginEnvironment{table}{\vspace*{0.75\baselineskip}}
+
 % ---------------------------------------------------------------------
 %  Bibliografie
 % ---------------------------------------------------------------------
