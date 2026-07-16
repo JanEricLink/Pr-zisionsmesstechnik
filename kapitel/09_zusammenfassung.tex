@@ -4,6 +4,16 @@
 \chapter{Zusammenfassung und Ausblick}
 \label{kap:zusammenfassung}
 
+% ---------------------------------------------------------------------
+%  Kapitel inhaltlich fertig. Planungs-/Kurzfassungsboxen bis zum
+%  Kapitelende deaktiviert (nicht geloescht -- \let stellt die
+%  Originalbefehle am Kapitelende wieder her).
+% ---------------------------------------------------------------------
+\let\planungORIG\planung
+\let\kurzfassungORIG\kurzfassung
+\renewcommand{\planung}[3]{}
+\renewcommand{\kurzfassung}[1]{}
+
 \planung{2 Seiten}
 {Verdichtung der Kernaussagen, nämlich Auswahlkriterien für Weg-/Winkel-/Geschwindig\-
 keits-/Beschleunigungssensoren, Zusammenspiel der Messgrößen über die
@@ -30,9 +40,57 @@ Verweis auf die Vergleichstabellen der Kapitel~3, 4 und~6 als Entscheidungs\-
 grundlage. Herausstellung, dass die Verfahrenswahl stets ein Kompromiss aus
 Auflösung, Messbereich, Umgebungsbedingungen und Kosten ist.}
 
+Die behandelten Messgrößen sind nicht unabhängig voneinander, sondern über die
+Ableitungskette miteinander verbunden. Geschwindigkeit und Beschleunigung sind
+die zeitlichen Ableitungen des Weges, umgekehrt führt die Integration von der
+Beschleunigung über die Geschwindigkeit zurück zur Lage, wie in
+\cref{kap:einleitung} eingeführt und in \cref{kap:sensorfusion} vertieft. Ob eine
+Größe direkt gemessen oder aus einer anderen abgeleitet wird, bestimmt maßgeblich
+die erreichbare Qualität.
+
+Für die direkte Weg- und Winkelmessung stehen heute Geber zur Verfügung, die
+Auflösungen im Nanometer- beziehungsweise Bogensekundenbereich erreichen. Welches
+Prinzip sich eignet, ist stets ein Kompromiss aus Auflösung, Messbereich,
+Umgebungsbedingungen und Kosten. Die Vergleiche in den einzelnen Kapiteln stellen diese Kriterien für die
+jeweiligen Verfahren gegenüber und dienen als Entscheidungsgrundlage.
+
+Die abgeleiteten Größen erben die Schwächen ihrer Rechenoperation. Die
+Differentiation eines Wegsignals verstärkt das Rauschen, während die Integration
+eines Beschleunigungssignals kleine Fehler als Drift anwachsen lässt. Eine rein
+inertiale Lagebestimmung ist deshalb ohne Stützung nicht langzeitstabil. Erst die
+in \cref{kap:sensorfusion} behandelte Sensorfusion verbindet die schnellen, aber
+driftenden Inertialdaten mit langsamen, aber absoluten Referenzen zu einer
+robusten und langzeitstabilen Lageinformation.
+
 \section{Ausblick}
 \kurzfassung{Kurzer Blick auf Entwicklungstrends, nämlich fortschreitende MEMS-
 Miniaturisierung, zunehmend digitale Geberschnittstellen und direkt im Sensor
 integrierte Auswertung. Datengetriebene/KI-gestützte Verfahren werden nur als
 Randnotiz erwähnt, da die KI in der Messtechnik Gegenstand eigenständiger
 Arbeiten (Themen 2/14) ist.}
+
+Die Weg-, Winkel- und Beschleunigungsmesstechnik entwickelt sich in mehreren
+Richtungen weiter. Mikroelektromechanische Sensoren werden zunehmend
+miniaturisiert und kostengünstiger, sodass inertiale Messeinheiten auch in
+einfachen Geräten wirtschaftlich einsetzbar sind. Geberschnittstellen werden
+durchgängig digital und absolut, wodurch die Referenzfahrt inkrementaler Systeme
+entfällt. Zugleich wandert die Auswertung immer weiter in den Sensor selbst, der
+bereits kalibrierte und aufbereitete Werte ausgibt.
+
+Einige Herausforderungen bleiben dabei langfristig offen. Die vollständige
+Beherrschung thermischer Einflüsse über den gesamten Arbeitsraum einer Maschine
+ist bislang nur mit erheblichem Aufwand möglich. Eine wirtschaftliche absolute
+Höchstauflösung ohne aufwendiges Referenznormal steht ebenso aus wie eine
+langzeitstabile Selbstkalibrierung im laufenden Betrieb. Auch die robuste Fusion
+heterogener Sensoren unter realen Störeinflüssen bleibt ein aktives
+Forschungsfeld.
+
+Als vielversprechender Ansatz zur Kompensation solcher Fehler gelten schließlich
+datengetriebene und KI-gestützte Auswerteverfahren. Insgesamt bringt nicht ein
+einzelnes Verfahren, sondern das abgestimmte Zusammenspiel aus präziser direkter
+Messung und intelligenter Auswertung die Messung von Lage, Geschwindigkeit und
+Beschleunigung weiter voran.
+
+% ---- Planungs-/Kurzfassungsbefehle fuer die folgenden Kapitel wiederherstellen ----
+\let\planung\planungORIG
+\let\kurzfassung\kurzfassungORIG

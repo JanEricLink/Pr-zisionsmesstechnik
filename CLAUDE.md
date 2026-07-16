@@ -115,6 +115,14 @@ These carry the scaffold. Use them; don't hand-roll equivalents.
     Do **not** reword section/subsection headings just to remove a colon.
   - **No semicolons** in prose sentences. Split into two sentences or rejoin
     with "und"/"während"/etc.
+  - **No comma before "und"** in prose (the user dislikes the "Komma und").
+    Drop it when "und" merely joins two main clauses or list items
+    (`... die kleinste Bewegung und die Quantisierung ...`). The **one
+    exception** is a comma that is grammatically required to *close* a
+    preceding relative or subordinate clause that ends right before "und"
+    (e.g. `..., das allen Sensoren zugrunde liegt, und leitet daraus ab`) —
+    that comma stays. Same for "sowie". Do a targeted `, und ` pass on any
+    touched prose.
   - **NOT in scope**: this rule is about natural-language punctuation only.
     It does **not** apply to LaTeX/TikZ syntax — `\draw ... -- (x,y);`,
     `\cite[S.~40, Begriff~4.12]{...}`, `\label{sec:...}`, `\cref{kap:...}`,
@@ -144,11 +152,15 @@ These carry the scaffold. Use them; don't hand-roll equivalents.
   (`m\ddot{x}+d\dot{x}+c\,x=\dots`, `\omega_0=\sqrt{c/m}`). Matters most in
   Kapitel 6 (Feder-Masse-Dämpfer-Modell, Piezo, MEMS, Frequenzgang), but check
   anywhere a spring constant appears.
+- **Captions stay short — max ~1.5 lines.** No multi-sentence figure/table
+  captions; put any explanation into the running prose, not the caption. A
+  caption names what the figure shows, nothing more.
 - **Every figure caption ends with `\\ \emph{Quelle: Eigene Darstellung}`**
   (own-work attribution), modeled after a predecessor's Ausarbeitung the user
-  reviewed. Currently done for all real `\begin{figure}` captions in Kap. 1–6
-  (Kap. 7–9 have none yet, only `\bildplatz` placeholders — add the same line
-  once those get real figures). Table captions do **not** get this line (their
+  reviewed. Done for all real `\begin{figure}` captions in Kap. 1–8 (incl. the
+  new inline-TikZ figures in Kap. 7 and the Abbe figure in Kap. 8). Only
+  `09_zusammenfassung.tex` still has no real figures. Table captions do **not**
+  get this line (their
   data cells already carry their own `\cite{}` sources). Since all figures in
   this document are hand-drawn TikZ, "Eigene Darstellung" is always accurate;
   don't add it to anything that isn't actually self-made.

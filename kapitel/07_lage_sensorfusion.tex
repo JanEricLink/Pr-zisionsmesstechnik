@@ -44,17 +44,29 @@ Kalman-Filter als Fusionsverfahren) und \cite{ad_mems_gyro} (Coriolis-Prinzip
 des MEMS-Gyroskops). Der Beschleunigungssensor-Baustein der IMU ist in
 \cref{kap:beschleunigung} belegt.}
 
-In \cref{kap:beschleunigung} wurde bereits darauf hingewiesen, dass sich aus
-einem Beschleunigungssignal durch zweifache Integration wieder Geschwindigkeit
-und Position gewinnen lassen. Dieses Kapitel führt die Messgrößen der
-vorangegangenen Kapitel zu einer vollständigen Lageinformation zusammen.
-Grundgedanke ist, aus den Signalen von Beschleunigungs- und Drehratensensoren
-fortlaufend Position und Orientierung eines Körpers im Raum zu berechnen.
+Wie bereits in \cref{kap:beschleunigung} angedeutet, lässt sich aus einem
+Beschleunigungssignal durch zweifache Integration die Geschwindigkeit und die
+Position gewinnen. Dieses Kapitel führt die Messgrößen der vorangegangenen
+Kapitel zu einer vollständigen Lageinformation zusammen. Grundgedanke ist, aus
+den Signalen von Beschleunigungs- und Drehratensensoren fortlaufend Position
+und Orientierung eines Körpers im Raum zu berechnen.
 
-\section{Von der Beschleunigung zur Lage}
+Bewegungsgrößen wie die Position lassen sich häufig nicht durchgehend direkt
+messen. Ein satellitengestütztes Positionssignal (GNSS) beispielsweise steht nur in
+vergleichsweise großen Zeitabständen zur Verfügung, sodass zwischen zwei
+absoluten Messungen eine Lücke bleibt. Ein Beschleunigungssensor hingegen
+liefert sehr schnell Messwerte, die jedoch aufgrund der Integration mit der Zeit
+driften. Um die Bewegung zwischen den absoluten Messpunkten zu überbrücken,
+werden die beiden Quellen kombiniert. Der langsame, aber absolute Sensor stützt
+den schnellen, driftbehafteten Beschleunigungssensor, sodass eine durchgehende
+und langzeitstabile Lageinformation entsteht \cite{kok_inertial}.
+Diese Zusammenführung mehrerer Sensoren wird als Sensorfusion bezeichnet und in
+\cref{sec:sensorfusion} vertieft.
+
+\section{Abgeleitete Messgrößen: Bias und Drift}
 \label{sec:beschlzulage}
-\kurzfassung{Darstellung des Integrationswegs $a \to v \to s$ bzw.\
-$\omega \to \varphi$ und des zentralen Problems. Ein konstanter Messfehler
+\kurzfassung{Darstellung des Integrationswegs $a \to v \to s$ und des zentralen
+Problems. Ein konstanter Messfehler
 (Bias) führt nach doppelter Integration zu einem quadratisch mit der Zeit
 wachsenden Positionsfehler. Motiviert, warum reine Inertialmessung ohne
 Stützung nicht langzeitstabil ist. \emph{Quellen:} \cite{xuan_imu_array}
@@ -63,12 +75,10 @@ Stützung nicht langzeitstabil ist. \emph{Quellen:} \cite{xuan_imu_array}
 Der rechnerische Weg von der Beschleunigung zur Lage folgt unmittelbar aus dem
 in \cref{sec:direktabgeleitet} beschriebenen Zusammenhang der Messgrößen. Aus
 der gemessenen Beschleunigung ergibt sich durch einmalige Integration die
-Geschwindigkeit und durch nochmalige Integration der zurückgelegte Weg. Für die
-Orientierung liefert die integrierte Drehrate den Drehwinkel
+Geschwindigkeit und durch zweifache Integration der zurückgelegte Weg:
 \begin{equation}
   v(t) = \int a(t)\,\mathrm{d}t, \qquad
-  s(t) = \int v(t)\,\mathrm{d}t, \qquad
-  \varphi(t) = \int \omega(t)\,\mathrm{d}t.
+  s(t) = \iint a(t)\,\mathrm{d}t^2
   \label{eq:integration}
 \end{equation}
 
@@ -84,39 +94,42 @@ Einfluss sich bei der Integration ebenfalls aufsummiert.
 
 \begin{figure}[htbp]
   \centering
-  \resizebox{0.7\textwidth}{!}{%
+  \resizebox{\textwidth}{!}{%
   \begin{tikzpicture}
-    \begin{axis}[
-        width=12cm, height=7cm,
-        xlabel={Zeit~$t$},
-        ylabel={Fehler},
-        xmin=0, xmax=10, ymin=0, ymax=10.5,
-        axis lines=left,
-        xtick=\empty, ytick=\empty,
-        axis line style={-{Latex[length=2.5mm]}, thick},
-        xlabel style={font=\normalsize},
-        ylabel style={font=\normalsize},
-        clip=false,
-      ]
-      % Positionsfehler ~ t^2 (durchgezogen)
-      \addplot[thick, domain=0:10, samples=100] {0.1*x^2};
-      % Geschwindigkeitsfehler ~ t (gestrichelt)
-      \addplot[thick, dashed, domain=0:10, samples=2] {0.55*x};
-      % Beschriftung Positionsfehler
-      \draw[-{Latex[length=1.4mm]}] (axis cs:5.4,6.6) -- (axis cs:7.15,5.2);
-      \node[font=\normalsize, anchor=south east] at (axis cs:5.4,6.6)
-        {Positionsfehler $\propto t^2$};
-      % Beschriftung Geschwindigkeitsfehler
-      \draw[-{Latex[length=1.4mm]}] (axis cs:6.6,2.3) -- (axis cs:5.4,2.95);
-      \node[font=\normalsize, anchor=north west] at (axis cs:6.6,2.3)
-        {Geschwindigkeitsfehler $\propto t$};
-      % Ursache
-      \node[font=\normalsize, anchor=north west] at (axis cs:0.3,10.3)
-        {Bias $\Rightarrow$ Drift};
+    \pgfplotsset{
+      every axis/.append style={
+        width=6.4cm, height=5cm,
+        axis lines=left, xtick=\empty, ytick=\empty,
+        axis line style={-{Latex[length=2mm]}, thick},
+        xlabel style={font=\normalsize}, ylabel style={font=\normalsize},
+        xmin=0, xmax=13, clip=false, anchor=south west,
+      }
+    }
+    % --- Beschleunigung a(t): zwei Perioden Sinus, gemessen = Sinus + kleiner Bias ---
+    \begin{axis}[at={(0cm,0cm)}, xlabel={$t$}, ylabel={$a$}, ymin=-1.4, ymax=2.9,
+        ytick={0}, yticklabels={$0$}, y tick label style={font=\normalsize},
+        legend style={at={(0.03,0.98)}, anchor=north west, font=\normalsize,
+                      draw=none, fill=none},
+        legend cell align=left]
+      % Null-Referenzlinie (a schwingt um 0, x-Achse liegt tiefer)
+      \draw[dashed, gray] (axis cs:0,0) -- (axis cs:12.566,0);
+      \addplot[thick, domain=0:12.566, samples=200] {sin(deg(x))};
+      \addlegendentry{fehlerfrei}
+      \addplot[thick, dashed, domain=0:12.566, samples=200] {sin(deg(x))+0.2};
+      \addlegendentry{mit Bias}
+    \end{axis}
+    % --- Geschwindigkeit v(t) = Integral: (1-cos t) + Bias*t (linearer Drift) ---
+    \begin{axis}[at={(7.4cm,0cm)}, xlabel={$t$}, ylabel={$v$}, ymin=0, ymax=4.3]
+      \addplot[thick, domain=0:12.566, samples=200] {1-cos(deg(x))};
+      \addplot[thick, dashed, domain=0:12.566, samples=200] {1-cos(deg(x))+0.2*x};
+    \end{axis}
+    % --- Weg s(t) = Doppelintegral: (t-sin t) + 0.5*Bias*t^2 (quadratischer Drift) ---
+    \begin{axis}[at={(14.8cm,0cm)}, xlabel={$t$}, ylabel={$s$}, ymin=0, ymax=30]
+      \addplot[thick, domain=0:12.566, samples=200] {x-sin(deg(x))};
+      \addplot[thick, dashed, domain=0:12.566, samples=200] {x-sin(deg(x))+0.1*x^2};
     \end{axis}
   \end{tikzpicture}}
-  \caption{Fehlerakkumulation durch doppelte Integration eines konstanten
-  Bias.\\ \emph{Quelle: Eigene Darstellung}}
+  \caption{Fehlerakkumulation eines kleinen Beschleunigungs-Bias bei periodischer Bewegung.\\ \emph{Quelle: Eigene Darstellung}}
   \label{abb:drift}
 \end{figure}
 
@@ -135,56 +148,73 @@ in \cref{kap:beschleunigung} behandelt.}
 Die zur Lagebestimmung nötigen Inertialsensoren werden üblicherweise in einer
 inertialen Messeinheit (Inertial Measurement Unit, IMU) zusammengefasst. Eine
 IMU besteht aus drei orthogonal angeordneten Beschleunigungssensoren und drei
-ebenfalls orthogonal angeordneten Drehratensensoren, sodass sie die
+ebenfalls orthogonal angeordneten Drehratensensoren. So erfasst sie die
 Beschleunigung entlang aller drei Raumachsen und die Drehrate um alle drei
-Achsen gleichzeitig erfasst (\cref{abb:imu}). Häufig wird sie um ein
+Achsen gleichzeitig (\cref{abb:imu}). Häufig wird die IMU um ein
 Dreiachs-Magnetometer ergänzt, das die Richtung des Erdmagnetfelds als
-zusätzliche Orientierungsreferenz liefert.
+zusätzliche Orientierungsreferenz liefert \cite{kok_inertial}.
 
 Die Beschleunigungssensoren arbeiten nach dem in \cref{kap:beschleunigung}
 beschriebenen kapazitiven MEMS-Prinzip. Die Drehratensensoren sind als
 MEMS-Gyroskope ausgeführt und nutzen den Coriolis-Effekt. In ihnen wird eine
-kleine Masse elektrostatisch in eine ständige Schwingung versetzt. Dreht sich
+kleine Masse elektrostatisch in eine konstante Schwingung versetzt. Dreht sich
 der Sensor um eine Achse quer zu dieser Schwingung, wirkt auf die schwingende
 Masse eine Corioliskraft, die proportional zur Drehrate ist und die Masse
 senkrecht zur Schwingungsrichtung auslenkt \cite{ad_mems_gyro}. Diese
-Auslenkung wird kapazitiv erfasst und in ein zur Drehrate proportionales Signal
+Auslenkung wird kapazitiv erfasst und in ein elektrisches Ausgangssignal
 umgewandelt \cite{ad_mems_gyro}.
 
-Weil die Sensoren fest mit dem Gehäuse verbunden sind und sich mit dem
+Da die Sensoren fest mit dem Gehäuse verbunden sind und sich mit dem
 Messobjekt mitbewegen, spricht man von einem Strapdown-Aufbau. Die Messwerte
 beziehen sich dann zunächst auf das mitbewegte Sensorkoordinatensystem und
 müssen über die aktuelle Orientierung in ein ortsfestes Bezugssystem
 umgerechnet werden.
 
 \begin{figure}[htbp]
+  \vspace*{4mm}
   \centering
-  \resizebox{0.95\textwidth}{!}{%
+  \resizebox{\textwidth}{!}{%
   \begin{tikzpicture}[
-      block/.style={draw, thick, minimum height=1.3cm, minimum width=2.6cm, align=center, font=\normalsize},
-      arr/.style={-{Latex[length=2.5mm]}, thick}
+      block/.style={draw, thick, minimum height=1.5cm, minimum width=2.9cm, align=center, font=\normalsize},
+      arr/.style={-{Latex[length=2.5mm]}, thick},
+      ax/.style={-{Latex[length=1.8mm]}, thick},
+      rot/.style={-{Latex[length=1.4mm]}, thick}
     ]
-    % IMU-Rahmen (gestrichelt)
-    \draw[thick, dashed] (0,0) rectangle (7.0,3.6);
-    \node[font=\normalsize\bfseries, anchor=north west] at (0.15,3.5) {IMU};
-    % Sensorliste
-    \node[font=\normalsize, anchor=west, align=left] at (0.3,2.55)
-      {Beschleunigungssensoren\\$a_x,\,a_y,\,a_z$};
-    \node[font=\normalsize, anchor=west, align=left] at (0.3,1.35)
-      {Drehratensensoren\\$\omega_x,\,\omega_y,\,\omega_z$};
-    \node[font=\normalsize, anchor=west] at (0.3,0.5)
+    % IMU-Rahmen (gestrichelt), groesser
+    \draw[thick, dashed] (0,0) rectangle (9.6,5.4);
+    \node[font=\normalsize\bfseries, anchor=north west] at (0.25,5.2) {IMU};
+    % Sensorliste (links, einzeilig, mit Abstand zum Titel)
+    \node[font=\normalsize, anchor=west] at (0.35,4.0)
+      {Beschleunigungssensoren $a_x,\,a_y,\,a_z$};
+    \node[font=\normalsize, anchor=west] at (0.35,2.85)
+      {Drehratensensoren $\omega_x,\,\omega_y,\,\omega_z$};
+    \node[font=\normalsize, anchor=west] at (0.35,1.7)
       {optional Magnetometer};
-    % Koordinatentriade oben rechts
-    \coordinate (O) at (6.0,2.4);
-    \draw[arr] (O) -- ++(0,0.8)  node[above,font=\normalsize]{$z$};
-    \draw[arr] (O) -- ++(0.65,0.38) node[right,font=\normalsize]{$x$};
-    \draw[arr] (O) -- ++(-0.6,-0.35) node[left,font=\normalsize]{$y$};
+    % --- Translationsachsen X,Y,Z (rechts oben) ---
+    \coordinate (O1) at (7.8,3.95);
+    \draw[ax] (O1) -- ++(0,0.85) node[above,font=\normalsize]{$Z$};
+    \draw[ax] (O1) -- ++(-0.7,-0.42) node[left,font=\normalsize]{$X$};
+    \draw[ax] (O1) -- ++(0.7,-0.42) node[right,font=\normalsize]{$Y$};
+    % --- Rotationsachsen mit Drehpfeilen A,B,C (rechts unten) ---
+    \coordinate (O2) at (7.8,1.55);
+    \draw[ax] (O2) -- ++(0,0.85);
+    \draw[ax] (O2) -- ++(-0.7,-0.42);
+    \draw[ax] (O2) -- ++(0.7,-0.42);
+    % Drehpfeil um Z -> C
+    \draw[rot] (7.98,2.42) arc (-15:250:0.17);
+    \node[font=\normalsize, anchor=west] at (8.05,2.60) {$C$};
+    % Drehpfeil um X -> A
+    \draw[rot] (6.96,1.10) arc (-15:250:0.15);
+    \node[font=\normalsize, anchor=east] at (6.88,1.28) {$A$};
+    % Drehpfeil um Y -> B
+    \draw[rot] (8.66,1.10) arc (-15:250:0.15);
+    \node[font=\normalsize, anchor=west] at (8.72,1.28) {$B$};
     % Fusionsblock
-    \node[block] (fus) at (9.4,1.8) {Sensorfusion /\\Auswertung};
-    \draw[arr] (7.0,1.8) -- (fus.west);
+    \node[block] (fus) at (12.0,2.7) {Sensorfusion /\\Auswertung};
+    \draw[arr] (9.6,2.7) -- (fus.west);
     % Ausgang
-    \node[font=\normalsize, anchor=west, align=left] (out) at (11.2,1.8)
-      {Lage\\(Roll, Nick, Gier)};
+    \node[font=\normalsize, anchor=west, align=left] (out) at (13.8,2.7)
+      {Lage $s_x,\,s_y,\,s_z$\\[3pt] Rotation $\varphi_x,\,\varphi_y,\,\varphi_z$};
     \draw[arr] (fus.east) -- (out.west);
   \end{tikzpicture}}
   \caption{Aufbau einer inertialen Messeinheit (IMU) und Weiterverarbeitung zur
@@ -205,7 +235,7 @@ gegeneinander gestützt. \emph{Quellen:} \cite{xuan_imu_array} (Kalman-Filter al
 Hauptverfahren der Sensorfusion, wobei der Review primär die Fusion
 mehrerer IMUs betrachtet, das Kalman-Prinzip selbst ist jedoch identisch).}
 
-Da eine reine Integration der Inertialdaten wegen der Drift nicht
+Da eine reine Integration der Inertialdaten aufgrund von Drift nicht
 langzeitstabil ist, kombiniert man in der Praxis mehrere sich ergänzende
 Sensoren. Dieses Vorgehen wird als Sensorfusion bezeichnet. Die Grundidee
 besteht darin, sich nicht auf einen einzelnen Sensor zu verlassen, sondern die
@@ -213,50 +243,63 @@ Stärken verschiedener Sensoren so zu verknüpfen, dass sich ihre jeweiligen
 Schwächen ausgleichen.
 
 Das Drehratensignal des Gyroskops ist kurzfristig sehr genau und rauscharm,
-driftet aber wegen der Integration langfristig weg. Der aus den Beschleunigungs-
-und Magnetometerdaten berechnete Orientierungswinkel ist umgekehrt langfristig
-stabil, kurzfristig jedoch stark verrauscht, weil jede Bewegung des Körpers die
-Messung überlagert. Ein Fusionsfilter gewichtet beide Signale entsprechend
-ihrer Zuverlässigkeit. Das schnelle Gyrosignal wird über einen Hochpass, die
-langsame, aber stabile Referenz über einen Tiefpass berücksichtigt
-(\cref{abb:fusion}).
+driftet aber aufgrund der Integration langfristig weg und wird deshalb über
+einen Hochpass berücksichtigt. Der Beschleunigungssensor übernimmt in der Fusion
+zwei getrennte Aufgaben. Über die stets vorhandene Erdbeschleunigung misst er die
+Richtung der Schwerkraft und liefert damit zusammen mit dem Magnetometer eine
+absolute Referenz für die Orientierung. Diese Referenz ist langfristig stabil, kurzfristig
+aber stark verrauscht, weil jede Eigenbewegung des Körpers die Schwerkraft
+überlagert. Sie geht deshalb über einen Tiefpass in die Fusion ein
+\cite{liu_complementary}.
+Zugleich lässt sich aus seiner Bewegungskomponente durch zweifache Integration
+die Position gewinnen. Dieses Positionssignal ist kurzfristig genau, driftet
+jedoch weg und wird über einen Hochpass geführt, den ein globales
+Satellitennavigationssystem (GNSS, beispielsweise GPS) mit einer absoluten,
+langsam veränderlichen Positionsreferenz über einen Tiefpass stützt
+\cite{kok_inertial}. Aufgrund dieser doppelten Nutzung wird der
+Beschleunigungssensor in \cref{abb:fusion} sowohl über den Hochpass- als auch
+über den Tiefpassfilter eingebunden.
 
-In der einfachsten Form geschieht dies über einen Komplementärfilter, der beide
-Anteile mit festen, sich zu eins ergänzenden Gewichten zusammenführt. Das in der
-Praxis am weitesten verbreitete Verfahren ist der Kalman-Filter, der die
-Gewichtung fortlaufend an die geschätzte Unsicherheit der einzelnen Größen
-anpasst \cite{xuan_imu_array}. Bei Bedarf lässt sich die Fusion um weitere
-Stützgrößen wie ein GNSS-Signal erweitern, das eine absolute Position als
-zusätzliche Referenz beisteuert. Damit ist die Sensorfusion zugleich das
-zentrale Mittel, um die im folgenden Abschnitt genannten Einzelfehler zu
-kompensieren.
+In der einfachsten Form geschieht dies über einen Komplementärfilter, der die
+hoch- und tiefpassgefilterten Anteile mit festen, sich zu eins ergänzenden
+Gewichten zusammenführt. Das in der Praxis am weitesten verbreitete Verfahren ist
+jedoch der Kalman-Filter, der die Gewichtung fortlaufend an die geschätzte
+Unsicherheit der einzelnen Größen anpasst \cite{xuan_imu_array}. Damit ist die
+Sensorfusion zugleich das zentrale Mittel, um die in \cref{sec:fehlerquellen}
+dargelegten Einzelfehler zu kompensieren.
 
 \begin{figure}[htbp]
+  \vspace*{4mm}
   \centering
-  \resizebox{0.95\textwidth}{!}{%
+  \resizebox{\textwidth}{!}{%
   \begin{tikzpicture}[
-      block/.style={draw, thick, minimum height=1.2cm, minimum width=2.9cm, align=center, font=\normalsize},
+      block/.style={draw, thick, minimum height=1.1cm, minimum width=2.9cm, align=center, font=\normalsize},
       arr/.style={-{Latex[length=2.5mm]}, thick}
     ]
-    % Eingaenge
-    \node[block] (gyro) at (0,2.6) {Gyroskop\\$\omega$};
-    \node[block] (acc)  at (0,0)   {Beschleunigung /\\Magnetometer};
-    % Vorverarbeitung
-    \node[block] (int)  at (4.2,2.6) {Integration\\(Hochpass)};
-    \node[block] (ref)  at (4.2,0)   {Referenzwinkel\\(Tiefpass)};
+    % Eingaenge (links): schnelle Inertialsensoren oben, absolute Referenzen unten
+    \node[block] (gyro) at (0,4.5) {Gyroskop\\$\omega_x,\,\omega_y,\,\omega_z$};
+    \node[block] (acc)  at (0,3.0) {Beschleunigung\\$a_x,\,a_y,\,a_z$};
+    \node[block] (mag)  at (0,1.5) {Magnetometer};
+    \node[block] (gnss) at (0,0.0) {GNSS};
+    % Filter (Mitte)
+    \node[block, minimum width=2.7cm] (hp) at (5.1,3.75) {Hochpassfilter};
+    \node[block, minimum width=2.7cm] (tp) at (5.1,0.75) {Tiefpassfilter};
     % Fusion
-    \node[block] (fus)  at (8.6,1.3) {Komplementär- /\\Kalman-Filter};
+    \node[block, minimum width=3.1cm] (fus) at (9.8,2.25) {Komplementär- /\\Kalman-Filter};
     % Ausgang
-    \node[block] (out)  at (12.6,1.3) {geschätzte\\Lage};
+    \node[block, minimum width=2.4cm] (out) at (13.9,2.25) {geschätzte\\Lage};
     % Verbindungen
-    \draw[arr] (gyro) -- (int);
-    \draw[arr] (acc)  -- (ref);
-    \draw[arr] (int.east) -- (fus.west);
-    \draw[arr] (ref.east) -- (fus.west);
-    \draw[arr] (fus) -- (out);
+    \draw[arr] (gyro.east) -- (hp.west);
+    \draw[arr] (acc.east)  -- (hp.west);
+    \draw[arr] (acc.east)  -- (tp.west);
+    \draw[arr] (mag.east)  -- (tp.west);
+    \draw[arr] (gnss.east) -- (tp.west);
+    \draw[arr] (hp.east) -- (fus.west);
+    \draw[arr] (tp.east) -- (fus.west);
+    \draw[arr] (fus.east) -- (out.west);
   \end{tikzpicture}}
-  \caption{Blockschaltbild einer Sensorfusion aus schnellem, driftendem
-  Gyro-Zweig und langzeitstabiler Referenz.\\ \emph{Quelle: Eigene Darstellung}}
+  \caption{Blockschaltbild der Sensorfusion aus schnellen Inertialsignalen
+  (Hochpass) und langzeitstabilen absoluten Referenzen (Tiefpass).\\ \emph{Quelle: Eigene Darstellung}}
   \label{abb:fusion}
 \end{figure}
 
@@ -271,12 +314,13 @@ Fehleranalyse, nämlich Bias, Skalenfaktor, Achsfehlausrichtung, Random Walk und
 Varianz, direkt auf diese Begriffe passt).}
 
 Die Qualität der Lageschätzung hängt unmittelbar von den Fehlern der einzelnen
-Inertialsensoren ab. Gerade bei den kostengünstigen MEMS-Sensoren sind diese
+Inertialsensoren ab. Insbesondere bei kostengünstigen MEMS-Sensoren sind diese
 Fehler nicht vernachlässigbar. \Cref{tab:imu_fehler} fasst die wichtigsten
 Fehleranteile zusammen und beschreibt jeweils ihre Wirkung auf die
 Lageschätzung \cite{xuan_imu_array}.
 
 \begin{table}[htbp]
+  \vspace*{3mm}
   \centering
   \small
   \renewcommand{\arraystretch}{1.2}
@@ -286,7 +330,7 @@ Lageschätzung \cite{xuan_imu_array}.
     \textbf{Wirkung auf die Lageschätzung} \\
     \midrule
     Bias (Nullpunktfehler) & konstanter Offset des Sensorsignals &
-      wächst nach Integration zur Drift auf \\
+      wächst nach Integration zum Drift auf \\
     Skalenfaktorfehler & Abweichung der Empfindlichkeit vom Sollwert &
       Fehler proportional zur Messgröße \\
     Achsfehlausrichtung & nicht exakt orthogonale Sensorachsen &
@@ -294,21 +338,19 @@ Lageschätzung \cite{xuan_imu_array}.
     Rauschen (Random Walk) & stochastisches Signalrauschen &
       zufällige Streuung, wächst mit $\sqrt{t}$ \\
     Temperaturgang & Temperaturabhängigkeit von Bias und Skalenfaktor &
-      zusätzliche, temperaturbedingte Drift \\
+      zusätzlicher, temperaturbedingter Drift \\
     \bottomrule
   \end{tabularx}
   \caption{Fehlerquellen der MEMS-Inertialsensorik und ihre Wirkung.}
   \label{tab:imu_fehler}
 \end{table}
 
-Besonders kritisch ist der Bias, da er als einziger Fehleranteil nach der
-Integration unbegrenzt anwächst und damit die Drift dominiert. Zur
-Charakterisierung dieser Fehler, insbesondere der Bias-Stabilität und des
-Rauschverhaltens, wird üblicherweise die Allan-Varianz herangezogen
-\cite{xuan_imu_array}. Ein Teil der Fehler wie der Skalenfaktor und die
-Achsfehlausrichtung lässt sich durch eine Kalibrierung im Vorfeld verringern,
-während die verbleibenden zeitveränderlichen Anteile erst durch die
-Sensorfusion beherrschbar werden.
+Ein Teil der Fehler wie der Skalenfaktor und die Achsfehlausrichtung lassen sich
+durch eine Kalibrierung im Vorfeld verringern, während die verbleibenden
+zeitveränderlichen Anteile erst durch die Sensorfusion beherrschbar werden
+\cite{xuan_imu_array}. Besonders kritisch ist dabei der Bias, da er als einziger
+Fehleranteil nach der Integration unbegrenzt anwächst und damit den Drift
+dominiert.
 
 % ---- Planungs-/Kurzfassungsbefehle fuer die folgenden Kapitel wiederherstellen ----
 \let\planung\planungORIG

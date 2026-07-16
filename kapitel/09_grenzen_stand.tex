@@ -48,38 +48,53 @@ vandenberg_comb, wang_encoder_selfcal}.}
 
 Die vorangegangenen Kapitel haben die Verfahren zur Weg-, Winkel-,
 Geschwindigkeits- und Beschleunigungsmessung jeweils für sich vorgestellt.
-Dieses Kapitel ordnet sie kritisch ein. Es fragt, wo die beschriebenen
+Dieses Kapitel ordnet sie kritisch ein und zeigt, wo die beschriebenen
 Verfahren an physikalische und technische Grenzen stoßen und wo die aktuelle
-Forschung ansetzt, um Präzision und Wiederholbarkeit weiter zu steigern. Der
-Bezug bleibt dabei die lineare Weg- und Lagemessung an Werkzeugmaschinen und,
-nachrangig, an sechsachsigen Robotern.
+Forschung ansetzt, um Präzision und Wiederholbarkeit weiter zu steigern.
 
 \section{Grenzen der linearen Weg- und Winkelmessung}
-\kurzfassung{Systematische Darstellung, warum die erreichbare Genauigkeit einer
-Maschinenachse nicht allein von der Maßstabsauflösung bestimmt wird. Zentral ist
-das \emph{Abbe-Prinzip}. Ein seitlicher Versatz zwischen Mess- und Wirklinie
-führt zusammen mit Kippfehlern zu einem ersten\-ordnungs-Positionsfehler.
-Hinzu kommen thermische Ausdehnung von Maßstab und Struktur, Geradheits- und
-Führungsfehler, der Teilungs- und Interpolationsfehler optischer Maßstäbe sowie
-die Quantisierung digitaler Geber. Der Abschnitt ordnet diese Beiträge zu einem
-qualitativen Fehlerbudget und begründet, warum hochauflösende Geber ihre
-Auflösung nur bei entsprechend beherrschter Mechanik und Temperatur in
-Genauigkeit umsetzen. \emph{Quellen:} \cite{heidenhain_feedaxes} (Abbe-Fehler
-und thermische Ausdehnung als dominante Fehlerursachen der Vorschubachse),
-\cite{heidenhain_linear} (Teilungs- und Interpolationsfehler des Maßstabs).}
+\kurzfassung{Systematische Trennung der Grenzen in zwei Gruppen. Erstens die
+Grenzen der \emph{Messtechnik selbst} (Interpolations-/Subdivisionsfehler,
+Teilungsfehler, Rauschen, Quantisierung, Ausdehnung des Maßstabs), bei denen eine
+bessere Messtechnik die Anwendung unmittelbar verbessern würde. Zweitens die davon
+zu trennenden Grenzen der \emph{mechanischen Integration} (Abbe-Fehler,
+Strukturausdehnung, Geradheits-/Führungsfehler), die keine Eigenschaft des Gebers
+sind. Der Abschnitt ordnet beide Gruppen zu einem qualitativen Fehlerbudget.
+\emph{Quellen:} \cite{heidenhain_linear} (Teilungs-, Interpolationsfehler und
+Quantisierung des Maßstabs), \cite{heidenhain_feedaxes} (Abbe-Fehler und
+thermische Ausdehnung als mechanische Grenzen).}
 
 Die in \cref{kap:wegmesstechnik} und \cref{kap:winkelmesstechnik} vorgestellten
 Geber erreichen heute Auflösungen im Nanometer- beziehungsweise
-Bogensekundenbereich. Ihre tatsächlich erreichbare Genauigkeit an der Maschine
-wird jedoch nicht allein von dieser Auflösung bestimmt, sondern maßgeblich von
-der Mechanik und der Temperatur der Achse \cite{heidenhain_feedaxes}.
+Bogensekundenbereich. Die an einer Anwendung tatsächlich erreichbare Genauigkeit
+wird davon jedoch aus zwei verschiedenen Richtungen begrenzt. Die eine Gruppe von
+Grenzen liegt in der Messtechnik selbst, also im Geber und seiner
+Signalverarbeitung. Die andere Gruppe liegt in der mechanischen Integration um den
+Geber herum. Nur die erste Gruppe ist eine echte Grenze der Messtechnik, bei der
+eine bessere Messtechnik die Anwendung unmittelbar verbessern würde.
 
-Die wichtigste geometrische Fehlerquelle ist der Abbe-Fehler. Er entsteht, wenn
-die Messlinie des Maßstabs nicht mit der Wirklinie am Werkzeug- oder
-Antastpunkt zusammenfällt, sondern in einem seitlichen Abstand~$h$, dem
-Abbe-Abstand, dazu verläuft (\cref{abb:abbe}). Kippt der Schlitten dann um einen
-kleinen Winkel~$\varepsilon$, etwa durch Führungsspiel, entsteht an der
-Wirklinie ein Positionsfehler, der in erster Näherung proportional zum
+Die zentrale messtechnische Grenze ist der Interpolations- oder
+Subdivisionsfehler. Optische Geber unterteilen eine Signalperiode elektronisch, um
+ihre feine Auflösung zu erreichen. Verbleibende zyklische Abweichungen dieser
+Unterteilung begrenzen die real nutzbare Auflösung, unabhängig davon, wie fein der
+Geber theoretisch auflöst \cite{heidenhain_linear}.
+
+Hinzu kommen weitere geberinterne Beiträge. Der Teilungsfehler beschreibt die
+Abweichung der realen Strichlagen von der idealen Teilung, das elektronische
+Rauschen begrenzt die kleinste noch auflösbare Bewegung und die Quantisierung des
+digitalen Ausgangssignals bildet die feinste darstellbare Stufe
+\cite{heidenhain_linear}. Auch die thermische Ausdehnung des Maßstabs selbst zählt
+hierzu, da der Ausdehnungskoeffizient des Maßstabmaterials die Ablesung unmittelbar
+skaliert. Bei einem Stahlmaßstab führt bereits eine Temperaturänderung von einem
+Kelvin zu einer relativen Längenänderung von etwa elf Mikrometern pro Meter.
+
+Von diesen messtechnischen Grenzen zu trennen sind die Grenzen der mechanischen
+Integration, die keine Eigenschaft des Gebers sind. Die wichtigste ist der
+Abbe-Fehler. Er entsteht, wenn die Messlinie des Maßstabs nicht mit der Wirklinie
+am Werkzeug- oder Antastpunkt zusammenfällt, sondern in einem seitlichen
+Abstand~$h$, dem Abbe-Abstand, dazu verläuft (\cref{abb:abbe}). Kippt der Schlitten
+dann um einen kleinen Winkel~$\varepsilon$, etwa durch Führungsspiel, entsteht an
+der Wirklinie ein Positionsfehler, der in erster Näherung proportional zum
 Abbe-Abstand ist
 \begin{equation}
   \Delta s \approx h \cdot \varepsilon.
@@ -87,7 +102,9 @@ Abbe-Abstand ist
 \end{equation}
 Der Fehler wächst also linear mit dem Abbe-Abstand und lässt sich nur durch eine
 abbe-konforme Anordnung des Maßstabs, das heißt möglichst nahe an der Wirklinie,
-klein halten \cite{heidenhain_feedaxes}.
+klein halten. Ähnlich wirken die thermische Ausdehnung der Maschinenstruktur sowie
+Geradheits- und Führungsfehler der Achse. Ein perfekter Geber kann diese
+konstruktiv bedingten Fehler nicht beheben \cite{heidenhain_feedaxes}.
 
 \begin{figure}[htbp]
   \centering
@@ -113,12 +130,16 @@ klein halten \cite{heidenhain_feedaxes}.
     % Kippwinkel epsilon am Fußpunkt
     \draw (2.4,0.9) arc (90:77:0.9);
     \node[font=\normalsize] at (2.72,0.65) {$\varepsilon$};
-    % Wirklinie / Werkzeugpunkt oben
+    % Wirklinie (parallele Linie zur Messlinie auf Werkzeughoehe)
+    \draw[dashed, black!40, -{Latex[length=2mm]}] (0,3.2) -- (6.3,3.2)
+      node[right, font=\normalsize, text=black]{Wirklinie};
+    % Werkzeugpunkt (Spitze des gekippten Schlittens) mit separater Beschriftung
     \fill (3.1,3.2) circle (2pt);
-    \node[font=\normalsize, anchor=west] at (3.2,3.15) {Wirklinie (Werkzeugpunkt)};
+    \node[font=\normalsize, anchor=west] at (3.75,4.1) {Werkzeugpunkt};
+    \draw[thin] (3.1,3.2) -- (3.72,3.98);
     % Delta s oben (horizontaler Doppelpfeil zwischen ideal und gekippt)
     \draw[{Latex[length=1.4mm]}-{Latex[length=1.4mm]}] (2.4,3.2) -- (3.1,3.2);
-    \node[font=\normalsize, anchor=south] at (2.75,3.35) {$\Delta s$};
+    \node[font=\normalsize, anchor=south] at (2.75,3.3) {$\Delta s$};
   \end{tikzpicture}}
   \caption{Abbe-Fehler an einer Maschinenachse. Ein Kippwinkel~$\varepsilon$
   erzeugt bei einem Abbe-Abstand~$h$ den Positionsfehler
@@ -126,86 +147,87 @@ klein halten \cite{heidenhain_feedaxes}.
   \label{abb:abbe}
 \end{figure}
 
-Eine zweite dominante Fehlerursache ist die thermische Ausdehnung. Erwärmt sich
-der Maßstab oder die Maschinenstruktur, verschiebt sich der Nullpunkt und die
-Teilung wird gedehnt, was sich unmittelbar als Längenfehler auswirkt
-\cite{heidenhain_feedaxes}. Bei einem Stahlmaßstab führt bereits eine
-Temperaturänderung von einem Kelvin zu einer relativen Längenänderung von etwa
-elf Mikrometern pro Meter.
-
-Hinzu kommen Geradheits- und Führungsfehler der Achse, der Teilungs- und
-Interpolationsfehler des Maßstabs selbst sowie die Quantisierung des digitalen
-Ausgangssignals \cite{heidenhain_linear}. Der Teilungsfehler beschreibt die
-Abweichung der realen Strichlagen von der idealen Teilung, der
-Interpolationsfehler entsteht bei der elektronischen Unterteilung einer
-Signalperiode. In der Summe bilden diese Beiträge das Fehlerbudget der Achse.
-Ein hochauflösender Geber setzt seine Auflösung nur dann in Genauigkeit um, wenn
-Mechanik und Temperatur entsprechend beherrscht werden.
+In der Summe bilden diese messtechnischen und mechanischen Beiträge das
+Fehlerbudget der Achse. Ein hochauflösender Geber setzt seine Auflösung folglich
+nur dann in Genauigkeit um, wenn sowohl sein eigenes Fehlerbudget aus
+Interpolation, Teilung und Rauschen als auch die Fehler der mechanischen
+Integration beherrscht werden.
 
 \section{Grenzen der Geschwindigkeits- und Beschleunigungsmessung}
-\kurzfassung{Die abgeleiteten Größen erben die Schwächen der jeweiligen
-Rechenoperation. Die \emph{Differentiation} eines Weg-/Winkelsignals verstärkt
-hochfrequentes Rauschen und begrenzt so die Auflösung kleiner Geschwindigkeiten,
-die \emph{Integration} inertialer Signale zur Lagebestimmung lässt Bias- und
-Rauschanteile als Drift anwachsen (vgl.\ \cref{abb:drift}). Bei Beschleunigungs\-
-sensoren besteht ein grundsätzlicher Zielkonflikt zwischen Bandbreite und
-Auflösung (Lage der Resonanz, Dämpfung), hinzu kommen Bias-Stabilität,
-Skalenfaktor- und Achsfehler sowie Temperaturgang der MEMS-Sensorik. Der
-Abschnitt zeigt, dass robuste Lageschätzung an der Werkzeugmaschine bzw.\ am
-Roboter praktisch immer eine Stützung der Inertialmessung durch direkte Weg-/
-Winkelgeber erfordert. \emph{Quellen:} \cite{hace_encoder_velocity}
-(Quantisierung und Auflösungsgrenze der Geschwindigkeit aus dem Encodersignal),
-\cite{xuan_imu_array} (Bias-Stabilität, Skalenfaktor- und Achsfehler,
-Bandbreite-Auflösungs-Zielkonflikt der MEMS-Inertialsensorik).}
+\kurzfassung{Getrennte Betrachtung nach Messverfahren. Bei der abgeleiteten
+Geschwindigkeit verstärkt die \emph{Differentiation} das hochfrequente Rauschen
+und die Quantisierung begrenzt die Auflösung kleiner Geschwindigkeiten, bei der
+direkten Messung mit dem \emph{Tachogenerator} wird das Signal bei kleiner
+Drehzahl klein und bürstenbehaftete Ausführungen erzeugen eine Restwelligkeit. Die
+reine Beschleunigungsmessung ist durch den Zielkonflikt zwischen Bandbreite und
+Auflösung sowie durch das Rauschniveau begrenzt, während Bias und Drift erst nach
+\emph{Integration} zur Lage kritisch werden. \emph{Quellen:}
+\cite{hace_encoder_velocity} (Quantisierung der abgeleiteten Geschwindigkeit),
+\cite{allaboutcircuits_tacho} (Grenzen des Tachogenerators), \cite{xuan_imu_array}
+(Rauschen, Bandbreite-Auflösungs-Konflikt und Bias-Drift der Inertialsensorik).}
 
-Die abgeleiteten Größen erben die Schwächen der Rechenoperation, mit der sie
-gewonnen werden. Wird die Geschwindigkeit durch Differentiation eines Weg- oder
-Winkelsignals bestimmt, verstärkt die Differentiation das hochfrequente
-Rauschen des Signals. Besonders bei kleinen Geschwindigkeiten, bei denen sich
-der Geberwert zwischen zwei Abtastungen nur um wenige Inkremente ändert,
-begrenzt die Quantisierung des Gebers die erreichbare Auflösung
-\cite{hace_encoder_velocity}. Umgekehrt lässt die Integration inertialer
-Signale zur Lagebestimmung Bias- und Rauschanteile als Drift anwachsen, wie in
-\cref{sec:beschlzulage} gezeigt (\cref{abb:drift}).
+Eine über Differentiation abgeleitete Größe erbt die Schwächen dieser
+Rechenoperation. Wird die Geschwindigkeit durch Differentiation eines Weg- oder
+Winkelsignals bestimmt, verstärkt die Differentiation das hochfrequente Rauschen
+des Signals. Besonders bei kleinen Geschwindigkeiten, bei denen sich der Geberwert
+zwischen zwei Abtastungen nur um wenige Inkremente ändert, begrenzt die
+Quantisierung des Gebers die erreichbare Auflösung \cite{hace_encoder_velocity}.
 
-Bei den Beschleunigungssensoren selbst besteht ein grundsätzlicher Zielkonflikt
-zwischen Bandbreite und Auflösung. Eine hohe Eigenfrequenz erweitert den
-nutzbaren Frequenzbereich, verringert aber die Empfindlichkeit und damit die
-Auflösung, wie in \cref{sec:frequenzgang} beschrieben. Hinzu kommen
-Bias-Stabilität, Skalenfaktor- und Achsfehler sowie der Temperaturgang der
-MEMS-Sensorik \cite{xuan_imu_array}. Eine langzeitstabile Lageschätzung an der
-Werkzeugmaschine oder am Roboter erfordert deshalb praktisch immer eine
-Stützung der Inertialmessung durch direkte Weg- und Winkelgeber, wie sie die in
-\cref{kap:sensorfusion} beschriebene Sensorfusion leistet.
+Nicht jede Geschwindigkeitsmessung ist jedoch abgeleitet. Bei einer direkten
+Messung mit einem Tachogenerator (\cref{kap:geschwindigkeit}) treten andere,
+verfahrenseigene Grenzen auf. Da die erzeugte Spannung proportional zur Drehzahl
+ist, das Rauschen jedoch eine nahezu konstante Amplitude behält, verschlechtert
+sich das Signal-Rausch-Verhältnis bei kleinen Drehzahlen zunehmend
+\cite{allaboutcircuits_tacho}. Bürstenbehaftete Ausführungen
+überlagern dem Signal zusätzlich eine Restwelligkeit, die die bürstenlose
+Wechselstromausführung vermeidet. Jedes Geschwindigkeitsverfahren besitzt somit
+eine charakteristische Grenze, die von der gewählten Messmethode abhängt.
+
+Bei der Beschleunigungsmessung selbst besteht ein grundsätzlicher Zielkonflikt
+zwischen Bandbreite und Auflösung. Eine hohe Eigenfrequenz erweitert den nutzbaren
+Frequenzbereich, verringert aber die Empfindlichkeit und damit die Auflösung, wie
+in \cref{sec:frequenzgang} beschrieben. Die eigentliche Grenze der reinen Messung
+bildet daneben das Rauschniveau des Sensors, das die kleinste noch erfassbare
+Beschleunigung festlegt und damit die Empfindlichkeit von Anwendungen wie der
+Schwingungs- und Zustandsüberwachung begrenzt \cite{xuan_imu_array}. Hinzu kommen
+Skalenfaktor- und Achsfehler, die den gemessenen Wert direkt verfälschen.
+
+Ein Bias oder ein langsamer Drift des Sensors ist für die reine
+Beschleunigungsausgabe hingegen meist unkritisch, da sich ein konstanter Offset
+kalibrieren oder in dynamischen Messungen herausfiltern lässt. Kritisch wird der
+Bias erst, wenn die Beschleunigung zu Geschwindigkeit oder Position integriert
+wird, da er dann als Drift anwächst, wie in \cref{sec:beschlzulage} gezeigt. Eine
+langzeitstabile Lageschätzung erfordert deshalb praktisch
+immer eine Stützung der Inertialmessung durch direkte Weg- und Winkelgeber, wie sie
+die in \cref{kap:sensorfusion} beschriebene Sensorfusion leistet
+\cite{xuan_imu_array}.
 
 \section{Stand der Forschung}
 \kurzfassung{Dieser Abschnitt hebt vom industriellen Standard (in den
-Hauptkapiteln bereits beschrieben) auf die \emph{Forschungsfront} ab. Wo liegt
-heute das Präziseste, und woran arbeitet die Wissenschaft? Optische Längenmaßstäbe
-erreichen bereits den ein- bis zweistelligen Nanometerbereich, die Laser\-
-interferometrie als Referenznormal den Pikometerbereich. Rotatorisch sind über
-20~bit Singleturn verfügbar (Richtwerte in \cref{tab:standtechnik}). Aktuelle
-Forschung zielt auf höhere \emph{Präzision und Wiederholbarkeit} (u.\,a.\
-Selbstkalibrierung von Gebern, optische Frequenzkämme in der Längenmesstechnik),
-auf durchgängig \emph{absolute}, rein digitale Geber (EnDat/BiSS) sowie auf die
-\emph{Fusion} von Weg-/Winkelgebern mit Inertialsensorik. \emph{Quellen:}
+Hauptkapiteln bereits beschrieben) auf die \emph{Forschung} ab. Optische
+Längenmaßstäbe erreichen bereits den ein- bis zweistelligen Nanometerbereich, die
+Laser\-interferometrie als Referenznormal den Pikometerbereich. Rotatorisch sind
+über 20~bit Singleturn verfügbar (Richtwerte in \cref{tab:standtechnik}). Aktuelle
+Forschung zielt auf höhere \emph{Präzision und Wiederholbarkeit}, unter anderem
+Selbstkalibrierung von Gebern, optische Frequenzkämme in der Längenmesstechnik und
+die datengetriebene Weiterentwicklung der \emph{Sensorfusion}. \emph{Quellen:}
 \cite{heidenhain_linear} (heutige Maßstabsauflösung), \cite{heidenhain_rotary}
-(absolute Drehgeber, digitale Schnittstellen), \cite{vandenberg_comb} (optische
-Frequenzkämme in der absoluten Längenmessung), \cite{wang_encoder_selfcal}
-(Selbstkalibrierung von Gebern) sowie \cite{xuan_imu_array} (Fusion von
-Inertialsensorik).}
+(absolute Drehgeber), \cite{vandenberg_comb} (optische Frequenzkämme in der
+absoluten Längenmessung) sowie \cite{wang_encoder_selfcal} (Selbstkalibrierung von
+Gebern).}
 
 Während die vorangegangenen Abschnitte die Grenzen des industriellen Standes
-beschreiben, richtet dieser Abschnitt den Blick auf die Forschungsfront.
+beschreiben, richtet dieser Abschnitt den Blick auf die Forschung.
 Optische Längenmaßstäbe erreichen heute den ein- bis zweistelligen
 Nanometerbereich und hochauflösende absolute Drehgeber über zwanzig Bit
 Auflösung pro Umdrehung \cite{heidenhain_linear, heidenhain_rotary}. Als
 Referenznormal der Längenmessung erreicht die Laserinterferometrie den
-Pikometerbereich, begrenzt vor allem durch die Kenntnis der Luftbrechzahl und
-den mechanischen Aufbau. \Cref{tab:standtechnik} fasst die heute erreichbaren
+Pikometerbereich, begrenzt vor allem durch die genaue Kenntnis des
+Brechungsindex der Luft und den mechanischen Aufbau. \Cref{tab:standtechnik} fasst die heute erreichbaren
 Spitzenauflösungen der einzelnen Verfahren zusammen.
 
 \begin{table}[htbp]
+  \vspace*{3mm}
   \centering
   \small
   \begin{tabularx}{\textwidth}{@{}lXX@{}}
@@ -215,8 +237,8 @@ Spitzenauflösungen der einzelnen Verfahren zusammen.
     \midrule
     Optischer Maßstab (inkr./abs.) & nm-Bereich \cite{heidenhain_linear} &
       Teilungs-/Interpolationsfehler, Thermik \\
-    Laserinterferometer            & bis pm-Bereich \cite{vandenberg_comb} &
-      Luftbrechzahl, Aufbau, Kosten \\
+    Laserinterferometer            & bis pm-Bereich &
+      Brechungsindex, Aufbau, Kosten \\
     Kapazitiv (Feinmesstechnik)    & sub-nm (kleiner Bereich)
       \cite{microepsilon_capacitive} & Bereich, Verschmutzung \\
     Absoluter Drehgeber            & $>20$\,bit Singleturn
@@ -225,13 +247,12 @@ Spitzenauflösungen der einzelnen Verfahren zusammen.
       \cite{xuan_imu_array} & Bias-Stabilität, Temperaturgang \\
     \bottomrule
   \end{tabularx}
-  \caption{Heute erreichbare Spitzenauflösung je Verfahren (Ausgangspunkt der
-           Forschung, Richtwerte).}
+  \caption{Heute erreichbare Spitzenauflösung je Verfahren.}
   \label{tab:standtechnik}
 \end{table}
 
 Ein aktueller Forschungsschwerpunkt ist die absolute Längenmessung mit
-optischen Frequenzkämmen. Ein an eine Atomuhr stabilisierter Femtosekundenlaser
+optischen Frequenzkämmen. Ein an einer Atomuhr stabilisierter Femtosekundenlaser
 stellt ein Kammspektrum aus vielen exakt bekannten optischen Frequenzen bereit
 und verbindet die Längenmessung damit unmittelbar mit dem Zeitnormal. Auf diese
 Weise wurden absolute Distanzmessungen über 50 Meter mit einer Übereinstimmung
@@ -240,36 +261,15 @@ von $10^{-8}$ gegenüber einem Referenzinterferometer gezeigt
 
 Ein zweiter Schwerpunkt ist die Selbstkalibrierung von Gebern. Dabei werden die
 Teilungs- und Exzentrizitätsfehler eines Drehgebers ohne externes
-Referenznormal bestimmt, indem die Signale mehrerer Leseköpfe oder eine
-definierte Bewegung des Gebers ausgewertet werden, und anschließend rechnerisch
-kompensiert \cite{wang_encoder_selfcal}. Weitere Entwicklungslinien sind
-durchgängig absolute, rein digitale Geberschnittstellen, die die Referenzfahrt
-inkrementaler Systeme überflüssig machen \cite{heidenhain_rotary}, sowie die
-Fusion von Weg- und Winkelgebern mit Inertialsensorik zu robusteren
-Lageschätzungen \cite{xuan_imu_array}.
+Referenznormal bestimmt, indem die Signale über mehrere Leseköpfe oder über eine
+definierte Bewegung des Gebers ausgewertet und anschließend rechnerisch
+kompensiert werden \cite{wang_encoder_selfcal}.
 
-\section{Offene Herausforderungen}
-\kurzfassung{Abschließend die \emph{noch offenen}, teils langfristigen
-Herausforderungen, Punkte, für die es heute keine befriedigende Lösung gibt,
-die aber in den nächsten Jahren bis Jahrzehnten adressiert werden sollten, nämlich die
-vollständige Beherrschung thermischer Einflüsse über den gesamten Arbeitsraum,
-wirtschaftliche absolute Höchstauflösung ohne aufwendiges Referenznormal,
-langzeitstabile \emph{Selbstkalibrierung} von Maschinen- und Roboterachsen sowie
-die robuste \emph{Fusion} heterogener Sensoren unter realen Störeinflüssen.
-Datengetriebene und KI-gestützte Auswerteverfahren werden nur als Randnotiz
-genannt.}
-
-Trotz dieser Fortschritte bleiben einige Herausforderungen langfristig offen.
-Die vollständige Beherrschung thermischer Einflüsse über den gesamten
-Arbeitsraum einer Maschine ist bislang nur mit erheblichem Aufwand möglich. Eine
-wirtschaftliche absolute Höchstauflösung ohne aufwendiges Referenznormal steht
-ebenso aus wie eine langzeitstabile Selbstkalibrierung von Maschinen- und
-Roboterachsen im laufenden Betrieb. Schließlich bleibt die robuste Fusion
-heterogener Sensoren unter realen Störeinflüssen ein aktives Forschungsfeld.
-
-Als vielversprechender Ansatz zur Kompensation solcher Fehler gelten
-datengetriebene und KI-gestützte Auswerteverfahren, deren Behandlung jedoch
-über den Rahmen dieser Arbeit hinausgeht.
+Ein dritter Schwerpunkt ist die datengetriebene Weiterentwicklung der
+Sensorfusion. Die in \cref{kap:sensorfusion} beschriebene Kombination
+komplementärer Sensoren wird zunehmend um datengetriebene und KI-gestützte
+Auswerteverfahren ergänzt, die die Einzelfehler der Sensoren unter realen
+Störeinflüssen robuster kompensieren sollen.
 
 % ---- Planungs-/Kurzfassungsbefehle fuer die folgenden Kapitel wiederherstellen ----
 \let\planung\planungORIG
