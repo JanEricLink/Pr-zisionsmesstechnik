@@ -98,7 +98,7 @@ Einfluss sich bei der Integration ebenfalls aufsummiert.
   \begin{tikzpicture}
     \pgfplotsset{
       every axis/.append style={
-        width=6.4cm, height=5cm,
+        width=5.2cm, height=4cm,
         axis lines=left, xtick=\empty, ytick=\empty,
         axis line style={-{Latex[length=2mm]}, thick},
         xlabel style={font=\normalsize}, ylabel style={font=\normalsize},
@@ -119,12 +119,12 @@ Einfluss sich bei der Integration ebenfalls aufsummiert.
       \addlegendentry{mit Bias}
     \end{axis}
     % --- Geschwindigkeit v(t) = Integral: (1-cos t) + Bias*t (linearer Drift) ---
-    \begin{axis}[at={(7.4cm,0cm)}, xlabel={$t$}, ylabel={$v$}, ymin=0, ymax=4.3]
+    \begin{axis}[at={(6.0cm,0cm)}, xlabel={$t$}, ylabel={$v$}, ymin=0, ymax=4.3]
       \addplot[thick, domain=0:12.566, samples=200] {1-cos(deg(x))};
       \addplot[thick, dashed, domain=0:12.566, samples=200] {1-cos(deg(x))+0.2*x};
     \end{axis}
     % --- Weg s(t) = Doppelintegral: (t-sin t) + 0.5*Bias*t^2 (quadratischer Drift) ---
-    \begin{axis}[at={(14.8cm,0cm)}, xlabel={$t$}, ylabel={$s$}, ymin=0, ymax=30]
+    \begin{axis}[at={(12.0cm,0cm)}, xlabel={$t$}, ylabel={$s$}, ymin=0, ymax=30]
       \addplot[thick, domain=0:12.566, samples=200] {x-sin(deg(x))};
       \addplot[thick, dashed, domain=0:12.566, samples=200] {x-sin(deg(x))+0.1*x^2};
     \end{axis}
