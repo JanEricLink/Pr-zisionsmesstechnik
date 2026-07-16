@@ -206,10 +206,10 @@ zur Winkel- und Drehzahlerfassung eingesetzt wird \cite{heidenhain_rotary}.
     \node[font=\normalsize] at (0.45,-3.35) {B};
 
     % Referenzmarke R (innerer, einzelner Strich) + eigener Detektor, rechts abgesetzt
-    \draw[thick, red] (0,0) ++(-45:0.9) -- ++(-45:0.8);
-    \draw[thick, red] (1.9,-2.6) rectangle (2.3,-2.2);
-    \node[font=\normalsize, red] at (2.5,-2.4) {R};
-    \draw[-{Latex[length=1.8mm]}, red] (2.1,-2.15) .. controls (2.1,-1.3) and (1.4,-0.9) .. (0.75,-0.75);
+    \draw[thick, black!55] (0,0) ++(-45:0.9) -- ++(-45:0.8);
+    \draw[thick, black!55] (1.9,-2.6) rectangle (2.3,-2.2);
+    \node[font=\normalsize, black!55] at (2.5,-2.4) {R};
+    \draw[-{Latex[length=1.8mm]}, black!55] (2.1,-2.15) .. controls (2.1,-1.3) and (1.4,-0.9) .. (0.75,-0.75);
     % Drehrichtung
     \draw[-{Latex[length=2.5mm]}, thick] (2.4,0.7) arc (20:70:2.4);
     \node[font=\normalsize] at (2.85,1.6) {$\omega$};
@@ -231,8 +231,8 @@ zur Winkel- und Drehzahlerfassung eingesetzt wird \cite{heidenhain_rotary}.
     \draw[thick] (0,3) -- (2,3) -- (2,4) -- (4,4) -- (4,3) -- (6,3) -- (6,4) -- (8,4) -- (8,3) -- (10,3);
     \node[font=\normalsize] at (-0.6,3.5) {$B$};
     % Referenzimpuls R: flach, nur am Ende ein kurzer Puls
-    \draw[thick, red] (0,1) -- (9.3,1) -- (9.3,2) -- (9.7,2) -- (9.7,1) -- (10,1);
-    \node[font=\normalsize, red] at (-0.6,1.5) {$R$};
+    \draw[thick, black!55] (0,1) -- (9.3,1) -- (9.3,2) -- (9.7,2) -- (9.7,1) -- (10,1);
+    \node[font=\normalsize, black!55] at (-0.6,1.5) {$R$};
 
     % Rechtslauf-Hinweis (A eilt B voraus)
     \draw[-{Latex[length=1.8mm]}] (1,6.5) -- (2,6.5);
@@ -306,10 +306,10 @@ unerwünscht oder sicherheitskritisch ist.
     \fill[white] (0,0) circle (0.15);
     \draw[thick] (0,0) circle (0.15);
     % Abtastlinie (Mitte des ersten Sektors, Codewort 0000)
-    \draw[thick, red, dashed] (0,0) -- (11.25:2.1);
-    \node[font=\normalsize, red, anchor=north west] at (2.0,0.35) {Abtastlinie};
-    \node[font=\normalsize, anchor=west] at (2.3,1.3) {$n$ Spuren $\Rightarrow 2^n$};
-    \node[font=\normalsize, anchor=west] at (2.3,0.85) {Positionen/Umdrehung};
+    \draw[thick, black!55, dashed] (0,0) -- (11.25:2.1);
+    \node[font=\normalsize, black!55, anchor=west] at (2.1,0.41) {Abtastlinie};
+    \node[font=\normalsize, anchor=west] at (2.3,1.65) {$n$ Spuren $\Rightarrow 2^n$};
+    \node[font=\normalsize, anchor=west] at (2.3,1.2) {Positionen/Umdrehung};
     \node[font=\normalsize, anchor=west] at (2.3,-0.9) {Beispiel: 4 Spuren};
     \node[font=\normalsize, anchor=west] at (2.3,-1.35) {$\Rightarrow 16$ Positionen};
   \end{tikzpicture}}
